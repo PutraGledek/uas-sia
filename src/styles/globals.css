@@ -1,9 +1,8 @@
 @import "tailwindcss";
+@import "./value/light.css";
+@import "./value/dark.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* Theme variables are defined in separate files imported above */
 
 @theme inline {
   --color-background: var(--background);
@@ -12,12 +11,7 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+/* Dark theme variables come from ./value/dark.css and apply when .dark is present on html */
 
 body {
   background: var(--background);

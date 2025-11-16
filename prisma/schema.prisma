@@ -1,0 +1,74 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  password  String
+  role      Role
+  createdAt DateTime @default(now())
+
+  @@map("users")
+}
+
+model PurchaseRequest {
+  id        String   @id @default(cuid())
+  item      String
+  quantity  Int
+  status    String
+  createdAt DateTime @default(now())
+
+  @@map("purchase_requests")
+}
+
+model PurchaseOrder {
+  id        String   @id @default(cuid())
+  prId      String
+  vendor    String
+  amount    Float
+  createdAt DateTime @default(now())
+
+  @@map("purchase_orders")
+}
+
+model GoodsReceipt {
+  id        String   @id @default(cuid())
+  poId      String
+  received  Boolean
+  createdAt DateTime @default(now())
+
+  @@map("goods_receipts")
+}
+
+model Invoice {
+  id        String   @id @default(cuid())
+  grId      String
+  invoiceNo String
+  amount    Float
+  createdAt DateTime @default(now())
+
+  @@map("invoices")
+}
+
+model Payment {
+  id        String    @id @default(cuid())
+  invoiceId String
+  paid      Boolean
+  paidDate  DateTime?
+  createdAt DateTime  @default(now())
+
+  @@map("payments")
+}
+
+enum Role {
+  Owner
+  User
+}
