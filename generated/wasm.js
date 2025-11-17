@@ -93,52 +93,102 @@ exports.Prisma.TransactionIsolationLevel = makeStrictEnum({
   Serializable: 'Serializable'
 });
 
+exports.Prisma.RoleScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  created_at: 'created_at'
+};
+
 exports.Prisma.UserScalarFieldEnum = {
   id: 'id',
   name: 'name',
   email: 'email',
   password: 'password',
-  role: 'role',
-  createdAt: 'createdAt'
+  id_role: 'id_role',
+  created_at: 'created_at'
 };
 
-exports.Prisma.PurchaseRequestScalarFieldEnum = {
+exports.Prisma.AkunScalarFieldEnum = {
   id: 'id',
-  item: 'item',
-  quantity: 'quantity',
-  status: 'status',
-  createdAt: 'createdAt'
+  kode: 'kode',
+  nama: 'nama',
+  total: 'total',
+  created_at: 'created_at',
+  deleted_at: 'deleted_at'
 };
 
-exports.Prisma.PurchaseOrderScalarFieldEnum = {
+exports.Prisma.PermintaanPembelianScalarFieldEnum = {
   id: 'id',
-  prId: 'prId',
-  vendor: 'vendor',
-  amount: 'amount',
-  createdAt: 'createdAt'
+  nama_produk: 'nama_produk',
+  harga: 'harga',
+  created_at: 'created_at',
+  deleted_at: 'deleted_at'
 };
 
-exports.Prisma.GoodsReceiptScalarFieldEnum = {
+exports.Prisma.SupplierScalarFieldEnum = {
   id: 'id',
-  poId: 'poId',
-  received: 'received',
-  createdAt: 'createdAt'
+  nama: 'nama',
+  telp: 'telp',
+  saldo_hutang: 'saldo_hutang',
+  created_at: 'created_at',
+  deleted_at: 'deleted_at'
 };
 
-exports.Prisma.InvoiceScalarFieldEnum = {
+exports.Prisma.PesananPembelianScalarFieldEnum = {
   id: 'id',
-  grId: 'grId',
-  invoiceNo: 'invoiceNo',
-  amount: 'amount',
-  createdAt: 'createdAt'
+  id_akun: 'id_akun',
+  id_supplier: 'id_supplier',
+  id_permintaan_pembelian: 'id_permintaan_pembelian',
+  invoice: 'invoice',
+  nama_pesanan: 'nama_pesanan',
+  total: 'total',
+  tipe_pembayaran: 'tipe_pembayaran',
+  nominal_pembayaran: 'nominal_pembayaran',
+  tanggal_jatuh_tempo: 'tanggal_jatuh_tempo',
+  created_at: 'created_at'
 };
 
-exports.Prisma.PaymentScalarFieldEnum = {
+exports.Prisma.PenerimaanBarangScalarFieldEnum = {
   id: 'id',
-  invoiceId: 'invoiceId',
-  paid: 'paid',
-  paidDate: 'paidDate',
-  createdAt: 'createdAt'
+  id_pesanan_pembelian: 'id_pesanan_pembelian',
+  tanggal_penerimaan: 'tanggal_penerimaan',
+  invoice_no: 'invoice_no',
+  nama_produk: 'nama_produk',
+  kuantitas: 'kuantitas',
+  status_pembayaran: 'status_pembayaran',
+  created_at: 'created_at'
+};
+
+exports.Prisma.PembayaranScalarFieldEnum = {
+  id: 'id',
+  id_pesanan_pembelian: 'id_pesanan_pembelian',
+  invoice_pembayaran_hutang: 'invoice_pembayaran_hutang',
+  nama_pembayaran_hutang: 'nama_pembayaran_hutang',
+  nominal_pembayaran_hutang: 'nominal_pembayaran_hutang',
+  created_at: 'created_at'
+};
+
+exports.Prisma.JurnalScalarFieldEnum = {
+  id: 'id',
+  id_akun: 'id_akun',
+  id_pesanan_pembelian: 'id_pesanan_pembelian',
+  id_hutang: 'id_hutang',
+  nama_jurnal_umum: 'nama_jurnal_umum',
+  debet: 'debet',
+  kredit: 'kredit',
+  created_at: 'created_at'
+};
+
+exports.Prisma.BukuBesarScalarFieldEnum = {
+  id: 'id',
+  id_akun: 'id_akun',
+  id_pesanan_pembelian: 'id_pesanan_pembelian',
+  id_hutang: 'id_hutang',
+  nama_buku_besar: 'nama_buku_besar',
+  debet: 'debet',
+  kredit: 'kredit',
+  saldo: 'saldo',
+  created_at: 'created_at'
 };
 
 exports.Prisma.SortOrder = {
@@ -155,18 +205,22 @@ exports.Prisma.NullsOrder = {
   first: 'first',
   last: 'last'
 };
-exports.Role = exports.$Enums.Role = {
-  Owner: 'Owner',
-  User: 'User'
+exports.TipePembayaran = exports.$Enums.TipePembayaran = {
+  Tunai: 'Tunai',
+  Kredit: 'Kredit'
 };
 
 exports.Prisma.ModelName = {
+  Role: 'Role',
   User: 'User',
-  PurchaseRequest: 'PurchaseRequest',
-  PurchaseOrder: 'PurchaseOrder',
-  GoodsReceipt: 'GoodsReceipt',
-  Invoice: 'Invoice',
-  Payment: 'Payment'
+  Akun: 'Akun',
+  PermintaanPembelian: 'PermintaanPembelian',
+  Supplier: 'Supplier',
+  PesananPembelian: 'PesananPembelian',
+  PenerimaanBarang: 'PenerimaanBarang',
+  Pembayaran: 'Pembayaran',
+  Jurnal: 'Jurnal',
+  BukuBesar: 'BukuBesar'
 };
 /**
  * Create the Client
@@ -207,6 +261,7 @@ const config = {
     "db"
   ],
   "activeProvider": "postgresql",
+  "postinstall": false,
   "inlineDatasources": {
     "db": {
       "url": {
@@ -215,13 +270,13 @@ const config = {
       }
     }
   },
-  "inlineSchema": "generator client {\n  provider = \"prisma-client-js\"\n  output   = \"../generated\"\n}\n\ndatasource db {\n  provider = \"postgresql\"\n  url      = env(\"DATABASE_URL\")\n}\n\nmodel User {\n  id        String   @id @default(cuid())\n  name      String\n  email     String   @unique\n  password  String\n  role      Role\n  createdAt DateTime @default(now())\n\n  @@map(\"users\")\n}\n\nmodel PurchaseRequest {\n  id        String   @id @default(cuid())\n  item      String\n  quantity  Int\n  status    String\n  createdAt DateTime @default(now())\n\n  @@map(\"purchase_requests\")\n}\n\nmodel PurchaseOrder {\n  id        String   @id @default(cuid())\n  prId      String\n  vendor    String\n  amount    Float\n  createdAt DateTime @default(now())\n\n  @@map(\"purchase_orders\")\n}\n\nmodel GoodsReceipt {\n  id        String   @id @default(cuid())\n  poId      String\n  received  Boolean\n  createdAt DateTime @default(now())\n\n  @@map(\"goods_receipts\")\n}\n\nmodel Invoice {\n  id        String   @id @default(cuid())\n  grId      String\n  invoiceNo String\n  amount    Float\n  createdAt DateTime @default(now())\n\n  @@map(\"invoices\")\n}\n\nmodel Payment {\n  id        String    @id @default(cuid())\n  invoiceId String\n  paid      Boolean\n  paidDate  DateTime?\n  createdAt DateTime  @default(now())\n\n  @@map(\"payments\")\n}\n\nenum Role {\n  Owner\n  User\n}\n",
-  "inlineSchemaHash": "446dc4788de434741b31aebd15caf51bc6b517f6189827deb1f33cc2b7672c41",
+  "inlineSchema": "generator client {\n  provider = \"prisma-client-js\"\n  output   = \"../generated\"\n}\n\ndatasource db {\n  provider = \"postgresql\"\n  url      = env(\"DATABASE_URL\")\n}\n\nmodel Role {\n  id         String   @id @default(cuid())\n  name       String\n  created_at DateTime @default(now())\n\n  users User[]\n\n  @@map(\"roles\")\n}\n\nmodel User {\n  id         String   @id @default(cuid())\n  name       String\n  email      String   @unique\n  password   String\n  id_role    String\n  created_at DateTime @default(now())\n\n  role Role @relation(fields: [id_role], references: [id])\n\n  @@map(\"users\")\n}\n\nmodel Akun {\n  id         String    @id @default(cuid())\n  kode       String    @unique\n  nama       String\n  total      Float\n  created_at DateTime  @default(now())\n  deleted_at DateTime?\n\n  pesanan_pembelian PesananPembelian[]\n  jurnal            Jurnal[]\n  buku_besar        BukuBesar[]\n\n  @@map(\"akuns\")\n}\n\nmodel PermintaanPembelian {\n  id          String    @id @default(cuid())\n  nama_produk String\n  harga       Int\n  created_at  DateTime  @default(now())\n  deleted_at  DateTime?\n\n  pesanan_pembelian PesananPembelian[]\n\n  @@map(\"permintaan_pembelians\")\n}\n\nmodel Supplier {\n  id           String    @id @default(cuid())\n  nama         String\n  telp         Int\n  saldo_hutang Float\n  created_at   DateTime  @default(now())\n  deleted_at   DateTime?\n\n  pesanan_pembelian PesananPembelian[]\n  jurnal            Jurnal[]\n  buku_besar        BukuBesar[]\n\n  @@map(\"suppliers\")\n}\n\nmodel PesananPembelian {\n  id                      String         @id @default(cuid())\n  id_akun                 String\n  id_supplier             String\n  id_permintaan_pembelian String\n  invoice                 String\n  nama_pesanan            String\n  total                   Int\n  tipe_pembayaran         TipePembayaran // enum\n  nominal_pembayaran      Int\n  tanggal_jatuh_tempo     DateTime\n  created_at              DateTime       @default(now())\n\n  akun                 Akun                @relation(fields: [id_akun], references: [id])\n  supplier             Supplier            @relation(fields: [id_supplier], references: [id])\n  permintaan_pembelian PermintaanPembelian @relation(fields: [id_permintaan_pembelian], references: [id])\n  penerimaan_barang    PenerimaanBarang[]\n  pembayaran           Pembayaran[]\n  jurnal               Jurnal[]\n  buku_besar           BukuBesar[]\n\n  @@map(\"pesanan_pembelians\")\n}\n\nmodel PenerimaanBarang {\n  id                   String         @id @default(cuid())\n  id_pesanan_pembelian String\n  tanggal_penerimaan   DateTime\n  invoice_no           String\n  nama_produk          String\n  kuantitas            Int\n  status_pembayaran    TipePembayaran // enum\n  created_at           DateTime       @default(now())\n\n  pesanan_pembelian PesananPembelian @relation(fields: [id_pesanan_pembelian], references: [id])\n\n  @@map(\"penerimaan_barangs\")\n}\n\nmodel Pembayaran {\n  id                        String   @id @default(cuid())\n  id_pesanan_pembelian      String\n  invoice_pembayaran_hutang String\n  nama_pembayaran_hutang    String\n  nominal_pembayaran_hutang Float\n  created_at                DateTime @default(now())\n\n  pesanan_pembelian PesananPembelian @relation(fields: [id_pesanan_pembelian], references: [id])\n\n  @@map(\"pembayarans\")\n}\n\nmodel Jurnal {\n  id                   String   @id @default(cuid())\n  id_akun              String\n  id_pesanan_pembelian String\n  id_hutang            String\n  nama_jurnal_umum     String\n  debet                Float\n  kredit               Float\n  created_at           DateTime @default(now())\n\n  akun              Akun             @relation(fields: [id_akun], references: [id])\n  pesanan_pembelian PesananPembelian @relation(fields: [id_pesanan_pembelian], references: [id])\n  hutang            Supplier         @relation(fields: [id_hutang], references: [id])\n\n  @@map(\"jurnals\")\n}\n\nmodel BukuBesar {\n  id                   String   @id @default(cuid())\n  id_akun              String\n  id_pesanan_pembelian String\n  id_hutang            String\n  nama_buku_besar      String\n  debet                Float\n  kredit               Float\n  saldo                Float\n  created_at           DateTime @default(now())\n\n  akun              Akun             @relation(fields: [id_akun], references: [id])\n  pesanan_pembelian PesananPembelian @relation(fields: [id_pesanan_pembelian], references: [id])\n  hutang            Supplier         @relation(fields: [id_hutang], references: [id])\n\n  @@map(\"buku_besars\")\n}\n\nenum TipePembayaran {\n  Tunai\n  Kredit\n}\n",
+  "inlineSchemaHash": "e4c5525db5e25b6a61efbb26b7265dad416d18a7d39e654f089771a96d921f61",
   "copyEngine": true
 }
 config.dirname = '/'
 
-config.runtimeDataModel = JSON.parse("{\"models\":{\"User\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"name\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"email\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"password\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"role\",\"kind\":\"enum\",\"type\":\"Role\"},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"}],\"dbName\":\"users\"},\"PurchaseRequest\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"item\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"quantity\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"status\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"}],\"dbName\":\"purchase_requests\"},\"PurchaseOrder\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"prId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"vendor\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"amount\",\"kind\":\"scalar\",\"type\":\"Float\"},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"}],\"dbName\":\"purchase_orders\"},\"GoodsReceipt\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"poId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"received\",\"kind\":\"scalar\",\"type\":\"Boolean\"},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"}],\"dbName\":\"goods_receipts\"},\"Invoice\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"grId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"invoiceNo\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"amount\",\"kind\":\"scalar\",\"type\":\"Float\"},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"}],\"dbName\":\"invoices\"},\"Payment\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"invoiceId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"paid\",\"kind\":\"scalar\",\"type\":\"Boolean\"},{\"name\":\"paidDate\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"}],\"dbName\":\"payments\"}},\"enums\":{},\"types\":{}}")
+config.runtimeDataModel = JSON.parse("{\"models\":{\"Role\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"name\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"created_at\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"users\",\"kind\":\"object\",\"type\":\"User\",\"relationName\":\"RoleToUser\"}],\"dbName\":\"roles\"},\"User\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"name\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"email\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"password\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"id_role\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"created_at\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"role\",\"kind\":\"object\",\"type\":\"Role\",\"relationName\":\"RoleToUser\"}],\"dbName\":\"users\"},\"Akun\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"kode\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"nama\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"total\",\"kind\":\"scalar\",\"type\":\"Float\"},{\"name\":\"created_at\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"deleted_at\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"pesanan_pembelian\",\"kind\":\"object\",\"type\":\"PesananPembelian\",\"relationName\":\"AkunToPesananPembelian\"},{\"name\":\"jurnal\",\"kind\":\"object\",\"type\":\"Jurnal\",\"relationName\":\"AkunToJurnal\"},{\"name\":\"buku_besar\",\"kind\":\"object\",\"type\":\"BukuBesar\",\"relationName\":\"AkunToBukuBesar\"}],\"dbName\":\"akuns\"},\"PermintaanPembelian\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"nama_produk\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"harga\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"created_at\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"deleted_at\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"pesanan_pembelian\",\"kind\":\"object\",\"type\":\"PesananPembelian\",\"relationName\":\"PermintaanPembelianToPesananPembelian\"}],\"dbName\":\"permintaan_pembelians\"},\"Supplier\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"nama\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"telp\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"saldo_hutang\",\"kind\":\"scalar\",\"type\":\"Float\"},{\"name\":\"created_at\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"deleted_at\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"pesanan_pembelian\",\"kind\":\"object\",\"type\":\"PesananPembelian\",\"relationName\":\"PesananPembelianToSupplier\"},{\"name\":\"jurnal\",\"kind\":\"object\",\"type\":\"Jurnal\",\"relationName\":\"JurnalToSupplier\"},{\"name\":\"buku_besar\",\"kind\":\"object\",\"type\":\"BukuBesar\",\"relationName\":\"BukuBesarToSupplier\"}],\"dbName\":\"suppliers\"},\"PesananPembelian\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"id_akun\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"id_supplier\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"id_permintaan_pembelian\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"invoice\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"nama_pesanan\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"total\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"tipe_pembayaran\",\"kind\":\"enum\",\"type\":\"TipePembayaran\"},{\"name\":\"nominal_pembayaran\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"tanggal_jatuh_tempo\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"created_at\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"akun\",\"kind\":\"object\",\"type\":\"Akun\",\"relationName\":\"AkunToPesananPembelian\"},{\"name\":\"supplier\",\"kind\":\"object\",\"type\":\"Supplier\",\"relationName\":\"PesananPembelianToSupplier\"},{\"name\":\"permintaan_pembelian\",\"kind\":\"object\",\"type\":\"PermintaanPembelian\",\"relationName\":\"PermintaanPembelianToPesananPembelian\"},{\"name\":\"penerimaan_barang\",\"kind\":\"object\",\"type\":\"PenerimaanBarang\",\"relationName\":\"PenerimaanBarangToPesananPembelian\"},{\"name\":\"pembayaran\",\"kind\":\"object\",\"type\":\"Pembayaran\",\"relationName\":\"PembayaranToPesananPembelian\"},{\"name\":\"jurnal\",\"kind\":\"object\",\"type\":\"Jurnal\",\"relationName\":\"JurnalToPesananPembelian\"},{\"name\":\"buku_besar\",\"kind\":\"object\",\"type\":\"BukuBesar\",\"relationName\":\"BukuBesarToPesananPembelian\"}],\"dbName\":\"pesanan_pembelians\"},\"PenerimaanBarang\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"id_pesanan_pembelian\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"tanggal_penerimaan\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"invoice_no\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"nama_produk\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"kuantitas\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"status_pembayaran\",\"kind\":\"enum\",\"type\":\"TipePembayaran\"},{\"name\":\"created_at\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"pesanan_pembelian\",\"kind\":\"object\",\"type\":\"PesananPembelian\",\"relationName\":\"PenerimaanBarangToPesananPembelian\"}],\"dbName\":\"penerimaan_barangs\"},\"Pembayaran\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"id_pesanan_pembelian\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"invoice_pembayaran_hutang\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"nama_pembayaran_hutang\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"nominal_pembayaran_hutang\",\"kind\":\"scalar\",\"type\":\"Float\"},{\"name\":\"created_at\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"pesanan_pembelian\",\"kind\":\"object\",\"type\":\"PesananPembelian\",\"relationName\":\"PembayaranToPesananPembelian\"}],\"dbName\":\"pembayarans\"},\"Jurnal\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"id_akun\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"id_pesanan_pembelian\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"id_hutang\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"nama_jurnal_umum\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"debet\",\"kind\":\"scalar\",\"type\":\"Float\"},{\"name\":\"kredit\",\"kind\":\"scalar\",\"type\":\"Float\"},{\"name\":\"created_at\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"akun\",\"kind\":\"object\",\"type\":\"Akun\",\"relationName\":\"AkunToJurnal\"},{\"name\":\"pesanan_pembelian\",\"kind\":\"object\",\"type\":\"PesananPembelian\",\"relationName\":\"JurnalToPesananPembelian\"},{\"name\":\"hutang\",\"kind\":\"object\",\"type\":\"Supplier\",\"relationName\":\"JurnalToSupplier\"}],\"dbName\":\"jurnals\"},\"BukuBesar\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"id_akun\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"id_pesanan_pembelian\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"id_hutang\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"nama_buku_besar\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"debet\",\"kind\":\"scalar\",\"type\":\"Float\"},{\"name\":\"kredit\",\"kind\":\"scalar\",\"type\":\"Float\"},{\"name\":\"saldo\",\"kind\":\"scalar\",\"type\":\"Float\"},{\"name\":\"created_at\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"akun\",\"kind\":\"object\",\"type\":\"Akun\",\"relationName\":\"AkunToBukuBesar\"},{\"name\":\"pesanan_pembelian\",\"kind\":\"object\",\"type\":\"PesananPembelian\",\"relationName\":\"BukuBesarToPesananPembelian\"},{\"name\":\"hutang\",\"kind\":\"object\",\"type\":\"Supplier\",\"relationName\":\"BukuBesarToSupplier\"}],\"dbName\":\"buku_besars\"}},\"enums\":{},\"types\":{}}")
 defineDmmfProperty(exports.Prisma, config.runtimeDataModel)
 config.engineWasm = {
   getRuntime: async () => require('./query_engine_bg.js'),

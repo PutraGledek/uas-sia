@@ -14,52 +14,72 @@ export type PrismaPromise<T> = $Public.PrismaPromise<T>
 
 
 /**
+ * Model Role
+ * 
+ */
+export type Role = $Result.DefaultSelection<Prisma.$RolePayload>
+/**
  * Model User
  * 
  */
 export type User = $Result.DefaultSelection<Prisma.$UserPayload>
 /**
- * Model PurchaseRequest
+ * Model Akun
  * 
  */
-export type PurchaseRequest = $Result.DefaultSelection<Prisma.$PurchaseRequestPayload>
+export type Akun = $Result.DefaultSelection<Prisma.$AkunPayload>
 /**
- * Model PurchaseOrder
+ * Model PermintaanPembelian
  * 
  */
-export type PurchaseOrder = $Result.DefaultSelection<Prisma.$PurchaseOrderPayload>
+export type PermintaanPembelian = $Result.DefaultSelection<Prisma.$PermintaanPembelianPayload>
 /**
- * Model GoodsReceipt
+ * Model Supplier
  * 
  */
-export type GoodsReceipt = $Result.DefaultSelection<Prisma.$GoodsReceiptPayload>
+export type Supplier = $Result.DefaultSelection<Prisma.$SupplierPayload>
 /**
- * Model Invoice
+ * Model PesananPembelian
  * 
  */
-export type Invoice = $Result.DefaultSelection<Prisma.$InvoicePayload>
+export type PesananPembelian = $Result.DefaultSelection<Prisma.$PesananPembelianPayload>
 /**
- * Model Payment
+ * Model PenerimaanBarang
  * 
  */
-export type Payment = $Result.DefaultSelection<Prisma.$PaymentPayload>
+export type PenerimaanBarang = $Result.DefaultSelection<Prisma.$PenerimaanBarangPayload>
+/**
+ * Model Pembayaran
+ * 
+ */
+export type Pembayaran = $Result.DefaultSelection<Prisma.$PembayaranPayload>
+/**
+ * Model Jurnal
+ * 
+ */
+export type Jurnal = $Result.DefaultSelection<Prisma.$JurnalPayload>
+/**
+ * Model BukuBesar
+ * 
+ */
+export type BukuBesar = $Result.DefaultSelection<Prisma.$BukuBesarPayload>
 
 /**
  * Enums
  */
 export namespace $Enums {
-  export const Role: {
-  Owner: 'Owner',
-  User: 'User'
+  export const TipePembayaran: {
+  Tunai: 'Tunai',
+  Kredit: 'Kredit'
 };
 
-export type Role = (typeof Role)[keyof typeof Role]
+export type TipePembayaran = (typeof TipePembayaran)[keyof typeof TipePembayaran]
 
 }
 
-export type Role = $Enums.Role
+export type TipePembayaran = $Enums.TipePembayaran
 
-export const Role: typeof $Enums.Role
+export const TipePembayaran: typeof $Enums.TipePembayaran
 
 /**
  * ##  Prisma Client ʲˢ
@@ -68,8 +88,8 @@ export const Role: typeof $Enums.Role
  * @example
  * ```
  * const prisma = new PrismaClient()
- * // Fetch zero or more Users
- * const users = await prisma.user.findMany()
+ * // Fetch zero or more Roles
+ * const roles = await prisma.role.findMany()
  * ```
  *
  *
@@ -89,8 +109,8 @@ export class PrismaClient<
    * @example
    * ```
    * const prisma = new PrismaClient()
-   * // Fetch zero or more Users
-   * const users = await prisma.user.findMany()
+   * // Fetch zero or more Roles
+   * const roles = await prisma.role.findMany()
    * ```
    *
    *
@@ -180,6 +200,16 @@ export class PrismaClient<
   }>>
 
       /**
+   * `prisma.role`: Exposes CRUD operations for the **Role** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Roles
+    * const roles = await prisma.role.findMany()
+    * ```
+    */
+  get role(): Prisma.RoleDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.user`: Exposes CRUD operations for the **User** model.
     * Example usage:
     * ```ts
@@ -190,54 +220,84 @@ export class PrismaClient<
   get user(): Prisma.UserDelegate<ExtArgs, ClientOptions>;
 
   /**
-   * `prisma.purchaseRequest`: Exposes CRUD operations for the **PurchaseRequest** model.
+   * `prisma.akun`: Exposes CRUD operations for the **Akun** model.
     * Example usage:
     * ```ts
-    * // Fetch zero or more PurchaseRequests
-    * const purchaseRequests = await prisma.purchaseRequest.findMany()
+    * // Fetch zero or more Akuns
+    * const akuns = await prisma.akun.findMany()
     * ```
     */
-  get purchaseRequest(): Prisma.PurchaseRequestDelegate<ExtArgs, ClientOptions>;
+  get akun(): Prisma.AkunDelegate<ExtArgs, ClientOptions>;
 
   /**
-   * `prisma.purchaseOrder`: Exposes CRUD operations for the **PurchaseOrder** model.
+   * `prisma.permintaanPembelian`: Exposes CRUD operations for the **PermintaanPembelian** model.
     * Example usage:
     * ```ts
-    * // Fetch zero or more PurchaseOrders
-    * const purchaseOrders = await prisma.purchaseOrder.findMany()
+    * // Fetch zero or more PermintaanPembelians
+    * const permintaanPembelians = await prisma.permintaanPembelian.findMany()
     * ```
     */
-  get purchaseOrder(): Prisma.PurchaseOrderDelegate<ExtArgs, ClientOptions>;
+  get permintaanPembelian(): Prisma.PermintaanPembelianDelegate<ExtArgs, ClientOptions>;
 
   /**
-   * `prisma.goodsReceipt`: Exposes CRUD operations for the **GoodsReceipt** model.
+   * `prisma.supplier`: Exposes CRUD operations for the **Supplier** model.
     * Example usage:
     * ```ts
-    * // Fetch zero or more GoodsReceipts
-    * const goodsReceipts = await prisma.goodsReceipt.findMany()
+    * // Fetch zero or more Suppliers
+    * const suppliers = await prisma.supplier.findMany()
     * ```
     */
-  get goodsReceipt(): Prisma.GoodsReceiptDelegate<ExtArgs, ClientOptions>;
+  get supplier(): Prisma.SupplierDelegate<ExtArgs, ClientOptions>;
 
   /**
-   * `prisma.invoice`: Exposes CRUD operations for the **Invoice** model.
+   * `prisma.pesananPembelian`: Exposes CRUD operations for the **PesananPembelian** model.
     * Example usage:
     * ```ts
-    * // Fetch zero or more Invoices
-    * const invoices = await prisma.invoice.findMany()
+    * // Fetch zero or more PesananPembelians
+    * const pesananPembelians = await prisma.pesananPembelian.findMany()
     * ```
     */
-  get invoice(): Prisma.InvoiceDelegate<ExtArgs, ClientOptions>;
+  get pesananPembelian(): Prisma.PesananPembelianDelegate<ExtArgs, ClientOptions>;
 
   /**
-   * `prisma.payment`: Exposes CRUD operations for the **Payment** model.
+   * `prisma.penerimaanBarang`: Exposes CRUD operations for the **PenerimaanBarang** model.
     * Example usage:
     * ```ts
-    * // Fetch zero or more Payments
-    * const payments = await prisma.payment.findMany()
+    * // Fetch zero or more PenerimaanBarangs
+    * const penerimaanBarangs = await prisma.penerimaanBarang.findMany()
     * ```
     */
-  get payment(): Prisma.PaymentDelegate<ExtArgs, ClientOptions>;
+  get penerimaanBarang(): Prisma.PenerimaanBarangDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.pembayaran`: Exposes CRUD operations for the **Pembayaran** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Pembayarans
+    * const pembayarans = await prisma.pembayaran.findMany()
+    * ```
+    */
+  get pembayaran(): Prisma.PembayaranDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.jurnal`: Exposes CRUD operations for the **Jurnal** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Jurnals
+    * const jurnals = await prisma.jurnal.findMany()
+    * ```
+    */
+  get jurnal(): Prisma.JurnalDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.bukuBesar`: Exposes CRUD operations for the **BukuBesar** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more BukuBesars
+    * const bukuBesars = await prisma.bukuBesar.findMany()
+    * ```
+    */
+  get bukuBesar(): Prisma.BukuBesarDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -679,12 +739,16 @@ export namespace Prisma {
 
 
   export const ModelName: {
+    Role: 'Role',
     User: 'User',
-    PurchaseRequest: 'PurchaseRequest',
-    PurchaseOrder: 'PurchaseOrder',
-    GoodsReceipt: 'GoodsReceipt',
-    Invoice: 'Invoice',
-    Payment: 'Payment'
+    Akun: 'Akun',
+    PermintaanPembelian: 'PermintaanPembelian',
+    Supplier: 'Supplier',
+    PesananPembelian: 'PesananPembelian',
+    PenerimaanBarang: 'PenerimaanBarang',
+    Pembayaran: 'Pembayaran',
+    Jurnal: 'Jurnal',
+    BukuBesar: 'BukuBesar'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -703,10 +767,84 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "purchaseRequest" | "purchaseOrder" | "goodsReceipt" | "invoice" | "payment"
+      modelProps: "role" | "user" | "akun" | "permintaanPembelian" | "supplier" | "pesananPembelian" | "penerimaanBarang" | "pembayaran" | "jurnal" | "bukuBesar"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
+      Role: {
+        payload: Prisma.$RolePayload<ExtArgs>
+        fields: Prisma.RoleFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.RoleFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RolePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.RoleFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RolePayload>
+          }
+          findFirst: {
+            args: Prisma.RoleFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RolePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.RoleFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RolePayload>
+          }
+          findMany: {
+            args: Prisma.RoleFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RolePayload>[]
+          }
+          create: {
+            args: Prisma.RoleCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RolePayload>
+          }
+          createMany: {
+            args: Prisma.RoleCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.RoleCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RolePayload>[]
+          }
+          delete: {
+            args: Prisma.RoleDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RolePayload>
+          }
+          update: {
+            args: Prisma.RoleUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RolePayload>
+          }
+          deleteMany: {
+            args: Prisma.RoleDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.RoleUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.RoleUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RolePayload>[]
+          }
+          upsert: {
+            args: Prisma.RoleUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RolePayload>
+          }
+          aggregate: {
+            args: Prisma.RoleAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateRole>
+          }
+          groupBy: {
+            args: Prisma.RoleGroupByArgs<ExtArgs>
+            result: $Utils.Optional<RoleGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.RoleCountArgs<ExtArgs>
+            result: $Utils.Optional<RoleCountAggregateOutputType> | number
+          }
+        }
+      }
       User: {
         payload: Prisma.$UserPayload<ExtArgs>
         fields: Prisma.UserFieldRefs
@@ -781,373 +919,595 @@ export namespace Prisma {
           }
         }
       }
-      PurchaseRequest: {
-        payload: Prisma.$PurchaseRequestPayload<ExtArgs>
-        fields: Prisma.PurchaseRequestFieldRefs
+      Akun: {
+        payload: Prisma.$AkunPayload<ExtArgs>
+        fields: Prisma.AkunFieldRefs
         operations: {
           findUnique: {
-            args: Prisma.PurchaseRequestFindUniqueArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PurchaseRequestPayload> | null
+            args: Prisma.AkunFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AkunPayload> | null
           }
           findUniqueOrThrow: {
-            args: Prisma.PurchaseRequestFindUniqueOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PurchaseRequestPayload>
+            args: Prisma.AkunFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AkunPayload>
           }
           findFirst: {
-            args: Prisma.PurchaseRequestFindFirstArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PurchaseRequestPayload> | null
+            args: Prisma.AkunFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AkunPayload> | null
           }
           findFirstOrThrow: {
-            args: Prisma.PurchaseRequestFindFirstOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PurchaseRequestPayload>
+            args: Prisma.AkunFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AkunPayload>
           }
           findMany: {
-            args: Prisma.PurchaseRequestFindManyArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PurchaseRequestPayload>[]
+            args: Prisma.AkunFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AkunPayload>[]
           }
           create: {
-            args: Prisma.PurchaseRequestCreateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PurchaseRequestPayload>
+            args: Prisma.AkunCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AkunPayload>
           }
           createMany: {
-            args: Prisma.PurchaseRequestCreateManyArgs<ExtArgs>
+            args: Prisma.AkunCreateManyArgs<ExtArgs>
             result: BatchPayload
           }
           createManyAndReturn: {
-            args: Prisma.PurchaseRequestCreateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PurchaseRequestPayload>[]
+            args: Prisma.AkunCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AkunPayload>[]
           }
           delete: {
-            args: Prisma.PurchaseRequestDeleteArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PurchaseRequestPayload>
+            args: Prisma.AkunDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AkunPayload>
           }
           update: {
-            args: Prisma.PurchaseRequestUpdateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PurchaseRequestPayload>
+            args: Prisma.AkunUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AkunPayload>
           }
           deleteMany: {
-            args: Prisma.PurchaseRequestDeleteManyArgs<ExtArgs>
+            args: Prisma.AkunDeleteManyArgs<ExtArgs>
             result: BatchPayload
           }
           updateMany: {
-            args: Prisma.PurchaseRequestUpdateManyArgs<ExtArgs>
+            args: Prisma.AkunUpdateManyArgs<ExtArgs>
             result: BatchPayload
           }
           updateManyAndReturn: {
-            args: Prisma.PurchaseRequestUpdateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PurchaseRequestPayload>[]
+            args: Prisma.AkunUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AkunPayload>[]
           }
           upsert: {
-            args: Prisma.PurchaseRequestUpsertArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PurchaseRequestPayload>
+            args: Prisma.AkunUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AkunPayload>
           }
           aggregate: {
-            args: Prisma.PurchaseRequestAggregateArgs<ExtArgs>
-            result: $Utils.Optional<AggregatePurchaseRequest>
+            args: Prisma.AkunAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateAkun>
           }
           groupBy: {
-            args: Prisma.PurchaseRequestGroupByArgs<ExtArgs>
-            result: $Utils.Optional<PurchaseRequestGroupByOutputType>[]
+            args: Prisma.AkunGroupByArgs<ExtArgs>
+            result: $Utils.Optional<AkunGroupByOutputType>[]
           }
           count: {
-            args: Prisma.PurchaseRequestCountArgs<ExtArgs>
-            result: $Utils.Optional<PurchaseRequestCountAggregateOutputType> | number
+            args: Prisma.AkunCountArgs<ExtArgs>
+            result: $Utils.Optional<AkunCountAggregateOutputType> | number
           }
         }
       }
-      PurchaseOrder: {
-        payload: Prisma.$PurchaseOrderPayload<ExtArgs>
-        fields: Prisma.PurchaseOrderFieldRefs
+      PermintaanPembelian: {
+        payload: Prisma.$PermintaanPembelianPayload<ExtArgs>
+        fields: Prisma.PermintaanPembelianFieldRefs
         operations: {
           findUnique: {
-            args: Prisma.PurchaseOrderFindUniqueArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PurchaseOrderPayload> | null
+            args: Prisma.PermintaanPembelianFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PermintaanPembelianPayload> | null
           }
           findUniqueOrThrow: {
-            args: Prisma.PurchaseOrderFindUniqueOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PurchaseOrderPayload>
+            args: Prisma.PermintaanPembelianFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PermintaanPembelianPayload>
           }
           findFirst: {
-            args: Prisma.PurchaseOrderFindFirstArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PurchaseOrderPayload> | null
+            args: Prisma.PermintaanPembelianFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PermintaanPembelianPayload> | null
           }
           findFirstOrThrow: {
-            args: Prisma.PurchaseOrderFindFirstOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PurchaseOrderPayload>
+            args: Prisma.PermintaanPembelianFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PermintaanPembelianPayload>
           }
           findMany: {
-            args: Prisma.PurchaseOrderFindManyArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PurchaseOrderPayload>[]
+            args: Prisma.PermintaanPembelianFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PermintaanPembelianPayload>[]
           }
           create: {
-            args: Prisma.PurchaseOrderCreateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PurchaseOrderPayload>
+            args: Prisma.PermintaanPembelianCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PermintaanPembelianPayload>
           }
           createMany: {
-            args: Prisma.PurchaseOrderCreateManyArgs<ExtArgs>
+            args: Prisma.PermintaanPembelianCreateManyArgs<ExtArgs>
             result: BatchPayload
           }
           createManyAndReturn: {
-            args: Prisma.PurchaseOrderCreateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PurchaseOrderPayload>[]
+            args: Prisma.PermintaanPembelianCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PermintaanPembelianPayload>[]
           }
           delete: {
-            args: Prisma.PurchaseOrderDeleteArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PurchaseOrderPayload>
+            args: Prisma.PermintaanPembelianDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PermintaanPembelianPayload>
           }
           update: {
-            args: Prisma.PurchaseOrderUpdateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PurchaseOrderPayload>
+            args: Prisma.PermintaanPembelianUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PermintaanPembelianPayload>
           }
           deleteMany: {
-            args: Prisma.PurchaseOrderDeleteManyArgs<ExtArgs>
+            args: Prisma.PermintaanPembelianDeleteManyArgs<ExtArgs>
             result: BatchPayload
           }
           updateMany: {
-            args: Prisma.PurchaseOrderUpdateManyArgs<ExtArgs>
+            args: Prisma.PermintaanPembelianUpdateManyArgs<ExtArgs>
             result: BatchPayload
           }
           updateManyAndReturn: {
-            args: Prisma.PurchaseOrderUpdateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PurchaseOrderPayload>[]
+            args: Prisma.PermintaanPembelianUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PermintaanPembelianPayload>[]
           }
           upsert: {
-            args: Prisma.PurchaseOrderUpsertArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PurchaseOrderPayload>
+            args: Prisma.PermintaanPembelianUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PermintaanPembelianPayload>
           }
           aggregate: {
-            args: Prisma.PurchaseOrderAggregateArgs<ExtArgs>
-            result: $Utils.Optional<AggregatePurchaseOrder>
+            args: Prisma.PermintaanPembelianAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePermintaanPembelian>
           }
           groupBy: {
-            args: Prisma.PurchaseOrderGroupByArgs<ExtArgs>
-            result: $Utils.Optional<PurchaseOrderGroupByOutputType>[]
+            args: Prisma.PermintaanPembelianGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PermintaanPembelianGroupByOutputType>[]
           }
           count: {
-            args: Prisma.PurchaseOrderCountArgs<ExtArgs>
-            result: $Utils.Optional<PurchaseOrderCountAggregateOutputType> | number
+            args: Prisma.PermintaanPembelianCountArgs<ExtArgs>
+            result: $Utils.Optional<PermintaanPembelianCountAggregateOutputType> | number
           }
         }
       }
-      GoodsReceipt: {
-        payload: Prisma.$GoodsReceiptPayload<ExtArgs>
-        fields: Prisma.GoodsReceiptFieldRefs
+      Supplier: {
+        payload: Prisma.$SupplierPayload<ExtArgs>
+        fields: Prisma.SupplierFieldRefs
         operations: {
           findUnique: {
-            args: Prisma.GoodsReceiptFindUniqueArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$GoodsReceiptPayload> | null
+            args: Prisma.SupplierFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplierPayload> | null
           }
           findUniqueOrThrow: {
-            args: Prisma.GoodsReceiptFindUniqueOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$GoodsReceiptPayload>
+            args: Prisma.SupplierFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplierPayload>
           }
           findFirst: {
-            args: Prisma.GoodsReceiptFindFirstArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$GoodsReceiptPayload> | null
+            args: Prisma.SupplierFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplierPayload> | null
           }
           findFirstOrThrow: {
-            args: Prisma.GoodsReceiptFindFirstOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$GoodsReceiptPayload>
+            args: Prisma.SupplierFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplierPayload>
           }
           findMany: {
-            args: Prisma.GoodsReceiptFindManyArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$GoodsReceiptPayload>[]
+            args: Prisma.SupplierFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplierPayload>[]
           }
           create: {
-            args: Prisma.GoodsReceiptCreateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$GoodsReceiptPayload>
+            args: Prisma.SupplierCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplierPayload>
           }
           createMany: {
-            args: Prisma.GoodsReceiptCreateManyArgs<ExtArgs>
+            args: Prisma.SupplierCreateManyArgs<ExtArgs>
             result: BatchPayload
           }
           createManyAndReturn: {
-            args: Prisma.GoodsReceiptCreateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$GoodsReceiptPayload>[]
+            args: Prisma.SupplierCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplierPayload>[]
           }
           delete: {
-            args: Prisma.GoodsReceiptDeleteArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$GoodsReceiptPayload>
+            args: Prisma.SupplierDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplierPayload>
           }
           update: {
-            args: Prisma.GoodsReceiptUpdateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$GoodsReceiptPayload>
+            args: Prisma.SupplierUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplierPayload>
           }
           deleteMany: {
-            args: Prisma.GoodsReceiptDeleteManyArgs<ExtArgs>
+            args: Prisma.SupplierDeleteManyArgs<ExtArgs>
             result: BatchPayload
           }
           updateMany: {
-            args: Prisma.GoodsReceiptUpdateManyArgs<ExtArgs>
+            args: Prisma.SupplierUpdateManyArgs<ExtArgs>
             result: BatchPayload
           }
           updateManyAndReturn: {
-            args: Prisma.GoodsReceiptUpdateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$GoodsReceiptPayload>[]
+            args: Prisma.SupplierUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplierPayload>[]
           }
           upsert: {
-            args: Prisma.GoodsReceiptUpsertArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$GoodsReceiptPayload>
+            args: Prisma.SupplierUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplierPayload>
           }
           aggregate: {
-            args: Prisma.GoodsReceiptAggregateArgs<ExtArgs>
-            result: $Utils.Optional<AggregateGoodsReceipt>
+            args: Prisma.SupplierAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateSupplier>
           }
           groupBy: {
-            args: Prisma.GoodsReceiptGroupByArgs<ExtArgs>
-            result: $Utils.Optional<GoodsReceiptGroupByOutputType>[]
+            args: Prisma.SupplierGroupByArgs<ExtArgs>
+            result: $Utils.Optional<SupplierGroupByOutputType>[]
           }
           count: {
-            args: Prisma.GoodsReceiptCountArgs<ExtArgs>
-            result: $Utils.Optional<GoodsReceiptCountAggregateOutputType> | number
+            args: Prisma.SupplierCountArgs<ExtArgs>
+            result: $Utils.Optional<SupplierCountAggregateOutputType> | number
           }
         }
       }
-      Invoice: {
-        payload: Prisma.$InvoicePayload<ExtArgs>
-        fields: Prisma.InvoiceFieldRefs
+      PesananPembelian: {
+        payload: Prisma.$PesananPembelianPayload<ExtArgs>
+        fields: Prisma.PesananPembelianFieldRefs
         operations: {
           findUnique: {
-            args: Prisma.InvoiceFindUniqueArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$InvoicePayload> | null
+            args: Prisma.PesananPembelianFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PesananPembelianPayload> | null
           }
           findUniqueOrThrow: {
-            args: Prisma.InvoiceFindUniqueOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$InvoicePayload>
+            args: Prisma.PesananPembelianFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PesananPembelianPayload>
           }
           findFirst: {
-            args: Prisma.InvoiceFindFirstArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$InvoicePayload> | null
+            args: Prisma.PesananPembelianFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PesananPembelianPayload> | null
           }
           findFirstOrThrow: {
-            args: Prisma.InvoiceFindFirstOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$InvoicePayload>
+            args: Prisma.PesananPembelianFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PesananPembelianPayload>
           }
           findMany: {
-            args: Prisma.InvoiceFindManyArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$InvoicePayload>[]
+            args: Prisma.PesananPembelianFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PesananPembelianPayload>[]
           }
           create: {
-            args: Prisma.InvoiceCreateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$InvoicePayload>
+            args: Prisma.PesananPembelianCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PesananPembelianPayload>
           }
           createMany: {
-            args: Prisma.InvoiceCreateManyArgs<ExtArgs>
+            args: Prisma.PesananPembelianCreateManyArgs<ExtArgs>
             result: BatchPayload
           }
           createManyAndReturn: {
-            args: Prisma.InvoiceCreateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$InvoicePayload>[]
+            args: Prisma.PesananPembelianCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PesananPembelianPayload>[]
           }
           delete: {
-            args: Prisma.InvoiceDeleteArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$InvoicePayload>
+            args: Prisma.PesananPembelianDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PesananPembelianPayload>
           }
           update: {
-            args: Prisma.InvoiceUpdateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$InvoicePayload>
+            args: Prisma.PesananPembelianUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PesananPembelianPayload>
           }
           deleteMany: {
-            args: Prisma.InvoiceDeleteManyArgs<ExtArgs>
+            args: Prisma.PesananPembelianDeleteManyArgs<ExtArgs>
             result: BatchPayload
           }
           updateMany: {
-            args: Prisma.InvoiceUpdateManyArgs<ExtArgs>
+            args: Prisma.PesananPembelianUpdateManyArgs<ExtArgs>
             result: BatchPayload
           }
           updateManyAndReturn: {
-            args: Prisma.InvoiceUpdateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$InvoicePayload>[]
+            args: Prisma.PesananPembelianUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PesananPembelianPayload>[]
           }
           upsert: {
-            args: Prisma.InvoiceUpsertArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$InvoicePayload>
+            args: Prisma.PesananPembelianUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PesananPembelianPayload>
           }
           aggregate: {
-            args: Prisma.InvoiceAggregateArgs<ExtArgs>
-            result: $Utils.Optional<AggregateInvoice>
+            args: Prisma.PesananPembelianAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePesananPembelian>
           }
           groupBy: {
-            args: Prisma.InvoiceGroupByArgs<ExtArgs>
-            result: $Utils.Optional<InvoiceGroupByOutputType>[]
+            args: Prisma.PesananPembelianGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PesananPembelianGroupByOutputType>[]
           }
           count: {
-            args: Prisma.InvoiceCountArgs<ExtArgs>
-            result: $Utils.Optional<InvoiceCountAggregateOutputType> | number
+            args: Prisma.PesananPembelianCountArgs<ExtArgs>
+            result: $Utils.Optional<PesananPembelianCountAggregateOutputType> | number
           }
         }
       }
-      Payment: {
-        payload: Prisma.$PaymentPayload<ExtArgs>
-        fields: Prisma.PaymentFieldRefs
+      PenerimaanBarang: {
+        payload: Prisma.$PenerimaanBarangPayload<ExtArgs>
+        fields: Prisma.PenerimaanBarangFieldRefs
         operations: {
           findUnique: {
-            args: Prisma.PaymentFindUniqueArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PaymentPayload> | null
+            args: Prisma.PenerimaanBarangFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PenerimaanBarangPayload> | null
           }
           findUniqueOrThrow: {
-            args: Prisma.PaymentFindUniqueOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PaymentPayload>
+            args: Prisma.PenerimaanBarangFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PenerimaanBarangPayload>
           }
           findFirst: {
-            args: Prisma.PaymentFindFirstArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PaymentPayload> | null
+            args: Prisma.PenerimaanBarangFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PenerimaanBarangPayload> | null
           }
           findFirstOrThrow: {
-            args: Prisma.PaymentFindFirstOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PaymentPayload>
+            args: Prisma.PenerimaanBarangFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PenerimaanBarangPayload>
           }
           findMany: {
-            args: Prisma.PaymentFindManyArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PaymentPayload>[]
+            args: Prisma.PenerimaanBarangFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PenerimaanBarangPayload>[]
           }
           create: {
-            args: Prisma.PaymentCreateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PaymentPayload>
+            args: Prisma.PenerimaanBarangCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PenerimaanBarangPayload>
           }
           createMany: {
-            args: Prisma.PaymentCreateManyArgs<ExtArgs>
+            args: Prisma.PenerimaanBarangCreateManyArgs<ExtArgs>
             result: BatchPayload
           }
           createManyAndReturn: {
-            args: Prisma.PaymentCreateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PaymentPayload>[]
+            args: Prisma.PenerimaanBarangCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PenerimaanBarangPayload>[]
           }
           delete: {
-            args: Prisma.PaymentDeleteArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PaymentPayload>
+            args: Prisma.PenerimaanBarangDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PenerimaanBarangPayload>
           }
           update: {
-            args: Prisma.PaymentUpdateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PaymentPayload>
+            args: Prisma.PenerimaanBarangUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PenerimaanBarangPayload>
           }
           deleteMany: {
-            args: Prisma.PaymentDeleteManyArgs<ExtArgs>
+            args: Prisma.PenerimaanBarangDeleteManyArgs<ExtArgs>
             result: BatchPayload
           }
           updateMany: {
-            args: Prisma.PaymentUpdateManyArgs<ExtArgs>
+            args: Prisma.PenerimaanBarangUpdateManyArgs<ExtArgs>
             result: BatchPayload
           }
           updateManyAndReturn: {
-            args: Prisma.PaymentUpdateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PaymentPayload>[]
+            args: Prisma.PenerimaanBarangUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PenerimaanBarangPayload>[]
           }
           upsert: {
-            args: Prisma.PaymentUpsertArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PaymentPayload>
+            args: Prisma.PenerimaanBarangUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PenerimaanBarangPayload>
           }
           aggregate: {
-            args: Prisma.PaymentAggregateArgs<ExtArgs>
-            result: $Utils.Optional<AggregatePayment>
+            args: Prisma.PenerimaanBarangAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePenerimaanBarang>
           }
           groupBy: {
-            args: Prisma.PaymentGroupByArgs<ExtArgs>
-            result: $Utils.Optional<PaymentGroupByOutputType>[]
+            args: Prisma.PenerimaanBarangGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PenerimaanBarangGroupByOutputType>[]
           }
           count: {
-            args: Prisma.PaymentCountArgs<ExtArgs>
-            result: $Utils.Optional<PaymentCountAggregateOutputType> | number
+            args: Prisma.PenerimaanBarangCountArgs<ExtArgs>
+            result: $Utils.Optional<PenerimaanBarangCountAggregateOutputType> | number
+          }
+        }
+      }
+      Pembayaran: {
+        payload: Prisma.$PembayaranPayload<ExtArgs>
+        fields: Prisma.PembayaranFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PembayaranFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PembayaranPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PembayaranFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PembayaranPayload>
+          }
+          findFirst: {
+            args: Prisma.PembayaranFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PembayaranPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PembayaranFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PembayaranPayload>
+          }
+          findMany: {
+            args: Prisma.PembayaranFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PembayaranPayload>[]
+          }
+          create: {
+            args: Prisma.PembayaranCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PembayaranPayload>
+          }
+          createMany: {
+            args: Prisma.PembayaranCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.PembayaranCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PembayaranPayload>[]
+          }
+          delete: {
+            args: Prisma.PembayaranDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PembayaranPayload>
+          }
+          update: {
+            args: Prisma.PembayaranUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PembayaranPayload>
+          }
+          deleteMany: {
+            args: Prisma.PembayaranDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PembayaranUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.PembayaranUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PembayaranPayload>[]
+          }
+          upsert: {
+            args: Prisma.PembayaranUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PembayaranPayload>
+          }
+          aggregate: {
+            args: Prisma.PembayaranAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePembayaran>
+          }
+          groupBy: {
+            args: Prisma.PembayaranGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PembayaranGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PembayaranCountArgs<ExtArgs>
+            result: $Utils.Optional<PembayaranCountAggregateOutputType> | number
+          }
+        }
+      }
+      Jurnal: {
+        payload: Prisma.$JurnalPayload<ExtArgs>
+        fields: Prisma.JurnalFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.JurnalFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$JurnalPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.JurnalFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$JurnalPayload>
+          }
+          findFirst: {
+            args: Prisma.JurnalFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$JurnalPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.JurnalFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$JurnalPayload>
+          }
+          findMany: {
+            args: Prisma.JurnalFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$JurnalPayload>[]
+          }
+          create: {
+            args: Prisma.JurnalCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$JurnalPayload>
+          }
+          createMany: {
+            args: Prisma.JurnalCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.JurnalCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$JurnalPayload>[]
+          }
+          delete: {
+            args: Prisma.JurnalDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$JurnalPayload>
+          }
+          update: {
+            args: Prisma.JurnalUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$JurnalPayload>
+          }
+          deleteMany: {
+            args: Prisma.JurnalDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.JurnalUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.JurnalUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$JurnalPayload>[]
+          }
+          upsert: {
+            args: Prisma.JurnalUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$JurnalPayload>
+          }
+          aggregate: {
+            args: Prisma.JurnalAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateJurnal>
+          }
+          groupBy: {
+            args: Prisma.JurnalGroupByArgs<ExtArgs>
+            result: $Utils.Optional<JurnalGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.JurnalCountArgs<ExtArgs>
+            result: $Utils.Optional<JurnalCountAggregateOutputType> | number
+          }
+        }
+      }
+      BukuBesar: {
+        payload: Prisma.$BukuBesarPayload<ExtArgs>
+        fields: Prisma.BukuBesarFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.BukuBesarFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BukuBesarPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.BukuBesarFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BukuBesarPayload>
+          }
+          findFirst: {
+            args: Prisma.BukuBesarFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BukuBesarPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.BukuBesarFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BukuBesarPayload>
+          }
+          findMany: {
+            args: Prisma.BukuBesarFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BukuBesarPayload>[]
+          }
+          create: {
+            args: Prisma.BukuBesarCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BukuBesarPayload>
+          }
+          createMany: {
+            args: Prisma.BukuBesarCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.BukuBesarCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BukuBesarPayload>[]
+          }
+          delete: {
+            args: Prisma.BukuBesarDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BukuBesarPayload>
+          }
+          update: {
+            args: Prisma.BukuBesarUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BukuBesarPayload>
+          }
+          deleteMany: {
+            args: Prisma.BukuBesarDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.BukuBesarUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.BukuBesarUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BukuBesarPayload>[]
+          }
+          upsert: {
+            args: Prisma.BukuBesarUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BukuBesarPayload>
+          }
+          aggregate: {
+            args: Prisma.BukuBesarAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateBukuBesar>
+          }
+          groupBy: {
+            args: Prisma.BukuBesarGroupByArgs<ExtArgs>
+            result: $Utils.Optional<BukuBesarGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.BukuBesarCountArgs<ExtArgs>
+            result: $Utils.Optional<BukuBesarCountAggregateOutputType> | number
           }
         }
       }
@@ -1247,12 +1607,16 @@ export namespace Prisma {
     omit?: Prisma.GlobalOmitConfig
   }
   export type GlobalOmitConfig = {
+    role?: RoleOmit
     user?: UserOmit
-    purchaseRequest?: PurchaseRequestOmit
-    purchaseOrder?: PurchaseOrderOmit
-    goodsReceipt?: GoodsReceiptOmit
-    invoice?: InvoiceOmit
-    payment?: PaymentOmit
+    akun?: AkunOmit
+    permintaanPembelian?: PermintaanPembelianOmit
+    supplier?: SupplierOmit
+    pesananPembelian?: PesananPembelianOmit
+    penerimaanBarang?: PenerimaanBarangOmit
+    pembayaran?: PembayaranOmit
+    jurnal?: JurnalOmit
+    bukuBesar?: BukuBesarOmit
   }
 
   /* Types for Logging */
@@ -1328,10 +1692,1271 @@ export namespace Prisma {
    */
 
 
+  /**
+   * Count Type RoleCountOutputType
+   */
+
+  export type RoleCountOutputType = {
+    users: number
+  }
+
+  export type RoleCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    users?: boolean | RoleCountOutputTypeCountUsersArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * RoleCountOutputType without action
+   */
+  export type RoleCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RoleCountOutputType
+     */
+    select?: RoleCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * RoleCountOutputType without action
+   */
+  export type RoleCountOutputTypeCountUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: UserWhereInput
+  }
+
+
+  /**
+   * Count Type AkunCountOutputType
+   */
+
+  export type AkunCountOutputType = {
+    pesanan_pembelian: number
+    jurnal: number
+    buku_besar: number
+  }
+
+  export type AkunCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    pesanan_pembelian?: boolean | AkunCountOutputTypeCountPesanan_pembelianArgs
+    jurnal?: boolean | AkunCountOutputTypeCountJurnalArgs
+    buku_besar?: boolean | AkunCountOutputTypeCountBuku_besarArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * AkunCountOutputType without action
+   */
+  export type AkunCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AkunCountOutputType
+     */
+    select?: AkunCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * AkunCountOutputType without action
+   */
+  export type AkunCountOutputTypeCountPesanan_pembelianArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PesananPembelianWhereInput
+  }
+
+  /**
+   * AkunCountOutputType without action
+   */
+  export type AkunCountOutputTypeCountJurnalArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: JurnalWhereInput
+  }
+
+  /**
+   * AkunCountOutputType without action
+   */
+  export type AkunCountOutputTypeCountBuku_besarArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: BukuBesarWhereInput
+  }
+
+
+  /**
+   * Count Type PermintaanPembelianCountOutputType
+   */
+
+  export type PermintaanPembelianCountOutputType = {
+    pesanan_pembelian: number
+  }
+
+  export type PermintaanPembelianCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    pesanan_pembelian?: boolean | PermintaanPembelianCountOutputTypeCountPesanan_pembelianArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * PermintaanPembelianCountOutputType without action
+   */
+  export type PermintaanPembelianCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PermintaanPembelianCountOutputType
+     */
+    select?: PermintaanPembelianCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * PermintaanPembelianCountOutputType without action
+   */
+  export type PermintaanPembelianCountOutputTypeCountPesanan_pembelianArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PesananPembelianWhereInput
+  }
+
+
+  /**
+   * Count Type SupplierCountOutputType
+   */
+
+  export type SupplierCountOutputType = {
+    pesanan_pembelian: number
+    jurnal: number
+    buku_besar: number
+  }
+
+  export type SupplierCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    pesanan_pembelian?: boolean | SupplierCountOutputTypeCountPesanan_pembelianArgs
+    jurnal?: boolean | SupplierCountOutputTypeCountJurnalArgs
+    buku_besar?: boolean | SupplierCountOutputTypeCountBuku_besarArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * SupplierCountOutputType without action
+   */
+  export type SupplierCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupplierCountOutputType
+     */
+    select?: SupplierCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * SupplierCountOutputType without action
+   */
+  export type SupplierCountOutputTypeCountPesanan_pembelianArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PesananPembelianWhereInput
+  }
+
+  /**
+   * SupplierCountOutputType without action
+   */
+  export type SupplierCountOutputTypeCountJurnalArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: JurnalWhereInput
+  }
+
+  /**
+   * SupplierCountOutputType without action
+   */
+  export type SupplierCountOutputTypeCountBuku_besarArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: BukuBesarWhereInput
+  }
+
+
+  /**
+   * Count Type PesananPembelianCountOutputType
+   */
+
+  export type PesananPembelianCountOutputType = {
+    penerimaan_barang: number
+    pembayaran: number
+    jurnal: number
+    buku_besar: number
+  }
+
+  export type PesananPembelianCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    penerimaan_barang?: boolean | PesananPembelianCountOutputTypeCountPenerimaan_barangArgs
+    pembayaran?: boolean | PesananPembelianCountOutputTypeCountPembayaranArgs
+    jurnal?: boolean | PesananPembelianCountOutputTypeCountJurnalArgs
+    buku_besar?: boolean | PesananPembelianCountOutputTypeCountBuku_besarArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * PesananPembelianCountOutputType without action
+   */
+  export type PesananPembelianCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PesananPembelianCountOutputType
+     */
+    select?: PesananPembelianCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * PesananPembelianCountOutputType without action
+   */
+  export type PesananPembelianCountOutputTypeCountPenerimaan_barangArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PenerimaanBarangWhereInput
+  }
+
+  /**
+   * PesananPembelianCountOutputType without action
+   */
+  export type PesananPembelianCountOutputTypeCountPembayaranArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PembayaranWhereInput
+  }
+
+  /**
+   * PesananPembelianCountOutputType without action
+   */
+  export type PesananPembelianCountOutputTypeCountJurnalArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: JurnalWhereInput
+  }
+
+  /**
+   * PesananPembelianCountOutputType without action
+   */
+  export type PesananPembelianCountOutputTypeCountBuku_besarArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: BukuBesarWhereInput
+  }
+
 
   /**
    * Models
    */
+
+  /**
+   * Model Role
+   */
+
+  export type AggregateRole = {
+    _count: RoleCountAggregateOutputType | null
+    _min: RoleMinAggregateOutputType | null
+    _max: RoleMaxAggregateOutputType | null
+  }
+
+  export type RoleMinAggregateOutputType = {
+    id: string | null
+    name: string | null
+    created_at: Date | null
+  }
+
+  export type RoleMaxAggregateOutputType = {
+    id: string | null
+    name: string | null
+    created_at: Date | null
+  }
+
+  export type RoleCountAggregateOutputType = {
+    id: number
+    name: number
+    created_at: number
+    _all: number
+  }
+
+
+  export type RoleMinAggregateInputType = {
+    id?: true
+    name?: true
+    created_at?: true
+  }
+
+  export type RoleMaxAggregateInputType = {
+    id?: true
+    name?: true
+    created_at?: true
+  }
+
+  export type RoleCountAggregateInputType = {
+    id?: true
+    name?: true
+    created_at?: true
+    _all?: true
+  }
+
+  export type RoleAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Role to aggregate.
+     */
+    where?: RoleWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Roles to fetch.
+     */
+    orderBy?: RoleOrderByWithRelationInput | RoleOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: RoleWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Roles from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Roles.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Roles
+    **/
+    _count?: true | RoleCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: RoleMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: RoleMaxAggregateInputType
+  }
+
+  export type GetRoleAggregateType<T extends RoleAggregateArgs> = {
+        [P in keyof T & keyof AggregateRole]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateRole[P]>
+      : GetScalarType<T[P], AggregateRole[P]>
+  }
+
+
+
+
+  export type RoleGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: RoleWhereInput
+    orderBy?: RoleOrderByWithAggregationInput | RoleOrderByWithAggregationInput[]
+    by: RoleScalarFieldEnum[] | RoleScalarFieldEnum
+    having?: RoleScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: RoleCountAggregateInputType | true
+    _min?: RoleMinAggregateInputType
+    _max?: RoleMaxAggregateInputType
+  }
+
+  export type RoleGroupByOutputType = {
+    id: string
+    name: string
+    created_at: Date
+    _count: RoleCountAggregateOutputType | null
+    _min: RoleMinAggregateOutputType | null
+    _max: RoleMaxAggregateOutputType | null
+  }
+
+  type GetRoleGroupByPayload<T extends RoleGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<RoleGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof RoleGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], RoleGroupByOutputType[P]>
+            : GetScalarType<T[P], RoleGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type RoleSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    created_at?: boolean
+    users?: boolean | Role$usersArgs<ExtArgs>
+    _count?: boolean | RoleCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["role"]>
+
+  export type RoleSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    created_at?: boolean
+  }, ExtArgs["result"]["role"]>
+
+  export type RoleSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    created_at?: boolean
+  }, ExtArgs["result"]["role"]>
+
+  export type RoleSelectScalar = {
+    id?: boolean
+    name?: boolean
+    created_at?: boolean
+  }
+
+  export type RoleOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "created_at", ExtArgs["result"]["role"]>
+  export type RoleInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    users?: boolean | Role$usersArgs<ExtArgs>
+    _count?: boolean | RoleCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type RoleIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type RoleIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+
+  export type $RolePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Role"
+    objects: {
+      users: Prisma.$UserPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      name: string
+      created_at: Date
+    }, ExtArgs["result"]["role"]>
+    composites: {}
+  }
+
+  type RoleGetPayload<S extends boolean | null | undefined | RoleDefaultArgs> = $Result.GetResult<Prisma.$RolePayload, S>
+
+  type RoleCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<RoleFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: RoleCountAggregateInputType | true
+    }
+
+  export interface RoleDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Role'], meta: { name: 'Role' } }
+    /**
+     * Find zero or one Role that matches the filter.
+     * @param {RoleFindUniqueArgs} args - Arguments to find a Role
+     * @example
+     * // Get one Role
+     * const role = await prisma.role.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends RoleFindUniqueArgs>(args: SelectSubset<T, RoleFindUniqueArgs<ExtArgs>>): Prisma__RoleClient<$Result.GetResult<Prisma.$RolePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Role that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {RoleFindUniqueOrThrowArgs} args - Arguments to find a Role
+     * @example
+     * // Get one Role
+     * const role = await prisma.role.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends RoleFindUniqueOrThrowArgs>(args: SelectSubset<T, RoleFindUniqueOrThrowArgs<ExtArgs>>): Prisma__RoleClient<$Result.GetResult<Prisma.$RolePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Role that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RoleFindFirstArgs} args - Arguments to find a Role
+     * @example
+     * // Get one Role
+     * const role = await prisma.role.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends RoleFindFirstArgs>(args?: SelectSubset<T, RoleFindFirstArgs<ExtArgs>>): Prisma__RoleClient<$Result.GetResult<Prisma.$RolePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Role that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RoleFindFirstOrThrowArgs} args - Arguments to find a Role
+     * @example
+     * // Get one Role
+     * const role = await prisma.role.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends RoleFindFirstOrThrowArgs>(args?: SelectSubset<T, RoleFindFirstOrThrowArgs<ExtArgs>>): Prisma__RoleClient<$Result.GetResult<Prisma.$RolePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Roles that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RoleFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Roles
+     * const roles = await prisma.role.findMany()
+     * 
+     * // Get first 10 Roles
+     * const roles = await prisma.role.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const roleWithIdOnly = await prisma.role.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends RoleFindManyArgs>(args?: SelectSubset<T, RoleFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RolePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Role.
+     * @param {RoleCreateArgs} args - Arguments to create a Role.
+     * @example
+     * // Create one Role
+     * const Role = await prisma.role.create({
+     *   data: {
+     *     // ... data to create a Role
+     *   }
+     * })
+     * 
+     */
+    create<T extends RoleCreateArgs>(args: SelectSubset<T, RoleCreateArgs<ExtArgs>>): Prisma__RoleClient<$Result.GetResult<Prisma.$RolePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Roles.
+     * @param {RoleCreateManyArgs} args - Arguments to create many Roles.
+     * @example
+     * // Create many Roles
+     * const role = await prisma.role.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends RoleCreateManyArgs>(args?: SelectSubset<T, RoleCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Roles and returns the data saved in the database.
+     * @param {RoleCreateManyAndReturnArgs} args - Arguments to create many Roles.
+     * @example
+     * // Create many Roles
+     * const role = await prisma.role.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Roles and only return the `id`
+     * const roleWithIdOnly = await prisma.role.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends RoleCreateManyAndReturnArgs>(args?: SelectSubset<T, RoleCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RolePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Role.
+     * @param {RoleDeleteArgs} args - Arguments to delete one Role.
+     * @example
+     * // Delete one Role
+     * const Role = await prisma.role.delete({
+     *   where: {
+     *     // ... filter to delete one Role
+     *   }
+     * })
+     * 
+     */
+    delete<T extends RoleDeleteArgs>(args: SelectSubset<T, RoleDeleteArgs<ExtArgs>>): Prisma__RoleClient<$Result.GetResult<Prisma.$RolePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Role.
+     * @param {RoleUpdateArgs} args - Arguments to update one Role.
+     * @example
+     * // Update one Role
+     * const role = await prisma.role.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends RoleUpdateArgs>(args: SelectSubset<T, RoleUpdateArgs<ExtArgs>>): Prisma__RoleClient<$Result.GetResult<Prisma.$RolePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Roles.
+     * @param {RoleDeleteManyArgs} args - Arguments to filter Roles to delete.
+     * @example
+     * // Delete a few Roles
+     * const { count } = await prisma.role.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends RoleDeleteManyArgs>(args?: SelectSubset<T, RoleDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Roles.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RoleUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Roles
+     * const role = await prisma.role.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends RoleUpdateManyArgs>(args: SelectSubset<T, RoleUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Roles and returns the data updated in the database.
+     * @param {RoleUpdateManyAndReturnArgs} args - Arguments to update many Roles.
+     * @example
+     * // Update many Roles
+     * const role = await prisma.role.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Roles and only return the `id`
+     * const roleWithIdOnly = await prisma.role.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends RoleUpdateManyAndReturnArgs>(args: SelectSubset<T, RoleUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RolePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Role.
+     * @param {RoleUpsertArgs} args - Arguments to update or create a Role.
+     * @example
+     * // Update or create a Role
+     * const role = await prisma.role.upsert({
+     *   create: {
+     *     // ... data to create a Role
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Role we want to update
+     *   }
+     * })
+     */
+    upsert<T extends RoleUpsertArgs>(args: SelectSubset<T, RoleUpsertArgs<ExtArgs>>): Prisma__RoleClient<$Result.GetResult<Prisma.$RolePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Roles.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RoleCountArgs} args - Arguments to filter Roles to count.
+     * @example
+     * // Count the number of Roles
+     * const count = await prisma.role.count({
+     *   where: {
+     *     // ... the filter for the Roles we want to count
+     *   }
+     * })
+    **/
+    count<T extends RoleCountArgs>(
+      args?: Subset<T, RoleCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], RoleCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Role.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RoleAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends RoleAggregateArgs>(args: Subset<T, RoleAggregateArgs>): Prisma.PrismaPromise<GetRoleAggregateType<T>>
+
+    /**
+     * Group by Role.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RoleGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends RoleGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: RoleGroupByArgs['orderBy'] }
+        : { orderBy?: RoleGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, RoleGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetRoleGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Role model
+   */
+  readonly fields: RoleFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Role.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__RoleClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    users<T extends Role$usersArgs<ExtArgs> = {}>(args?: Subset<T, Role$usersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Role model
+   */
+  interface RoleFieldRefs {
+    readonly id: FieldRef<"Role", 'String'>
+    readonly name: FieldRef<"Role", 'String'>
+    readonly created_at: FieldRef<"Role", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Role findUnique
+   */
+  export type RoleFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Role
+     */
+    select?: RoleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Role
+     */
+    omit?: RoleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RoleInclude<ExtArgs> | null
+    /**
+     * Filter, which Role to fetch.
+     */
+    where: RoleWhereUniqueInput
+  }
+
+  /**
+   * Role findUniqueOrThrow
+   */
+  export type RoleFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Role
+     */
+    select?: RoleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Role
+     */
+    omit?: RoleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RoleInclude<ExtArgs> | null
+    /**
+     * Filter, which Role to fetch.
+     */
+    where: RoleWhereUniqueInput
+  }
+
+  /**
+   * Role findFirst
+   */
+  export type RoleFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Role
+     */
+    select?: RoleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Role
+     */
+    omit?: RoleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RoleInclude<ExtArgs> | null
+    /**
+     * Filter, which Role to fetch.
+     */
+    where?: RoleWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Roles to fetch.
+     */
+    orderBy?: RoleOrderByWithRelationInput | RoleOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Roles.
+     */
+    cursor?: RoleWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Roles from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Roles.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Roles.
+     */
+    distinct?: RoleScalarFieldEnum | RoleScalarFieldEnum[]
+  }
+
+  /**
+   * Role findFirstOrThrow
+   */
+  export type RoleFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Role
+     */
+    select?: RoleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Role
+     */
+    omit?: RoleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RoleInclude<ExtArgs> | null
+    /**
+     * Filter, which Role to fetch.
+     */
+    where?: RoleWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Roles to fetch.
+     */
+    orderBy?: RoleOrderByWithRelationInput | RoleOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Roles.
+     */
+    cursor?: RoleWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Roles from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Roles.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Roles.
+     */
+    distinct?: RoleScalarFieldEnum | RoleScalarFieldEnum[]
+  }
+
+  /**
+   * Role findMany
+   */
+  export type RoleFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Role
+     */
+    select?: RoleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Role
+     */
+    omit?: RoleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RoleInclude<ExtArgs> | null
+    /**
+     * Filter, which Roles to fetch.
+     */
+    where?: RoleWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Roles to fetch.
+     */
+    orderBy?: RoleOrderByWithRelationInput | RoleOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Roles.
+     */
+    cursor?: RoleWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Roles from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Roles.
+     */
+    skip?: number
+    distinct?: RoleScalarFieldEnum | RoleScalarFieldEnum[]
+  }
+
+  /**
+   * Role create
+   */
+  export type RoleCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Role
+     */
+    select?: RoleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Role
+     */
+    omit?: RoleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RoleInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Role.
+     */
+    data: XOR<RoleCreateInput, RoleUncheckedCreateInput>
+  }
+
+  /**
+   * Role createMany
+   */
+  export type RoleCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Roles.
+     */
+    data: RoleCreateManyInput | RoleCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Role createManyAndReturn
+   */
+  export type RoleCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Role
+     */
+    select?: RoleSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Role
+     */
+    omit?: RoleOmit<ExtArgs> | null
+    /**
+     * The data used to create many Roles.
+     */
+    data: RoleCreateManyInput | RoleCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Role update
+   */
+  export type RoleUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Role
+     */
+    select?: RoleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Role
+     */
+    omit?: RoleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RoleInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Role.
+     */
+    data: XOR<RoleUpdateInput, RoleUncheckedUpdateInput>
+    /**
+     * Choose, which Role to update.
+     */
+    where: RoleWhereUniqueInput
+  }
+
+  /**
+   * Role updateMany
+   */
+  export type RoleUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Roles.
+     */
+    data: XOR<RoleUpdateManyMutationInput, RoleUncheckedUpdateManyInput>
+    /**
+     * Filter which Roles to update
+     */
+    where?: RoleWhereInput
+    /**
+     * Limit how many Roles to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Role updateManyAndReturn
+   */
+  export type RoleUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Role
+     */
+    select?: RoleSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Role
+     */
+    omit?: RoleOmit<ExtArgs> | null
+    /**
+     * The data used to update Roles.
+     */
+    data: XOR<RoleUpdateManyMutationInput, RoleUncheckedUpdateManyInput>
+    /**
+     * Filter which Roles to update
+     */
+    where?: RoleWhereInput
+    /**
+     * Limit how many Roles to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Role upsert
+   */
+  export type RoleUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Role
+     */
+    select?: RoleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Role
+     */
+    omit?: RoleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RoleInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Role to update in case it exists.
+     */
+    where: RoleWhereUniqueInput
+    /**
+     * In case the Role found by the `where` argument doesn't exist, create a new Role with this data.
+     */
+    create: XOR<RoleCreateInput, RoleUncheckedCreateInput>
+    /**
+     * In case the Role was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<RoleUpdateInput, RoleUncheckedUpdateInput>
+  }
+
+  /**
+   * Role delete
+   */
+  export type RoleDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Role
+     */
+    select?: RoleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Role
+     */
+    omit?: RoleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RoleInclude<ExtArgs> | null
+    /**
+     * Filter which Role to delete.
+     */
+    where: RoleWhereUniqueInput
+  }
+
+  /**
+   * Role deleteMany
+   */
+  export type RoleDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Roles to delete
+     */
+    where?: RoleWhereInput
+    /**
+     * Limit how many Roles to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Role.users
+   */
+  export type Role$usersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the User
+     */
+    select?: UserSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the User
+     */
+    omit?: UserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    where?: UserWhereInput
+    orderBy?: UserOrderByWithRelationInput | UserOrderByWithRelationInput[]
+    cursor?: UserWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: UserScalarFieldEnum | UserScalarFieldEnum[]
+  }
+
+  /**
+   * Role without action
+   */
+  export type RoleDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Role
+     */
+    select?: RoleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Role
+     */
+    omit?: RoleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RoleInclude<ExtArgs> | null
+  }
+
 
   /**
    * Model User
@@ -1348,8 +2973,8 @@ export namespace Prisma {
     name: string | null
     email: string | null
     password: string | null
-    role: $Enums.Role | null
-    createdAt: Date | null
+    id_role: string | null
+    created_at: Date | null
   }
 
   export type UserMaxAggregateOutputType = {
@@ -1357,8 +2982,8 @@ export namespace Prisma {
     name: string | null
     email: string | null
     password: string | null
-    role: $Enums.Role | null
-    createdAt: Date | null
+    id_role: string | null
+    created_at: Date | null
   }
 
   export type UserCountAggregateOutputType = {
@@ -1366,8 +2991,8 @@ export namespace Prisma {
     name: number
     email: number
     password: number
-    role: number
-    createdAt: number
+    id_role: number
+    created_at: number
     _all: number
   }
 
@@ -1377,8 +3002,8 @@ export namespace Prisma {
     name?: true
     email?: true
     password?: true
-    role?: true
-    createdAt?: true
+    id_role?: true
+    created_at?: true
   }
 
   export type UserMaxAggregateInputType = {
@@ -1386,8 +3011,8 @@ export namespace Prisma {
     name?: true
     email?: true
     password?: true
-    role?: true
-    createdAt?: true
+    id_role?: true
+    created_at?: true
   }
 
   export type UserCountAggregateInputType = {
@@ -1395,8 +3020,8 @@ export namespace Prisma {
     name?: true
     email?: true
     password?: true
-    role?: true
-    createdAt?: true
+    id_role?: true
+    created_at?: true
     _all?: true
   }
 
@@ -1477,8 +3102,8 @@ export namespace Prisma {
     name: string
     email: string
     password: string
-    role: $Enums.Role
-    createdAt: Date
+    id_role: string
+    created_at: Date
     _count: UserCountAggregateOutputType | null
     _min: UserMinAggregateOutputType | null
     _max: UserMaxAggregateOutputType | null
@@ -1503,8 +3128,9 @@ export namespace Prisma {
     name?: boolean
     email?: boolean
     password?: boolean
-    role?: boolean
-    createdAt?: boolean
+    id_role?: boolean
+    created_at?: boolean
+    role?: boolean | RoleDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
   export type UserSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -1512,8 +3138,9 @@ export namespace Prisma {
     name?: boolean
     email?: boolean
     password?: boolean
-    role?: boolean
-    createdAt?: boolean
+    id_role?: boolean
+    created_at?: boolean
+    role?: boolean | RoleDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
   export type UserSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -1521,8 +3148,9 @@ export namespace Prisma {
     name?: boolean
     email?: boolean
     password?: boolean
-    role?: boolean
-    createdAt?: boolean
+    id_role?: boolean
+    created_at?: boolean
+    role?: boolean | RoleDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
   export type UserSelectScalar = {
@@ -1530,22 +3158,33 @@ export namespace Prisma {
     name?: boolean
     email?: boolean
     password?: boolean
-    role?: boolean
-    createdAt?: boolean
+    id_role?: boolean
+    created_at?: boolean
   }
 
-  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "email" | "password" | "role" | "createdAt", ExtArgs["result"]["user"]>
+  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "email" | "password" | "id_role" | "created_at", ExtArgs["result"]["user"]>
+  export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    role?: boolean | RoleDefaultArgs<ExtArgs>
+  }
+  export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    role?: boolean | RoleDefaultArgs<ExtArgs>
+  }
+  export type UserIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    role?: boolean | RoleDefaultArgs<ExtArgs>
+  }
 
   export type $UserPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "User"
-    objects: {}
+    objects: {
+      role: Prisma.$RolePayload<ExtArgs>
+    }
     scalars: $Extensions.GetPayloadResult<{
       id: string
       name: string
       email: string
       password: string
-      role: $Enums.Role
-      createdAt: Date
+      id_role: string
+      created_at: Date
     }, ExtArgs["result"]["user"]>
     composites: {}
   }
@@ -1940,6 +3579,7 @@ export namespace Prisma {
    */
   export interface Prisma__UserClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    role<T extends RoleDefaultArgs<ExtArgs> = {}>(args?: Subset<T, RoleDefaultArgs<ExtArgs>>): Prisma__RoleClient<$Result.GetResult<Prisma.$RolePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1973,8 +3613,8 @@ export namespace Prisma {
     readonly name: FieldRef<"User", 'String'>
     readonly email: FieldRef<"User", 'String'>
     readonly password: FieldRef<"User", 'String'>
-    readonly role: FieldRef<"User", 'Role'>
-    readonly createdAt: FieldRef<"User", 'DateTime'>
+    readonly id_role: FieldRef<"User", 'String'>
+    readonly created_at: FieldRef<"User", 'DateTime'>
   }
     
 
@@ -1991,6 +3631,10 @@ export namespace Prisma {
      * Omit specific fields from the User
      */
     omit?: UserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
     /**
      * Filter, which User to fetch.
      */
@@ -2010,6 +3654,10 @@ export namespace Prisma {
      */
     omit?: UserOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    /**
      * Filter, which User to fetch.
      */
     where: UserWhereUniqueInput
@@ -2027,6 +3675,10 @@ export namespace Prisma {
      * Omit specific fields from the User
      */
     omit?: UserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
     /**
      * Filter, which User to fetch.
      */
@@ -2076,6 +3728,10 @@ export namespace Prisma {
      */
     omit?: UserOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    /**
      * Filter, which User to fetch.
      */
     where?: UserWhereInput
@@ -2124,6 +3780,10 @@ export namespace Prisma {
      */
     omit?: UserOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    /**
      * Filter, which Users to fetch.
      */
     where?: UserWhereInput
@@ -2167,6 +3827,10 @@ export namespace Prisma {
      */
     omit?: UserOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    /**
      * The data needed to create a User.
      */
     data: XOR<UserCreateInput, UserUncheckedCreateInput>
@@ -2200,6 +3864,10 @@ export namespace Prisma {
      */
     data: UserCreateManyInput | UserCreateManyInput[]
     skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserIncludeCreateManyAndReturn<ExtArgs> | null
   }
 
   /**
@@ -2214,6 +3882,10 @@ export namespace Prisma {
      * Omit specific fields from the User
      */
     omit?: UserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
     /**
      * The data needed to update a User.
      */
@@ -2266,6 +3938,10 @@ export namespace Prisma {
      * Limit how many Users to update.
      */
     limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserIncludeUpdateManyAndReturn<ExtArgs> | null
   }
 
   /**
@@ -2280,6 +3956,10 @@ export namespace Prisma {
      * Omit specific fields from the User
      */
     omit?: UserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
     /**
      * The filter to search for the User to update in case it exists.
      */
@@ -2306,6 +3986,10 @@ export namespace Prisma {
      * Omit specific fields from the User
      */
     omit?: UserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
     /**
      * Filter which User to delete.
      */
@@ -2338,374 +4022,406 @@ export namespace Prisma {
      * Omit specific fields from the User
      */
     omit?: UserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
   }
 
 
   /**
-   * Model PurchaseRequest
+   * Model Akun
    */
 
-  export type AggregatePurchaseRequest = {
-    _count: PurchaseRequestCountAggregateOutputType | null
-    _avg: PurchaseRequestAvgAggregateOutputType | null
-    _sum: PurchaseRequestSumAggregateOutputType | null
-    _min: PurchaseRequestMinAggregateOutputType | null
-    _max: PurchaseRequestMaxAggregateOutputType | null
+  export type AggregateAkun = {
+    _count: AkunCountAggregateOutputType | null
+    _avg: AkunAvgAggregateOutputType | null
+    _sum: AkunSumAggregateOutputType | null
+    _min: AkunMinAggregateOutputType | null
+    _max: AkunMaxAggregateOutputType | null
   }
 
-  export type PurchaseRequestAvgAggregateOutputType = {
-    quantity: number | null
+  export type AkunAvgAggregateOutputType = {
+    total: number | null
   }
 
-  export type PurchaseRequestSumAggregateOutputType = {
-    quantity: number | null
+  export type AkunSumAggregateOutputType = {
+    total: number | null
   }
 
-  export type PurchaseRequestMinAggregateOutputType = {
+  export type AkunMinAggregateOutputType = {
     id: string | null
-    item: string | null
-    quantity: number | null
-    status: string | null
-    createdAt: Date | null
+    kode: string | null
+    nama: string | null
+    total: number | null
+    created_at: Date | null
+    deleted_at: Date | null
   }
 
-  export type PurchaseRequestMaxAggregateOutputType = {
+  export type AkunMaxAggregateOutputType = {
     id: string | null
-    item: string | null
-    quantity: number | null
-    status: string | null
-    createdAt: Date | null
+    kode: string | null
+    nama: string | null
+    total: number | null
+    created_at: Date | null
+    deleted_at: Date | null
   }
 
-  export type PurchaseRequestCountAggregateOutputType = {
+  export type AkunCountAggregateOutputType = {
     id: number
-    item: number
-    quantity: number
-    status: number
-    createdAt: number
+    kode: number
+    nama: number
+    total: number
+    created_at: number
+    deleted_at: number
     _all: number
   }
 
 
-  export type PurchaseRequestAvgAggregateInputType = {
-    quantity?: true
+  export type AkunAvgAggregateInputType = {
+    total?: true
   }
 
-  export type PurchaseRequestSumAggregateInputType = {
-    quantity?: true
+  export type AkunSumAggregateInputType = {
+    total?: true
   }
 
-  export type PurchaseRequestMinAggregateInputType = {
+  export type AkunMinAggregateInputType = {
     id?: true
-    item?: true
-    quantity?: true
-    status?: true
-    createdAt?: true
+    kode?: true
+    nama?: true
+    total?: true
+    created_at?: true
+    deleted_at?: true
   }
 
-  export type PurchaseRequestMaxAggregateInputType = {
+  export type AkunMaxAggregateInputType = {
     id?: true
-    item?: true
-    quantity?: true
-    status?: true
-    createdAt?: true
+    kode?: true
+    nama?: true
+    total?: true
+    created_at?: true
+    deleted_at?: true
   }
 
-  export type PurchaseRequestCountAggregateInputType = {
+  export type AkunCountAggregateInputType = {
     id?: true
-    item?: true
-    quantity?: true
-    status?: true
-    createdAt?: true
+    kode?: true
+    nama?: true
+    total?: true
+    created_at?: true
+    deleted_at?: true
     _all?: true
   }
 
-  export type PurchaseRequestAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type AkunAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Filter which PurchaseRequest to aggregate.
+     * Filter which Akun to aggregate.
      */
-    where?: PurchaseRequestWhereInput
+    where?: AkunWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of PurchaseRequests to fetch.
+     * Determine the order of Akuns to fetch.
      */
-    orderBy?: PurchaseRequestOrderByWithRelationInput | PurchaseRequestOrderByWithRelationInput[]
+    orderBy?: AkunOrderByWithRelationInput | AkunOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
      * Sets the start position
      */
-    cursor?: PurchaseRequestWhereUniqueInput
+    cursor?: AkunWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` PurchaseRequests from the position of the cursor.
+     * Take `±n` Akuns from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` PurchaseRequests.
+     * Skip the first `n` Akuns.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
-     * Count returned PurchaseRequests
+     * Count returned Akuns
     **/
-    _count?: true | PurchaseRequestCountAggregateInputType
+    _count?: true | AkunCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to average
     **/
-    _avg?: PurchaseRequestAvgAggregateInputType
+    _avg?: AkunAvgAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to sum
     **/
-    _sum?: PurchaseRequestSumAggregateInputType
+    _sum?: AkunSumAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to find the minimum value
     **/
-    _min?: PurchaseRequestMinAggregateInputType
+    _min?: AkunMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to find the maximum value
     **/
-    _max?: PurchaseRequestMaxAggregateInputType
+    _max?: AkunMaxAggregateInputType
   }
 
-  export type GetPurchaseRequestAggregateType<T extends PurchaseRequestAggregateArgs> = {
-        [P in keyof T & keyof AggregatePurchaseRequest]: P extends '_count' | 'count'
+  export type GetAkunAggregateType<T extends AkunAggregateArgs> = {
+        [P in keyof T & keyof AggregateAkun]: P extends '_count' | 'count'
       ? T[P] extends true
         ? number
-        : GetScalarType<T[P], AggregatePurchaseRequest[P]>
-      : GetScalarType<T[P], AggregatePurchaseRequest[P]>
+        : GetScalarType<T[P], AggregateAkun[P]>
+      : GetScalarType<T[P], AggregateAkun[P]>
   }
 
 
 
 
-  export type PurchaseRequestGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: PurchaseRequestWhereInput
-    orderBy?: PurchaseRequestOrderByWithAggregationInput | PurchaseRequestOrderByWithAggregationInput[]
-    by: PurchaseRequestScalarFieldEnum[] | PurchaseRequestScalarFieldEnum
-    having?: PurchaseRequestScalarWhereWithAggregatesInput
+  export type AkunGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AkunWhereInput
+    orderBy?: AkunOrderByWithAggregationInput | AkunOrderByWithAggregationInput[]
+    by: AkunScalarFieldEnum[] | AkunScalarFieldEnum
+    having?: AkunScalarWhereWithAggregatesInput
     take?: number
     skip?: number
-    _count?: PurchaseRequestCountAggregateInputType | true
-    _avg?: PurchaseRequestAvgAggregateInputType
-    _sum?: PurchaseRequestSumAggregateInputType
-    _min?: PurchaseRequestMinAggregateInputType
-    _max?: PurchaseRequestMaxAggregateInputType
+    _count?: AkunCountAggregateInputType | true
+    _avg?: AkunAvgAggregateInputType
+    _sum?: AkunSumAggregateInputType
+    _min?: AkunMinAggregateInputType
+    _max?: AkunMaxAggregateInputType
   }
 
-  export type PurchaseRequestGroupByOutputType = {
+  export type AkunGroupByOutputType = {
     id: string
-    item: string
-    quantity: number
-    status: string
-    createdAt: Date
-    _count: PurchaseRequestCountAggregateOutputType | null
-    _avg: PurchaseRequestAvgAggregateOutputType | null
-    _sum: PurchaseRequestSumAggregateOutputType | null
-    _min: PurchaseRequestMinAggregateOutputType | null
-    _max: PurchaseRequestMaxAggregateOutputType | null
+    kode: string
+    nama: string
+    total: number
+    created_at: Date
+    deleted_at: Date | null
+    _count: AkunCountAggregateOutputType | null
+    _avg: AkunAvgAggregateOutputType | null
+    _sum: AkunSumAggregateOutputType | null
+    _min: AkunMinAggregateOutputType | null
+    _max: AkunMaxAggregateOutputType | null
   }
 
-  type GetPurchaseRequestGroupByPayload<T extends PurchaseRequestGroupByArgs> = Prisma.PrismaPromise<
+  type GetAkunGroupByPayload<T extends AkunGroupByArgs> = Prisma.PrismaPromise<
     Array<
-      PickEnumerable<PurchaseRequestGroupByOutputType, T['by']> &
+      PickEnumerable<AkunGroupByOutputType, T['by']> &
         {
-          [P in ((keyof T) & (keyof PurchaseRequestGroupByOutputType))]: P extends '_count'
+          [P in ((keyof T) & (keyof AkunGroupByOutputType))]: P extends '_count'
             ? T[P] extends boolean
               ? number
-              : GetScalarType<T[P], PurchaseRequestGroupByOutputType[P]>
-            : GetScalarType<T[P], PurchaseRequestGroupByOutputType[P]>
+              : GetScalarType<T[P], AkunGroupByOutputType[P]>
+            : GetScalarType<T[P], AkunGroupByOutputType[P]>
         }
       >
     >
 
 
-  export type PurchaseRequestSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type AkunSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    item?: boolean
-    quantity?: boolean
-    status?: boolean
-    createdAt?: boolean
-  }, ExtArgs["result"]["purchaseRequest"]>
+    kode?: boolean
+    nama?: boolean
+    total?: boolean
+    created_at?: boolean
+    deleted_at?: boolean
+    pesanan_pembelian?: boolean | Akun$pesanan_pembelianArgs<ExtArgs>
+    jurnal?: boolean | Akun$jurnalArgs<ExtArgs>
+    buku_besar?: boolean | Akun$buku_besarArgs<ExtArgs>
+    _count?: boolean | AkunCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["akun"]>
 
-  export type PurchaseRequestSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type AkunSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    item?: boolean
-    quantity?: boolean
-    status?: boolean
-    createdAt?: boolean
-  }, ExtArgs["result"]["purchaseRequest"]>
+    kode?: boolean
+    nama?: boolean
+    total?: boolean
+    created_at?: boolean
+    deleted_at?: boolean
+  }, ExtArgs["result"]["akun"]>
 
-  export type PurchaseRequestSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type AkunSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    item?: boolean
-    quantity?: boolean
-    status?: boolean
-    createdAt?: boolean
-  }, ExtArgs["result"]["purchaseRequest"]>
+    kode?: boolean
+    nama?: boolean
+    total?: boolean
+    created_at?: boolean
+    deleted_at?: boolean
+  }, ExtArgs["result"]["akun"]>
 
-  export type PurchaseRequestSelectScalar = {
+  export type AkunSelectScalar = {
     id?: boolean
-    item?: boolean
-    quantity?: boolean
-    status?: boolean
-    createdAt?: boolean
+    kode?: boolean
+    nama?: boolean
+    total?: boolean
+    created_at?: boolean
+    deleted_at?: boolean
   }
 
-  export type PurchaseRequestOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "item" | "quantity" | "status" | "createdAt", ExtArgs["result"]["purchaseRequest"]>
+  export type AkunOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "kode" | "nama" | "total" | "created_at" | "deleted_at", ExtArgs["result"]["akun"]>
+  export type AkunInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    pesanan_pembelian?: boolean | Akun$pesanan_pembelianArgs<ExtArgs>
+    jurnal?: boolean | Akun$jurnalArgs<ExtArgs>
+    buku_besar?: boolean | Akun$buku_besarArgs<ExtArgs>
+    _count?: boolean | AkunCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type AkunIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type AkunIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
 
-  export type $PurchaseRequestPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    name: "PurchaseRequest"
-    objects: {}
+  export type $AkunPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Akun"
+    objects: {
+      pesanan_pembelian: Prisma.$PesananPembelianPayload<ExtArgs>[]
+      jurnal: Prisma.$JurnalPayload<ExtArgs>[]
+      buku_besar: Prisma.$BukuBesarPayload<ExtArgs>[]
+    }
     scalars: $Extensions.GetPayloadResult<{
       id: string
-      item: string
-      quantity: number
-      status: string
-      createdAt: Date
-    }, ExtArgs["result"]["purchaseRequest"]>
+      kode: string
+      nama: string
+      total: number
+      created_at: Date
+      deleted_at: Date | null
+    }, ExtArgs["result"]["akun"]>
     composites: {}
   }
 
-  type PurchaseRequestGetPayload<S extends boolean | null | undefined | PurchaseRequestDefaultArgs> = $Result.GetResult<Prisma.$PurchaseRequestPayload, S>
+  type AkunGetPayload<S extends boolean | null | undefined | AkunDefaultArgs> = $Result.GetResult<Prisma.$AkunPayload, S>
 
-  type PurchaseRequestCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
-    Omit<PurchaseRequestFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
-      select?: PurchaseRequestCountAggregateInputType | true
+  type AkunCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<AkunFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: AkunCountAggregateInputType | true
     }
 
-  export interface PurchaseRequestDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
-    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PurchaseRequest'], meta: { name: 'PurchaseRequest' } }
+  export interface AkunDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Akun'], meta: { name: 'Akun' } }
     /**
-     * Find zero or one PurchaseRequest that matches the filter.
-     * @param {PurchaseRequestFindUniqueArgs} args - Arguments to find a PurchaseRequest
+     * Find zero or one Akun that matches the filter.
+     * @param {AkunFindUniqueArgs} args - Arguments to find a Akun
      * @example
-     * // Get one PurchaseRequest
-     * const purchaseRequest = await prisma.purchaseRequest.findUnique({
+     * // Get one Akun
+     * const akun = await prisma.akun.findUnique({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findUnique<T extends PurchaseRequestFindUniqueArgs>(args: SelectSubset<T, PurchaseRequestFindUniqueArgs<ExtArgs>>): Prisma__PurchaseRequestClient<$Result.GetResult<Prisma.$PurchaseRequestPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    findUnique<T extends AkunFindUniqueArgs>(args: SelectSubset<T, AkunFindUniqueArgs<ExtArgs>>): Prisma__AkunClient<$Result.GetResult<Prisma.$AkunPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find one PurchaseRequest that matches the filter or throw an error with `error.code='P2025'`
+     * Find one Akun that matches the filter or throw an error with `error.code='P2025'`
      * if no matches were found.
-     * @param {PurchaseRequestFindUniqueOrThrowArgs} args - Arguments to find a PurchaseRequest
+     * @param {AkunFindUniqueOrThrowArgs} args - Arguments to find a Akun
      * @example
-     * // Get one PurchaseRequest
-     * const purchaseRequest = await prisma.purchaseRequest.findUniqueOrThrow({
+     * // Get one Akun
+     * const akun = await prisma.akun.findUniqueOrThrow({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findUniqueOrThrow<T extends PurchaseRequestFindUniqueOrThrowArgs>(args: SelectSubset<T, PurchaseRequestFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PurchaseRequestClient<$Result.GetResult<Prisma.$PurchaseRequestPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    findUniqueOrThrow<T extends AkunFindUniqueOrThrowArgs>(args: SelectSubset<T, AkunFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AkunClient<$Result.GetResult<Prisma.$AkunPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find the first PurchaseRequest that matches the filter.
+     * Find the first Akun that matches the filter.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {PurchaseRequestFindFirstArgs} args - Arguments to find a PurchaseRequest
+     * @param {AkunFindFirstArgs} args - Arguments to find a Akun
      * @example
-     * // Get one PurchaseRequest
-     * const purchaseRequest = await prisma.purchaseRequest.findFirst({
+     * // Get one Akun
+     * const akun = await prisma.akun.findFirst({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findFirst<T extends PurchaseRequestFindFirstArgs>(args?: SelectSubset<T, PurchaseRequestFindFirstArgs<ExtArgs>>): Prisma__PurchaseRequestClient<$Result.GetResult<Prisma.$PurchaseRequestPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    findFirst<T extends AkunFindFirstArgs>(args?: SelectSubset<T, AkunFindFirstArgs<ExtArgs>>): Prisma__AkunClient<$Result.GetResult<Prisma.$AkunPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find the first PurchaseRequest that matches the filter or
+     * Find the first Akun that matches the filter or
      * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {PurchaseRequestFindFirstOrThrowArgs} args - Arguments to find a PurchaseRequest
+     * @param {AkunFindFirstOrThrowArgs} args - Arguments to find a Akun
      * @example
-     * // Get one PurchaseRequest
-     * const purchaseRequest = await prisma.purchaseRequest.findFirstOrThrow({
+     * // Get one Akun
+     * const akun = await prisma.akun.findFirstOrThrow({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findFirstOrThrow<T extends PurchaseRequestFindFirstOrThrowArgs>(args?: SelectSubset<T, PurchaseRequestFindFirstOrThrowArgs<ExtArgs>>): Prisma__PurchaseRequestClient<$Result.GetResult<Prisma.$PurchaseRequestPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    findFirstOrThrow<T extends AkunFindFirstOrThrowArgs>(args?: SelectSubset<T, AkunFindFirstOrThrowArgs<ExtArgs>>): Prisma__AkunClient<$Result.GetResult<Prisma.$AkunPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find zero or more PurchaseRequests that matches the filter.
+     * Find zero or more Akuns that matches the filter.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {PurchaseRequestFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @param {AkunFindManyArgs} args - Arguments to filter and select certain fields only.
      * @example
-     * // Get all PurchaseRequests
-     * const purchaseRequests = await prisma.purchaseRequest.findMany()
+     * // Get all Akuns
+     * const akuns = await prisma.akun.findMany()
      * 
-     * // Get first 10 PurchaseRequests
-     * const purchaseRequests = await prisma.purchaseRequest.findMany({ take: 10 })
+     * // Get first 10 Akuns
+     * const akuns = await prisma.akun.findMany({ take: 10 })
      * 
      * // Only select the `id`
-     * const purchaseRequestWithIdOnly = await prisma.purchaseRequest.findMany({ select: { id: true } })
+     * const akunWithIdOnly = await prisma.akun.findMany({ select: { id: true } })
      * 
      */
-    findMany<T extends PurchaseRequestFindManyArgs>(args?: SelectSubset<T, PurchaseRequestFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PurchaseRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+    findMany<T extends AkunFindManyArgs>(args?: SelectSubset<T, AkunFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AkunPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
     /**
-     * Create a PurchaseRequest.
-     * @param {PurchaseRequestCreateArgs} args - Arguments to create a PurchaseRequest.
+     * Create a Akun.
+     * @param {AkunCreateArgs} args - Arguments to create a Akun.
      * @example
-     * // Create one PurchaseRequest
-     * const PurchaseRequest = await prisma.purchaseRequest.create({
+     * // Create one Akun
+     * const Akun = await prisma.akun.create({
      *   data: {
-     *     // ... data to create a PurchaseRequest
+     *     // ... data to create a Akun
      *   }
      * })
      * 
      */
-    create<T extends PurchaseRequestCreateArgs>(args: SelectSubset<T, PurchaseRequestCreateArgs<ExtArgs>>): Prisma__PurchaseRequestClient<$Result.GetResult<Prisma.$PurchaseRequestPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    create<T extends AkunCreateArgs>(args: SelectSubset<T, AkunCreateArgs<ExtArgs>>): Prisma__AkunClient<$Result.GetResult<Prisma.$AkunPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Create many PurchaseRequests.
-     * @param {PurchaseRequestCreateManyArgs} args - Arguments to create many PurchaseRequests.
+     * Create many Akuns.
+     * @param {AkunCreateManyArgs} args - Arguments to create many Akuns.
      * @example
-     * // Create many PurchaseRequests
-     * const purchaseRequest = await prisma.purchaseRequest.createMany({
+     * // Create many Akuns
+     * const akun = await prisma.akun.createMany({
      *   data: [
      *     // ... provide data here
      *   ]
      * })
      *     
      */
-    createMany<T extends PurchaseRequestCreateManyArgs>(args?: SelectSubset<T, PurchaseRequestCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    createMany<T extends AkunCreateManyArgs>(args?: SelectSubset<T, AkunCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Create many PurchaseRequests and returns the data saved in the database.
-     * @param {PurchaseRequestCreateManyAndReturnArgs} args - Arguments to create many PurchaseRequests.
+     * Create many Akuns and returns the data saved in the database.
+     * @param {AkunCreateManyAndReturnArgs} args - Arguments to create many Akuns.
      * @example
-     * // Create many PurchaseRequests
-     * const purchaseRequest = await prisma.purchaseRequest.createManyAndReturn({
+     * // Create many Akuns
+     * const akun = await prisma.akun.createManyAndReturn({
      *   data: [
      *     // ... provide data here
      *   ]
      * })
      * 
-     * // Create many PurchaseRequests and only return the `id`
-     * const purchaseRequestWithIdOnly = await prisma.purchaseRequest.createManyAndReturn({
+     * // Create many Akuns and only return the `id`
+     * const akunWithIdOnly = await prisma.akun.createManyAndReturn({
      *   select: { id: true },
      *   data: [
      *     // ... provide data here
@@ -2715,28 +4431,28 @@ export namespace Prisma {
      * Read more here: https://pris.ly/d/null-undefined
      * 
      */
-    createManyAndReturn<T extends PurchaseRequestCreateManyAndReturnArgs>(args?: SelectSubset<T, PurchaseRequestCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PurchaseRequestPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+    createManyAndReturn<T extends AkunCreateManyAndReturnArgs>(args?: SelectSubset<T, AkunCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AkunPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
     /**
-     * Delete a PurchaseRequest.
-     * @param {PurchaseRequestDeleteArgs} args - Arguments to delete one PurchaseRequest.
+     * Delete a Akun.
+     * @param {AkunDeleteArgs} args - Arguments to delete one Akun.
      * @example
-     * // Delete one PurchaseRequest
-     * const PurchaseRequest = await prisma.purchaseRequest.delete({
+     * // Delete one Akun
+     * const Akun = await prisma.akun.delete({
      *   where: {
-     *     // ... filter to delete one PurchaseRequest
+     *     // ... filter to delete one Akun
      *   }
      * })
      * 
      */
-    delete<T extends PurchaseRequestDeleteArgs>(args: SelectSubset<T, PurchaseRequestDeleteArgs<ExtArgs>>): Prisma__PurchaseRequestClient<$Result.GetResult<Prisma.$PurchaseRequestPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    delete<T extends AkunDeleteArgs>(args: SelectSubset<T, AkunDeleteArgs<ExtArgs>>): Prisma__AkunClient<$Result.GetResult<Prisma.$AkunPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Update one PurchaseRequest.
-     * @param {PurchaseRequestUpdateArgs} args - Arguments to update one PurchaseRequest.
+     * Update one Akun.
+     * @param {AkunUpdateArgs} args - Arguments to update one Akun.
      * @example
-     * // Update one PurchaseRequest
-     * const purchaseRequest = await prisma.purchaseRequest.update({
+     * // Update one Akun
+     * const akun = await prisma.akun.update({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -2746,30 +4462,30 @@ export namespace Prisma {
      * })
      * 
      */
-    update<T extends PurchaseRequestUpdateArgs>(args: SelectSubset<T, PurchaseRequestUpdateArgs<ExtArgs>>): Prisma__PurchaseRequestClient<$Result.GetResult<Prisma.$PurchaseRequestPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    update<T extends AkunUpdateArgs>(args: SelectSubset<T, AkunUpdateArgs<ExtArgs>>): Prisma__AkunClient<$Result.GetResult<Prisma.$AkunPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Delete zero or more PurchaseRequests.
-     * @param {PurchaseRequestDeleteManyArgs} args - Arguments to filter PurchaseRequests to delete.
+     * Delete zero or more Akuns.
+     * @param {AkunDeleteManyArgs} args - Arguments to filter Akuns to delete.
      * @example
-     * // Delete a few PurchaseRequests
-     * const { count } = await prisma.purchaseRequest.deleteMany({
+     * // Delete a few Akuns
+     * const { count } = await prisma.akun.deleteMany({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      * 
      */
-    deleteMany<T extends PurchaseRequestDeleteManyArgs>(args?: SelectSubset<T, PurchaseRequestDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    deleteMany<T extends AkunDeleteManyArgs>(args?: SelectSubset<T, AkunDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Update zero or more PurchaseRequests.
+     * Update zero or more Akuns.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {PurchaseRequestUpdateManyArgs} args - Arguments to update one or more rows.
+     * @param {AkunUpdateManyArgs} args - Arguments to update one or more rows.
      * @example
-     * // Update many PurchaseRequests
-     * const purchaseRequest = await prisma.purchaseRequest.updateMany({
+     * // Update many Akuns
+     * const akun = await prisma.akun.updateMany({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -2779,14 +4495,14 @@ export namespace Prisma {
      * })
      * 
      */
-    updateMany<T extends PurchaseRequestUpdateManyArgs>(args: SelectSubset<T, PurchaseRequestUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    updateMany<T extends AkunUpdateManyArgs>(args: SelectSubset<T, AkunUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Update zero or more PurchaseRequests and returns the data updated in the database.
-     * @param {PurchaseRequestUpdateManyAndReturnArgs} args - Arguments to update many PurchaseRequests.
+     * Update zero or more Akuns and returns the data updated in the database.
+     * @param {AkunUpdateManyAndReturnArgs} args - Arguments to update many Akuns.
      * @example
-     * // Update many PurchaseRequests
-     * const purchaseRequest = await prisma.purchaseRequest.updateManyAndReturn({
+     * // Update many Akuns
+     * const akun = await prisma.akun.updateManyAndReturn({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -2795,8 +4511,8 @@ export namespace Prisma {
      *   ]
      * })
      * 
-     * // Update zero or more PurchaseRequests and only return the `id`
-     * const purchaseRequestWithIdOnly = await prisma.purchaseRequest.updateManyAndReturn({
+     * // Update zero or more Akuns and only return the `id`
+     * const akunWithIdOnly = await prisma.akun.updateManyAndReturn({
      *   select: { id: true },
      *   where: {
      *     // ... provide filter here
@@ -2809,56 +4525,56 @@ export namespace Prisma {
      * Read more here: https://pris.ly/d/null-undefined
      * 
      */
-    updateManyAndReturn<T extends PurchaseRequestUpdateManyAndReturnArgs>(args: SelectSubset<T, PurchaseRequestUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PurchaseRequestPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+    updateManyAndReturn<T extends AkunUpdateManyAndReturnArgs>(args: SelectSubset<T, AkunUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AkunPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
     /**
-     * Create or update one PurchaseRequest.
-     * @param {PurchaseRequestUpsertArgs} args - Arguments to update or create a PurchaseRequest.
+     * Create or update one Akun.
+     * @param {AkunUpsertArgs} args - Arguments to update or create a Akun.
      * @example
-     * // Update or create a PurchaseRequest
-     * const purchaseRequest = await prisma.purchaseRequest.upsert({
+     * // Update or create a Akun
+     * const akun = await prisma.akun.upsert({
      *   create: {
-     *     // ... data to create a PurchaseRequest
+     *     // ... data to create a Akun
      *   },
      *   update: {
      *     // ... in case it already exists, update
      *   },
      *   where: {
-     *     // ... the filter for the PurchaseRequest we want to update
+     *     // ... the filter for the Akun we want to update
      *   }
      * })
      */
-    upsert<T extends PurchaseRequestUpsertArgs>(args: SelectSubset<T, PurchaseRequestUpsertArgs<ExtArgs>>): Prisma__PurchaseRequestClient<$Result.GetResult<Prisma.$PurchaseRequestPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    upsert<T extends AkunUpsertArgs>(args: SelectSubset<T, AkunUpsertArgs<ExtArgs>>): Prisma__AkunClient<$Result.GetResult<Prisma.$AkunPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
 
     /**
-     * Count the number of PurchaseRequests.
+     * Count the number of Akuns.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {PurchaseRequestCountArgs} args - Arguments to filter PurchaseRequests to count.
+     * @param {AkunCountArgs} args - Arguments to filter Akuns to count.
      * @example
-     * // Count the number of PurchaseRequests
-     * const count = await prisma.purchaseRequest.count({
+     * // Count the number of Akuns
+     * const count = await prisma.akun.count({
      *   where: {
-     *     // ... the filter for the PurchaseRequests we want to count
+     *     // ... the filter for the Akuns we want to count
      *   }
      * })
     **/
-    count<T extends PurchaseRequestCountArgs>(
-      args?: Subset<T, PurchaseRequestCountArgs>,
+    count<T extends AkunCountArgs>(
+      args?: Subset<T, AkunCountArgs>,
     ): Prisma.PrismaPromise<
       T extends $Utils.Record<'select', any>
         ? T['select'] extends true
           ? number
-          : GetScalarType<T['select'], PurchaseRequestCountAggregateOutputType>
+          : GetScalarType<T['select'], AkunCountAggregateOutputType>
         : number
     >
 
     /**
-     * Allows you to perform aggregations operations on a PurchaseRequest.
+     * Allows you to perform aggregations operations on a Akun.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {PurchaseRequestAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @param {AkunAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
      * @example
      * // Ordered by age ascending
      * // Where email contains prisma.io
@@ -2878,13 +4594,13 @@ export namespace Prisma {
      *   take: 10,
      * })
     **/
-    aggregate<T extends PurchaseRequestAggregateArgs>(args: Subset<T, PurchaseRequestAggregateArgs>): Prisma.PrismaPromise<GetPurchaseRequestAggregateType<T>>
+    aggregate<T extends AkunAggregateArgs>(args: Subset<T, AkunAggregateArgs>): Prisma.PrismaPromise<GetAkunAggregateType<T>>
 
     /**
-     * Group by PurchaseRequest.
+     * Group by Akun.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {PurchaseRequestGroupByArgs} args - Group by arguments.
+     * @param {AkunGroupByArgs} args - Group by arguments.
      * @example
      * // Group by city, order by createdAt, get count
      * const result = await prisma.user.groupBy({
@@ -2899,14 +4615,14 @@ export namespace Prisma {
      * 
     **/
     groupBy<
-      T extends PurchaseRequestGroupByArgs,
+      T extends AkunGroupByArgs,
       HasSelectOrTake extends Or<
         Extends<'skip', Keys<T>>,
         Extends<'take', Keys<T>>
       >,
       OrderByArg extends True extends HasSelectOrTake
-        ? { orderBy: PurchaseRequestGroupByArgs['orderBy'] }
-        : { orderBy?: PurchaseRequestGroupByArgs['orderBy'] },
+        ? { orderBy: AkunGroupByArgs['orderBy'] }
+        : { orderBy?: AkunGroupByArgs['orderBy'] },
       OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
       ByFields extends MaybeTupleToUnion<T['by']>,
       ByValid extends Has<ByFields, OrderFields>,
@@ -2955,21 +4671,24 @@ export namespace Prisma {
             ? never
             : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
         }[OrderFields]
-    >(args: SubsetIntersection<T, PurchaseRequestGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPurchaseRequestGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+    >(args: SubsetIntersection<T, AkunGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAkunGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
   /**
-   * Fields of the PurchaseRequest model
+   * Fields of the Akun model
    */
-  readonly fields: PurchaseRequestFieldRefs;
+  readonly fields: AkunFieldRefs;
   }
 
   /**
-   * The delegate class that acts as a "Promise-like" for PurchaseRequest.
+   * The delegate class that acts as a "Promise-like" for Akun.
    * Why is this prefixed with `Prisma__`?
    * Because we want to prevent naming conflicts as mentioned in
    * https://github.com/prisma/prisma-client-js/issues/707
    */
-  export interface Prisma__PurchaseRequestClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+  export interface Prisma__AkunClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    pesanan_pembelian<T extends Akun$pesanan_pembelianArgs<ExtArgs> = {}>(args?: Subset<T, Akun$pesanan_pembelianArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PesananPembelianPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    jurnal<T extends Akun$jurnalArgs<ExtArgs> = {}>(args?: Subset<T, Akun$jurnalArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$JurnalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    buku_besar<T extends Akun$buku_besarArgs<ExtArgs> = {}>(args?: Subset<T, Akun$buku_besarArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BukuBesarPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2996,745 +4715,868 @@ export namespace Prisma {
 
 
   /**
-   * Fields of the PurchaseRequest model
+   * Fields of the Akun model
    */
-  interface PurchaseRequestFieldRefs {
-    readonly id: FieldRef<"PurchaseRequest", 'String'>
-    readonly item: FieldRef<"PurchaseRequest", 'String'>
-    readonly quantity: FieldRef<"PurchaseRequest", 'Int'>
-    readonly status: FieldRef<"PurchaseRequest", 'String'>
-    readonly createdAt: FieldRef<"PurchaseRequest", 'DateTime'>
+  interface AkunFieldRefs {
+    readonly id: FieldRef<"Akun", 'String'>
+    readonly kode: FieldRef<"Akun", 'String'>
+    readonly nama: FieldRef<"Akun", 'String'>
+    readonly total: FieldRef<"Akun", 'Float'>
+    readonly created_at: FieldRef<"Akun", 'DateTime'>
+    readonly deleted_at: FieldRef<"Akun", 'DateTime'>
   }
     
 
   // Custom InputTypes
   /**
-   * PurchaseRequest findUnique
+   * Akun findUnique
    */
-  export type PurchaseRequestFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type AkunFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the PurchaseRequest
+     * Select specific fields to fetch from the Akun
      */
-    select?: PurchaseRequestSelect<ExtArgs> | null
+    select?: AkunSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the PurchaseRequest
+     * Omit specific fields from the Akun
      */
-    omit?: PurchaseRequestOmit<ExtArgs> | null
+    omit?: AkunOmit<ExtArgs> | null
     /**
-     * Filter, which PurchaseRequest to fetch.
+     * Choose, which related nodes to fetch as well
      */
-    where: PurchaseRequestWhereUniqueInput
+    include?: AkunInclude<ExtArgs> | null
+    /**
+     * Filter, which Akun to fetch.
+     */
+    where: AkunWhereUniqueInput
   }
 
   /**
-   * PurchaseRequest findUniqueOrThrow
+   * Akun findUniqueOrThrow
    */
-  export type PurchaseRequestFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type AkunFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the PurchaseRequest
+     * Select specific fields to fetch from the Akun
      */
-    select?: PurchaseRequestSelect<ExtArgs> | null
+    select?: AkunSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the PurchaseRequest
+     * Omit specific fields from the Akun
      */
-    omit?: PurchaseRequestOmit<ExtArgs> | null
+    omit?: AkunOmit<ExtArgs> | null
     /**
-     * Filter, which PurchaseRequest to fetch.
+     * Choose, which related nodes to fetch as well
      */
-    where: PurchaseRequestWhereUniqueInput
+    include?: AkunInclude<ExtArgs> | null
+    /**
+     * Filter, which Akun to fetch.
+     */
+    where: AkunWhereUniqueInput
   }
 
   /**
-   * PurchaseRequest findFirst
+   * Akun findFirst
    */
-  export type PurchaseRequestFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type AkunFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the PurchaseRequest
+     * Select specific fields to fetch from the Akun
      */
-    select?: PurchaseRequestSelect<ExtArgs> | null
+    select?: AkunSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the PurchaseRequest
+     * Omit specific fields from the Akun
      */
-    omit?: PurchaseRequestOmit<ExtArgs> | null
+    omit?: AkunOmit<ExtArgs> | null
     /**
-     * Filter, which PurchaseRequest to fetch.
+     * Choose, which related nodes to fetch as well
      */
-    where?: PurchaseRequestWhereInput
+    include?: AkunInclude<ExtArgs> | null
+    /**
+     * Filter, which Akun to fetch.
+     */
+    where?: AkunWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of PurchaseRequests to fetch.
+     * Determine the order of Akuns to fetch.
      */
-    orderBy?: PurchaseRequestOrderByWithRelationInput | PurchaseRequestOrderByWithRelationInput[]
+    orderBy?: AkunOrderByWithRelationInput | AkunOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for searching for PurchaseRequests.
+     * Sets the position for searching for Akuns.
      */
-    cursor?: PurchaseRequestWhereUniqueInput
+    cursor?: AkunWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` PurchaseRequests from the position of the cursor.
+     * Take `±n` Akuns from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` PurchaseRequests.
+     * Skip the first `n` Akuns.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      * 
-     * Filter by unique combinations of PurchaseRequests.
+     * Filter by unique combinations of Akuns.
      */
-    distinct?: PurchaseRequestScalarFieldEnum | PurchaseRequestScalarFieldEnum[]
+    distinct?: AkunScalarFieldEnum | AkunScalarFieldEnum[]
   }
 
   /**
-   * PurchaseRequest findFirstOrThrow
+   * Akun findFirstOrThrow
    */
-  export type PurchaseRequestFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type AkunFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the PurchaseRequest
+     * Select specific fields to fetch from the Akun
      */
-    select?: PurchaseRequestSelect<ExtArgs> | null
+    select?: AkunSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the PurchaseRequest
+     * Omit specific fields from the Akun
      */
-    omit?: PurchaseRequestOmit<ExtArgs> | null
+    omit?: AkunOmit<ExtArgs> | null
     /**
-     * Filter, which PurchaseRequest to fetch.
+     * Choose, which related nodes to fetch as well
      */
-    where?: PurchaseRequestWhereInput
+    include?: AkunInclude<ExtArgs> | null
+    /**
+     * Filter, which Akun to fetch.
+     */
+    where?: AkunWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of PurchaseRequests to fetch.
+     * Determine the order of Akuns to fetch.
      */
-    orderBy?: PurchaseRequestOrderByWithRelationInput | PurchaseRequestOrderByWithRelationInput[]
+    orderBy?: AkunOrderByWithRelationInput | AkunOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for searching for PurchaseRequests.
+     * Sets the position for searching for Akuns.
      */
-    cursor?: PurchaseRequestWhereUniqueInput
+    cursor?: AkunWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` PurchaseRequests from the position of the cursor.
+     * Take `±n` Akuns from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` PurchaseRequests.
+     * Skip the first `n` Akuns.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      * 
-     * Filter by unique combinations of PurchaseRequests.
+     * Filter by unique combinations of Akuns.
      */
-    distinct?: PurchaseRequestScalarFieldEnum | PurchaseRequestScalarFieldEnum[]
+    distinct?: AkunScalarFieldEnum | AkunScalarFieldEnum[]
   }
 
   /**
-   * PurchaseRequest findMany
+   * Akun findMany
    */
-  export type PurchaseRequestFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type AkunFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the PurchaseRequest
+     * Select specific fields to fetch from the Akun
      */
-    select?: PurchaseRequestSelect<ExtArgs> | null
+    select?: AkunSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the PurchaseRequest
+     * Omit specific fields from the Akun
      */
-    omit?: PurchaseRequestOmit<ExtArgs> | null
+    omit?: AkunOmit<ExtArgs> | null
     /**
-     * Filter, which PurchaseRequests to fetch.
+     * Choose, which related nodes to fetch as well
      */
-    where?: PurchaseRequestWhereInput
+    include?: AkunInclude<ExtArgs> | null
+    /**
+     * Filter, which Akuns to fetch.
+     */
+    where?: AkunWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of PurchaseRequests to fetch.
+     * Determine the order of Akuns to fetch.
      */
-    orderBy?: PurchaseRequestOrderByWithRelationInput | PurchaseRequestOrderByWithRelationInput[]
+    orderBy?: AkunOrderByWithRelationInput | AkunOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for listing PurchaseRequests.
+     * Sets the position for listing Akuns.
      */
-    cursor?: PurchaseRequestWhereUniqueInput
+    cursor?: AkunWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` PurchaseRequests from the position of the cursor.
+     * Take `±n` Akuns from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` PurchaseRequests.
+     * Skip the first `n` Akuns.
      */
     skip?: number
-    distinct?: PurchaseRequestScalarFieldEnum | PurchaseRequestScalarFieldEnum[]
+    distinct?: AkunScalarFieldEnum | AkunScalarFieldEnum[]
   }
 
   /**
-   * PurchaseRequest create
+   * Akun create
    */
-  export type PurchaseRequestCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type AkunCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the PurchaseRequest
+     * Select specific fields to fetch from the Akun
      */
-    select?: PurchaseRequestSelect<ExtArgs> | null
+    select?: AkunSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the PurchaseRequest
+     * Omit specific fields from the Akun
      */
-    omit?: PurchaseRequestOmit<ExtArgs> | null
+    omit?: AkunOmit<ExtArgs> | null
     /**
-     * The data needed to create a PurchaseRequest.
+     * Choose, which related nodes to fetch as well
      */
-    data: XOR<PurchaseRequestCreateInput, PurchaseRequestUncheckedCreateInput>
+    include?: AkunInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Akun.
+     */
+    data: XOR<AkunCreateInput, AkunUncheckedCreateInput>
   }
 
   /**
-   * PurchaseRequest createMany
+   * Akun createMany
    */
-  export type PurchaseRequestCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type AkunCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * The data used to create many PurchaseRequests.
+     * The data used to create many Akuns.
      */
-    data: PurchaseRequestCreateManyInput | PurchaseRequestCreateManyInput[]
+    data: AkunCreateManyInput | AkunCreateManyInput[]
     skipDuplicates?: boolean
   }
 
   /**
-   * PurchaseRequest createManyAndReturn
+   * Akun createManyAndReturn
    */
-  export type PurchaseRequestCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type AkunCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the PurchaseRequest
+     * Select specific fields to fetch from the Akun
      */
-    select?: PurchaseRequestSelectCreateManyAndReturn<ExtArgs> | null
+    select?: AkunSelectCreateManyAndReturn<ExtArgs> | null
     /**
-     * Omit specific fields from the PurchaseRequest
+     * Omit specific fields from the Akun
      */
-    omit?: PurchaseRequestOmit<ExtArgs> | null
+    omit?: AkunOmit<ExtArgs> | null
     /**
-     * The data used to create many PurchaseRequests.
+     * The data used to create many Akuns.
      */
-    data: PurchaseRequestCreateManyInput | PurchaseRequestCreateManyInput[]
+    data: AkunCreateManyInput | AkunCreateManyInput[]
     skipDuplicates?: boolean
   }
 
   /**
-   * PurchaseRequest update
+   * Akun update
    */
-  export type PurchaseRequestUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type AkunUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the PurchaseRequest
+     * Select specific fields to fetch from the Akun
      */
-    select?: PurchaseRequestSelect<ExtArgs> | null
+    select?: AkunSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the PurchaseRequest
+     * Omit specific fields from the Akun
      */
-    omit?: PurchaseRequestOmit<ExtArgs> | null
+    omit?: AkunOmit<ExtArgs> | null
     /**
-     * The data needed to update a PurchaseRequest.
+     * Choose, which related nodes to fetch as well
      */
-    data: XOR<PurchaseRequestUpdateInput, PurchaseRequestUncheckedUpdateInput>
+    include?: AkunInclude<ExtArgs> | null
     /**
-     * Choose, which PurchaseRequest to update.
+     * The data needed to update a Akun.
      */
-    where: PurchaseRequestWhereUniqueInput
+    data: XOR<AkunUpdateInput, AkunUncheckedUpdateInput>
+    /**
+     * Choose, which Akun to update.
+     */
+    where: AkunWhereUniqueInput
   }
 
   /**
-   * PurchaseRequest updateMany
+   * Akun updateMany
    */
-  export type PurchaseRequestUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type AkunUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * The data used to update PurchaseRequests.
+     * The data used to update Akuns.
      */
-    data: XOR<PurchaseRequestUpdateManyMutationInput, PurchaseRequestUncheckedUpdateManyInput>
+    data: XOR<AkunUpdateManyMutationInput, AkunUncheckedUpdateManyInput>
     /**
-     * Filter which PurchaseRequests to update
+     * Filter which Akuns to update
      */
-    where?: PurchaseRequestWhereInput
+    where?: AkunWhereInput
     /**
-     * Limit how many PurchaseRequests to update.
+     * Limit how many Akuns to update.
      */
     limit?: number
   }
 
   /**
-   * PurchaseRequest updateManyAndReturn
+   * Akun updateManyAndReturn
    */
-  export type PurchaseRequestUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type AkunUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the PurchaseRequest
+     * Select specific fields to fetch from the Akun
      */
-    select?: PurchaseRequestSelectUpdateManyAndReturn<ExtArgs> | null
+    select?: AkunSelectUpdateManyAndReturn<ExtArgs> | null
     /**
-     * Omit specific fields from the PurchaseRequest
+     * Omit specific fields from the Akun
      */
-    omit?: PurchaseRequestOmit<ExtArgs> | null
+    omit?: AkunOmit<ExtArgs> | null
     /**
-     * The data used to update PurchaseRequests.
+     * The data used to update Akuns.
      */
-    data: XOR<PurchaseRequestUpdateManyMutationInput, PurchaseRequestUncheckedUpdateManyInput>
+    data: XOR<AkunUpdateManyMutationInput, AkunUncheckedUpdateManyInput>
     /**
-     * Filter which PurchaseRequests to update
+     * Filter which Akuns to update
      */
-    where?: PurchaseRequestWhereInput
+    where?: AkunWhereInput
     /**
-     * Limit how many PurchaseRequests to update.
+     * Limit how many Akuns to update.
      */
     limit?: number
   }
 
   /**
-   * PurchaseRequest upsert
+   * Akun upsert
    */
-  export type PurchaseRequestUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type AkunUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the PurchaseRequest
+     * Select specific fields to fetch from the Akun
      */
-    select?: PurchaseRequestSelect<ExtArgs> | null
+    select?: AkunSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the PurchaseRequest
+     * Omit specific fields from the Akun
      */
-    omit?: PurchaseRequestOmit<ExtArgs> | null
+    omit?: AkunOmit<ExtArgs> | null
     /**
-     * The filter to search for the PurchaseRequest to update in case it exists.
+     * Choose, which related nodes to fetch as well
      */
-    where: PurchaseRequestWhereUniqueInput
+    include?: AkunInclude<ExtArgs> | null
     /**
-     * In case the PurchaseRequest found by the `where` argument doesn't exist, create a new PurchaseRequest with this data.
+     * The filter to search for the Akun to update in case it exists.
      */
-    create: XOR<PurchaseRequestCreateInput, PurchaseRequestUncheckedCreateInput>
+    where: AkunWhereUniqueInput
     /**
-     * In case the PurchaseRequest was found with the provided `where` argument, update it with this data.
+     * In case the Akun found by the `where` argument doesn't exist, create a new Akun with this data.
      */
-    update: XOR<PurchaseRequestUpdateInput, PurchaseRequestUncheckedUpdateInput>
+    create: XOR<AkunCreateInput, AkunUncheckedCreateInput>
+    /**
+     * In case the Akun was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<AkunUpdateInput, AkunUncheckedUpdateInput>
   }
 
   /**
-   * PurchaseRequest delete
+   * Akun delete
    */
-  export type PurchaseRequestDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type AkunDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the PurchaseRequest
+     * Select specific fields to fetch from the Akun
      */
-    select?: PurchaseRequestSelect<ExtArgs> | null
+    select?: AkunSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the PurchaseRequest
+     * Omit specific fields from the Akun
      */
-    omit?: PurchaseRequestOmit<ExtArgs> | null
+    omit?: AkunOmit<ExtArgs> | null
     /**
-     * Filter which PurchaseRequest to delete.
+     * Choose, which related nodes to fetch as well
      */
-    where: PurchaseRequestWhereUniqueInput
+    include?: AkunInclude<ExtArgs> | null
+    /**
+     * Filter which Akun to delete.
+     */
+    where: AkunWhereUniqueInput
   }
 
   /**
-   * PurchaseRequest deleteMany
+   * Akun deleteMany
    */
-  export type PurchaseRequestDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type AkunDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Filter which PurchaseRequests to delete
+     * Filter which Akuns to delete
      */
-    where?: PurchaseRequestWhereInput
+    where?: AkunWhereInput
     /**
-     * Limit how many PurchaseRequests to delete.
+     * Limit how many Akuns to delete.
      */
     limit?: number
   }
 
   /**
-   * PurchaseRequest without action
+   * Akun.pesanan_pembelian
    */
-  export type PurchaseRequestDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Akun$pesanan_pembelianArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the PurchaseRequest
+     * Select specific fields to fetch from the PesananPembelian
      */
-    select?: PurchaseRequestSelect<ExtArgs> | null
+    select?: PesananPembelianSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the PurchaseRequest
+     * Omit specific fields from the PesananPembelian
      */
-    omit?: PurchaseRequestOmit<ExtArgs> | null
+    omit?: PesananPembelianOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PesananPembelianInclude<ExtArgs> | null
+    where?: PesananPembelianWhereInput
+    orderBy?: PesananPembelianOrderByWithRelationInput | PesananPembelianOrderByWithRelationInput[]
+    cursor?: PesananPembelianWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PesananPembelianScalarFieldEnum | PesananPembelianScalarFieldEnum[]
+  }
+
+  /**
+   * Akun.jurnal
+   */
+  export type Akun$jurnalArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Jurnal
+     */
+    select?: JurnalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Jurnal
+     */
+    omit?: JurnalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JurnalInclude<ExtArgs> | null
+    where?: JurnalWhereInput
+    orderBy?: JurnalOrderByWithRelationInput | JurnalOrderByWithRelationInput[]
+    cursor?: JurnalWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: JurnalScalarFieldEnum | JurnalScalarFieldEnum[]
+  }
+
+  /**
+   * Akun.buku_besar
+   */
+  export type Akun$buku_besarArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BukuBesar
+     */
+    select?: BukuBesarSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BukuBesar
+     */
+    omit?: BukuBesarOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BukuBesarInclude<ExtArgs> | null
+    where?: BukuBesarWhereInput
+    orderBy?: BukuBesarOrderByWithRelationInput | BukuBesarOrderByWithRelationInput[]
+    cursor?: BukuBesarWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: BukuBesarScalarFieldEnum | BukuBesarScalarFieldEnum[]
+  }
+
+  /**
+   * Akun without action
+   */
+  export type AkunDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Akun
+     */
+    select?: AkunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Akun
+     */
+    omit?: AkunOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AkunInclude<ExtArgs> | null
   }
 
 
   /**
-   * Model PurchaseOrder
+   * Model PermintaanPembelian
    */
 
-  export type AggregatePurchaseOrder = {
-    _count: PurchaseOrderCountAggregateOutputType | null
-    _avg: PurchaseOrderAvgAggregateOutputType | null
-    _sum: PurchaseOrderSumAggregateOutputType | null
-    _min: PurchaseOrderMinAggregateOutputType | null
-    _max: PurchaseOrderMaxAggregateOutputType | null
+  export type AggregatePermintaanPembelian = {
+    _count: PermintaanPembelianCountAggregateOutputType | null
+    _avg: PermintaanPembelianAvgAggregateOutputType | null
+    _sum: PermintaanPembelianSumAggregateOutputType | null
+    _min: PermintaanPembelianMinAggregateOutputType | null
+    _max: PermintaanPembelianMaxAggregateOutputType | null
   }
 
-  export type PurchaseOrderAvgAggregateOutputType = {
-    amount: number | null
+  export type PermintaanPembelianAvgAggregateOutputType = {
+    harga: number | null
   }
 
-  export type PurchaseOrderSumAggregateOutputType = {
-    amount: number | null
+  export type PermintaanPembelianSumAggregateOutputType = {
+    harga: number | null
   }
 
-  export type PurchaseOrderMinAggregateOutputType = {
+  export type PermintaanPembelianMinAggregateOutputType = {
     id: string | null
-    prId: string | null
-    vendor: string | null
-    amount: number | null
-    createdAt: Date | null
+    nama_produk: string | null
+    harga: number | null
+    created_at: Date | null
+    deleted_at: Date | null
   }
 
-  export type PurchaseOrderMaxAggregateOutputType = {
+  export type PermintaanPembelianMaxAggregateOutputType = {
     id: string | null
-    prId: string | null
-    vendor: string | null
-    amount: number | null
-    createdAt: Date | null
+    nama_produk: string | null
+    harga: number | null
+    created_at: Date | null
+    deleted_at: Date | null
   }
 
-  export type PurchaseOrderCountAggregateOutputType = {
+  export type PermintaanPembelianCountAggregateOutputType = {
     id: number
-    prId: number
-    vendor: number
-    amount: number
-    createdAt: number
+    nama_produk: number
+    harga: number
+    created_at: number
+    deleted_at: number
     _all: number
   }
 
 
-  export type PurchaseOrderAvgAggregateInputType = {
-    amount?: true
+  export type PermintaanPembelianAvgAggregateInputType = {
+    harga?: true
   }
 
-  export type PurchaseOrderSumAggregateInputType = {
-    amount?: true
+  export type PermintaanPembelianSumAggregateInputType = {
+    harga?: true
   }
 
-  export type PurchaseOrderMinAggregateInputType = {
+  export type PermintaanPembelianMinAggregateInputType = {
     id?: true
-    prId?: true
-    vendor?: true
-    amount?: true
-    createdAt?: true
+    nama_produk?: true
+    harga?: true
+    created_at?: true
+    deleted_at?: true
   }
 
-  export type PurchaseOrderMaxAggregateInputType = {
+  export type PermintaanPembelianMaxAggregateInputType = {
     id?: true
-    prId?: true
-    vendor?: true
-    amount?: true
-    createdAt?: true
+    nama_produk?: true
+    harga?: true
+    created_at?: true
+    deleted_at?: true
   }
 
-  export type PurchaseOrderCountAggregateInputType = {
+  export type PermintaanPembelianCountAggregateInputType = {
     id?: true
-    prId?: true
-    vendor?: true
-    amount?: true
-    createdAt?: true
+    nama_produk?: true
+    harga?: true
+    created_at?: true
+    deleted_at?: true
     _all?: true
   }
 
-  export type PurchaseOrderAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type PermintaanPembelianAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Filter which PurchaseOrder to aggregate.
+     * Filter which PermintaanPembelian to aggregate.
      */
-    where?: PurchaseOrderWhereInput
+    where?: PermintaanPembelianWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of PurchaseOrders to fetch.
+     * Determine the order of PermintaanPembelians to fetch.
      */
-    orderBy?: PurchaseOrderOrderByWithRelationInput | PurchaseOrderOrderByWithRelationInput[]
+    orderBy?: PermintaanPembelianOrderByWithRelationInput | PermintaanPembelianOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
      * Sets the start position
      */
-    cursor?: PurchaseOrderWhereUniqueInput
+    cursor?: PermintaanPembelianWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` PurchaseOrders from the position of the cursor.
+     * Take `±n` PermintaanPembelians from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` PurchaseOrders.
+     * Skip the first `n` PermintaanPembelians.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
-     * Count returned PurchaseOrders
+     * Count returned PermintaanPembelians
     **/
-    _count?: true | PurchaseOrderCountAggregateInputType
+    _count?: true | PermintaanPembelianCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to average
     **/
-    _avg?: PurchaseOrderAvgAggregateInputType
+    _avg?: PermintaanPembelianAvgAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to sum
     **/
-    _sum?: PurchaseOrderSumAggregateInputType
+    _sum?: PermintaanPembelianSumAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to find the minimum value
     **/
-    _min?: PurchaseOrderMinAggregateInputType
+    _min?: PermintaanPembelianMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to find the maximum value
     **/
-    _max?: PurchaseOrderMaxAggregateInputType
+    _max?: PermintaanPembelianMaxAggregateInputType
   }
 
-  export type GetPurchaseOrderAggregateType<T extends PurchaseOrderAggregateArgs> = {
-        [P in keyof T & keyof AggregatePurchaseOrder]: P extends '_count' | 'count'
+  export type GetPermintaanPembelianAggregateType<T extends PermintaanPembelianAggregateArgs> = {
+        [P in keyof T & keyof AggregatePermintaanPembelian]: P extends '_count' | 'count'
       ? T[P] extends true
         ? number
-        : GetScalarType<T[P], AggregatePurchaseOrder[P]>
-      : GetScalarType<T[P], AggregatePurchaseOrder[P]>
+        : GetScalarType<T[P], AggregatePermintaanPembelian[P]>
+      : GetScalarType<T[P], AggregatePermintaanPembelian[P]>
   }
 
 
 
 
-  export type PurchaseOrderGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: PurchaseOrderWhereInput
-    orderBy?: PurchaseOrderOrderByWithAggregationInput | PurchaseOrderOrderByWithAggregationInput[]
-    by: PurchaseOrderScalarFieldEnum[] | PurchaseOrderScalarFieldEnum
-    having?: PurchaseOrderScalarWhereWithAggregatesInput
+  export type PermintaanPembelianGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PermintaanPembelianWhereInput
+    orderBy?: PermintaanPembelianOrderByWithAggregationInput | PermintaanPembelianOrderByWithAggregationInput[]
+    by: PermintaanPembelianScalarFieldEnum[] | PermintaanPembelianScalarFieldEnum
+    having?: PermintaanPembelianScalarWhereWithAggregatesInput
     take?: number
     skip?: number
-    _count?: PurchaseOrderCountAggregateInputType | true
-    _avg?: PurchaseOrderAvgAggregateInputType
-    _sum?: PurchaseOrderSumAggregateInputType
-    _min?: PurchaseOrderMinAggregateInputType
-    _max?: PurchaseOrderMaxAggregateInputType
+    _count?: PermintaanPembelianCountAggregateInputType | true
+    _avg?: PermintaanPembelianAvgAggregateInputType
+    _sum?: PermintaanPembelianSumAggregateInputType
+    _min?: PermintaanPembelianMinAggregateInputType
+    _max?: PermintaanPembelianMaxAggregateInputType
   }
 
-  export type PurchaseOrderGroupByOutputType = {
+  export type PermintaanPembelianGroupByOutputType = {
     id: string
-    prId: string
-    vendor: string
-    amount: number
-    createdAt: Date
-    _count: PurchaseOrderCountAggregateOutputType | null
-    _avg: PurchaseOrderAvgAggregateOutputType | null
-    _sum: PurchaseOrderSumAggregateOutputType | null
-    _min: PurchaseOrderMinAggregateOutputType | null
-    _max: PurchaseOrderMaxAggregateOutputType | null
+    nama_produk: string
+    harga: number
+    created_at: Date
+    deleted_at: Date | null
+    _count: PermintaanPembelianCountAggregateOutputType | null
+    _avg: PermintaanPembelianAvgAggregateOutputType | null
+    _sum: PermintaanPembelianSumAggregateOutputType | null
+    _min: PermintaanPembelianMinAggregateOutputType | null
+    _max: PermintaanPembelianMaxAggregateOutputType | null
   }
 
-  type GetPurchaseOrderGroupByPayload<T extends PurchaseOrderGroupByArgs> = Prisma.PrismaPromise<
+  type GetPermintaanPembelianGroupByPayload<T extends PermintaanPembelianGroupByArgs> = Prisma.PrismaPromise<
     Array<
-      PickEnumerable<PurchaseOrderGroupByOutputType, T['by']> &
+      PickEnumerable<PermintaanPembelianGroupByOutputType, T['by']> &
         {
-          [P in ((keyof T) & (keyof PurchaseOrderGroupByOutputType))]: P extends '_count'
+          [P in ((keyof T) & (keyof PermintaanPembelianGroupByOutputType))]: P extends '_count'
             ? T[P] extends boolean
               ? number
-              : GetScalarType<T[P], PurchaseOrderGroupByOutputType[P]>
-            : GetScalarType<T[P], PurchaseOrderGroupByOutputType[P]>
+              : GetScalarType<T[P], PermintaanPembelianGroupByOutputType[P]>
+            : GetScalarType<T[P], PermintaanPembelianGroupByOutputType[P]>
         }
       >
     >
 
 
-  export type PurchaseOrderSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type PermintaanPembelianSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    prId?: boolean
-    vendor?: boolean
-    amount?: boolean
-    createdAt?: boolean
-  }, ExtArgs["result"]["purchaseOrder"]>
+    nama_produk?: boolean
+    harga?: boolean
+    created_at?: boolean
+    deleted_at?: boolean
+    pesanan_pembelian?: boolean | PermintaanPembelian$pesanan_pembelianArgs<ExtArgs>
+    _count?: boolean | PermintaanPembelianCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["permintaanPembelian"]>
 
-  export type PurchaseOrderSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type PermintaanPembelianSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    prId?: boolean
-    vendor?: boolean
-    amount?: boolean
-    createdAt?: boolean
-  }, ExtArgs["result"]["purchaseOrder"]>
+    nama_produk?: boolean
+    harga?: boolean
+    created_at?: boolean
+    deleted_at?: boolean
+  }, ExtArgs["result"]["permintaanPembelian"]>
 
-  export type PurchaseOrderSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type PermintaanPembelianSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    prId?: boolean
-    vendor?: boolean
-    amount?: boolean
-    createdAt?: boolean
-  }, ExtArgs["result"]["purchaseOrder"]>
+    nama_produk?: boolean
+    harga?: boolean
+    created_at?: boolean
+    deleted_at?: boolean
+  }, ExtArgs["result"]["permintaanPembelian"]>
 
-  export type PurchaseOrderSelectScalar = {
+  export type PermintaanPembelianSelectScalar = {
     id?: boolean
-    prId?: boolean
-    vendor?: boolean
-    amount?: boolean
-    createdAt?: boolean
+    nama_produk?: boolean
+    harga?: boolean
+    created_at?: boolean
+    deleted_at?: boolean
   }
 
-  export type PurchaseOrderOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "prId" | "vendor" | "amount" | "createdAt", ExtArgs["result"]["purchaseOrder"]>
+  export type PermintaanPembelianOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "nama_produk" | "harga" | "created_at" | "deleted_at", ExtArgs["result"]["permintaanPembelian"]>
+  export type PermintaanPembelianInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    pesanan_pembelian?: boolean | PermintaanPembelian$pesanan_pembelianArgs<ExtArgs>
+    _count?: boolean | PermintaanPembelianCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type PermintaanPembelianIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type PermintaanPembelianIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
 
-  export type $PurchaseOrderPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    name: "PurchaseOrder"
-    objects: {}
+  export type $PermintaanPembelianPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "PermintaanPembelian"
+    objects: {
+      pesanan_pembelian: Prisma.$PesananPembelianPayload<ExtArgs>[]
+    }
     scalars: $Extensions.GetPayloadResult<{
       id: string
-      prId: string
-      vendor: string
-      amount: number
-      createdAt: Date
-    }, ExtArgs["result"]["purchaseOrder"]>
+      nama_produk: string
+      harga: number
+      created_at: Date
+      deleted_at: Date | null
+    }, ExtArgs["result"]["permintaanPembelian"]>
     composites: {}
   }
 
-  type PurchaseOrderGetPayload<S extends boolean | null | undefined | PurchaseOrderDefaultArgs> = $Result.GetResult<Prisma.$PurchaseOrderPayload, S>
+  type PermintaanPembelianGetPayload<S extends boolean | null | undefined | PermintaanPembelianDefaultArgs> = $Result.GetResult<Prisma.$PermintaanPembelianPayload, S>
 
-  type PurchaseOrderCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
-    Omit<PurchaseOrderFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
-      select?: PurchaseOrderCountAggregateInputType | true
+  type PermintaanPembelianCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<PermintaanPembelianFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: PermintaanPembelianCountAggregateInputType | true
     }
 
-  export interface PurchaseOrderDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
-    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PurchaseOrder'], meta: { name: 'PurchaseOrder' } }
+  export interface PermintaanPembelianDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PermintaanPembelian'], meta: { name: 'PermintaanPembelian' } }
     /**
-     * Find zero or one PurchaseOrder that matches the filter.
-     * @param {PurchaseOrderFindUniqueArgs} args - Arguments to find a PurchaseOrder
+     * Find zero or one PermintaanPembelian that matches the filter.
+     * @param {PermintaanPembelianFindUniqueArgs} args - Arguments to find a PermintaanPembelian
      * @example
-     * // Get one PurchaseOrder
-     * const purchaseOrder = await prisma.purchaseOrder.findUnique({
+     * // Get one PermintaanPembelian
+     * const permintaanPembelian = await prisma.permintaanPembelian.findUnique({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findUnique<T extends PurchaseOrderFindUniqueArgs>(args: SelectSubset<T, PurchaseOrderFindUniqueArgs<ExtArgs>>): Prisma__PurchaseOrderClient<$Result.GetResult<Prisma.$PurchaseOrderPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    findUnique<T extends PermintaanPembelianFindUniqueArgs>(args: SelectSubset<T, PermintaanPembelianFindUniqueArgs<ExtArgs>>): Prisma__PermintaanPembelianClient<$Result.GetResult<Prisma.$PermintaanPembelianPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find one PurchaseOrder that matches the filter or throw an error with `error.code='P2025'`
+     * Find one PermintaanPembelian that matches the filter or throw an error with `error.code='P2025'`
      * if no matches were found.
-     * @param {PurchaseOrderFindUniqueOrThrowArgs} args - Arguments to find a PurchaseOrder
+     * @param {PermintaanPembelianFindUniqueOrThrowArgs} args - Arguments to find a PermintaanPembelian
      * @example
-     * // Get one PurchaseOrder
-     * const purchaseOrder = await prisma.purchaseOrder.findUniqueOrThrow({
+     * // Get one PermintaanPembelian
+     * const permintaanPembelian = await prisma.permintaanPembelian.findUniqueOrThrow({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findUniqueOrThrow<T extends PurchaseOrderFindUniqueOrThrowArgs>(args: SelectSubset<T, PurchaseOrderFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PurchaseOrderClient<$Result.GetResult<Prisma.$PurchaseOrderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    findUniqueOrThrow<T extends PermintaanPembelianFindUniqueOrThrowArgs>(args: SelectSubset<T, PermintaanPembelianFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PermintaanPembelianClient<$Result.GetResult<Prisma.$PermintaanPembelianPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find the first PurchaseOrder that matches the filter.
+     * Find the first PermintaanPembelian that matches the filter.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {PurchaseOrderFindFirstArgs} args - Arguments to find a PurchaseOrder
+     * @param {PermintaanPembelianFindFirstArgs} args - Arguments to find a PermintaanPembelian
      * @example
-     * // Get one PurchaseOrder
-     * const purchaseOrder = await prisma.purchaseOrder.findFirst({
+     * // Get one PermintaanPembelian
+     * const permintaanPembelian = await prisma.permintaanPembelian.findFirst({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findFirst<T extends PurchaseOrderFindFirstArgs>(args?: SelectSubset<T, PurchaseOrderFindFirstArgs<ExtArgs>>): Prisma__PurchaseOrderClient<$Result.GetResult<Prisma.$PurchaseOrderPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    findFirst<T extends PermintaanPembelianFindFirstArgs>(args?: SelectSubset<T, PermintaanPembelianFindFirstArgs<ExtArgs>>): Prisma__PermintaanPembelianClient<$Result.GetResult<Prisma.$PermintaanPembelianPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find the first PurchaseOrder that matches the filter or
+     * Find the first PermintaanPembelian that matches the filter or
      * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {PurchaseOrderFindFirstOrThrowArgs} args - Arguments to find a PurchaseOrder
+     * @param {PermintaanPembelianFindFirstOrThrowArgs} args - Arguments to find a PermintaanPembelian
      * @example
-     * // Get one PurchaseOrder
-     * const purchaseOrder = await prisma.purchaseOrder.findFirstOrThrow({
+     * // Get one PermintaanPembelian
+     * const permintaanPembelian = await prisma.permintaanPembelian.findFirstOrThrow({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findFirstOrThrow<T extends PurchaseOrderFindFirstOrThrowArgs>(args?: SelectSubset<T, PurchaseOrderFindFirstOrThrowArgs<ExtArgs>>): Prisma__PurchaseOrderClient<$Result.GetResult<Prisma.$PurchaseOrderPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    findFirstOrThrow<T extends PermintaanPembelianFindFirstOrThrowArgs>(args?: SelectSubset<T, PermintaanPembelianFindFirstOrThrowArgs<ExtArgs>>): Prisma__PermintaanPembelianClient<$Result.GetResult<Prisma.$PermintaanPembelianPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find zero or more PurchaseOrders that matches the filter.
+     * Find zero or more PermintaanPembelians that matches the filter.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {PurchaseOrderFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @param {PermintaanPembelianFindManyArgs} args - Arguments to filter and select certain fields only.
      * @example
-     * // Get all PurchaseOrders
-     * const purchaseOrders = await prisma.purchaseOrder.findMany()
+     * // Get all PermintaanPembelians
+     * const permintaanPembelians = await prisma.permintaanPembelian.findMany()
      * 
-     * // Get first 10 PurchaseOrders
-     * const purchaseOrders = await prisma.purchaseOrder.findMany({ take: 10 })
+     * // Get first 10 PermintaanPembelians
+     * const permintaanPembelians = await prisma.permintaanPembelian.findMany({ take: 10 })
      * 
      * // Only select the `id`
-     * const purchaseOrderWithIdOnly = await prisma.purchaseOrder.findMany({ select: { id: true } })
+     * const permintaanPembelianWithIdOnly = await prisma.permintaanPembelian.findMany({ select: { id: true } })
      * 
      */
-    findMany<T extends PurchaseOrderFindManyArgs>(args?: SelectSubset<T, PurchaseOrderFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PurchaseOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+    findMany<T extends PermintaanPembelianFindManyArgs>(args?: SelectSubset<T, PermintaanPembelianFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PermintaanPembelianPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
     /**
-     * Create a PurchaseOrder.
-     * @param {PurchaseOrderCreateArgs} args - Arguments to create a PurchaseOrder.
+     * Create a PermintaanPembelian.
+     * @param {PermintaanPembelianCreateArgs} args - Arguments to create a PermintaanPembelian.
      * @example
-     * // Create one PurchaseOrder
-     * const PurchaseOrder = await prisma.purchaseOrder.create({
+     * // Create one PermintaanPembelian
+     * const PermintaanPembelian = await prisma.permintaanPembelian.create({
      *   data: {
-     *     // ... data to create a PurchaseOrder
+     *     // ... data to create a PermintaanPembelian
      *   }
      * })
      * 
      */
-    create<T extends PurchaseOrderCreateArgs>(args: SelectSubset<T, PurchaseOrderCreateArgs<ExtArgs>>): Prisma__PurchaseOrderClient<$Result.GetResult<Prisma.$PurchaseOrderPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    create<T extends PermintaanPembelianCreateArgs>(args: SelectSubset<T, PermintaanPembelianCreateArgs<ExtArgs>>): Prisma__PermintaanPembelianClient<$Result.GetResult<Prisma.$PermintaanPembelianPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Create many PurchaseOrders.
-     * @param {PurchaseOrderCreateManyArgs} args - Arguments to create many PurchaseOrders.
+     * Create many PermintaanPembelians.
+     * @param {PermintaanPembelianCreateManyArgs} args - Arguments to create many PermintaanPembelians.
      * @example
-     * // Create many PurchaseOrders
-     * const purchaseOrder = await prisma.purchaseOrder.createMany({
+     * // Create many PermintaanPembelians
+     * const permintaanPembelian = await prisma.permintaanPembelian.createMany({
      *   data: [
      *     // ... provide data here
      *   ]
      * })
      *     
      */
-    createMany<T extends PurchaseOrderCreateManyArgs>(args?: SelectSubset<T, PurchaseOrderCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    createMany<T extends PermintaanPembelianCreateManyArgs>(args?: SelectSubset<T, PermintaanPembelianCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Create many PurchaseOrders and returns the data saved in the database.
-     * @param {PurchaseOrderCreateManyAndReturnArgs} args - Arguments to create many PurchaseOrders.
+     * Create many PermintaanPembelians and returns the data saved in the database.
+     * @param {PermintaanPembelianCreateManyAndReturnArgs} args - Arguments to create many PermintaanPembelians.
      * @example
-     * // Create many PurchaseOrders
-     * const purchaseOrder = await prisma.purchaseOrder.createManyAndReturn({
+     * // Create many PermintaanPembelians
+     * const permintaanPembelian = await prisma.permintaanPembelian.createManyAndReturn({
      *   data: [
      *     // ... provide data here
      *   ]
      * })
      * 
-     * // Create many PurchaseOrders and only return the `id`
-     * const purchaseOrderWithIdOnly = await prisma.purchaseOrder.createManyAndReturn({
+     * // Create many PermintaanPembelians and only return the `id`
+     * const permintaanPembelianWithIdOnly = await prisma.permintaanPembelian.createManyAndReturn({
      *   select: { id: true },
      *   data: [
      *     // ... provide data here
@@ -3744,28 +5586,28 @@ export namespace Prisma {
      * Read more here: https://pris.ly/d/null-undefined
      * 
      */
-    createManyAndReturn<T extends PurchaseOrderCreateManyAndReturnArgs>(args?: SelectSubset<T, PurchaseOrderCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PurchaseOrderPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+    createManyAndReturn<T extends PermintaanPembelianCreateManyAndReturnArgs>(args?: SelectSubset<T, PermintaanPembelianCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PermintaanPembelianPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
     /**
-     * Delete a PurchaseOrder.
-     * @param {PurchaseOrderDeleteArgs} args - Arguments to delete one PurchaseOrder.
+     * Delete a PermintaanPembelian.
+     * @param {PermintaanPembelianDeleteArgs} args - Arguments to delete one PermintaanPembelian.
      * @example
-     * // Delete one PurchaseOrder
-     * const PurchaseOrder = await prisma.purchaseOrder.delete({
+     * // Delete one PermintaanPembelian
+     * const PermintaanPembelian = await prisma.permintaanPembelian.delete({
      *   where: {
-     *     // ... filter to delete one PurchaseOrder
+     *     // ... filter to delete one PermintaanPembelian
      *   }
      * })
      * 
      */
-    delete<T extends PurchaseOrderDeleteArgs>(args: SelectSubset<T, PurchaseOrderDeleteArgs<ExtArgs>>): Prisma__PurchaseOrderClient<$Result.GetResult<Prisma.$PurchaseOrderPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    delete<T extends PermintaanPembelianDeleteArgs>(args: SelectSubset<T, PermintaanPembelianDeleteArgs<ExtArgs>>): Prisma__PermintaanPembelianClient<$Result.GetResult<Prisma.$PermintaanPembelianPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Update one PurchaseOrder.
-     * @param {PurchaseOrderUpdateArgs} args - Arguments to update one PurchaseOrder.
+     * Update one PermintaanPembelian.
+     * @param {PermintaanPembelianUpdateArgs} args - Arguments to update one PermintaanPembelian.
      * @example
-     * // Update one PurchaseOrder
-     * const purchaseOrder = await prisma.purchaseOrder.update({
+     * // Update one PermintaanPembelian
+     * const permintaanPembelian = await prisma.permintaanPembelian.update({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -3775,30 +5617,30 @@ export namespace Prisma {
      * })
      * 
      */
-    update<T extends PurchaseOrderUpdateArgs>(args: SelectSubset<T, PurchaseOrderUpdateArgs<ExtArgs>>): Prisma__PurchaseOrderClient<$Result.GetResult<Prisma.$PurchaseOrderPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    update<T extends PermintaanPembelianUpdateArgs>(args: SelectSubset<T, PermintaanPembelianUpdateArgs<ExtArgs>>): Prisma__PermintaanPembelianClient<$Result.GetResult<Prisma.$PermintaanPembelianPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Delete zero or more PurchaseOrders.
-     * @param {PurchaseOrderDeleteManyArgs} args - Arguments to filter PurchaseOrders to delete.
+     * Delete zero or more PermintaanPembelians.
+     * @param {PermintaanPembelianDeleteManyArgs} args - Arguments to filter PermintaanPembelians to delete.
      * @example
-     * // Delete a few PurchaseOrders
-     * const { count } = await prisma.purchaseOrder.deleteMany({
+     * // Delete a few PermintaanPembelians
+     * const { count } = await prisma.permintaanPembelian.deleteMany({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      * 
      */
-    deleteMany<T extends PurchaseOrderDeleteManyArgs>(args?: SelectSubset<T, PurchaseOrderDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    deleteMany<T extends PermintaanPembelianDeleteManyArgs>(args?: SelectSubset<T, PermintaanPembelianDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Update zero or more PurchaseOrders.
+     * Update zero or more PermintaanPembelians.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {PurchaseOrderUpdateManyArgs} args - Arguments to update one or more rows.
+     * @param {PermintaanPembelianUpdateManyArgs} args - Arguments to update one or more rows.
      * @example
-     * // Update many PurchaseOrders
-     * const purchaseOrder = await prisma.purchaseOrder.updateMany({
+     * // Update many PermintaanPembelians
+     * const permintaanPembelian = await prisma.permintaanPembelian.updateMany({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -3808,14 +5650,14 @@ export namespace Prisma {
      * })
      * 
      */
-    updateMany<T extends PurchaseOrderUpdateManyArgs>(args: SelectSubset<T, PurchaseOrderUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    updateMany<T extends PermintaanPembelianUpdateManyArgs>(args: SelectSubset<T, PermintaanPembelianUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Update zero or more PurchaseOrders and returns the data updated in the database.
-     * @param {PurchaseOrderUpdateManyAndReturnArgs} args - Arguments to update many PurchaseOrders.
+     * Update zero or more PermintaanPembelians and returns the data updated in the database.
+     * @param {PermintaanPembelianUpdateManyAndReturnArgs} args - Arguments to update many PermintaanPembelians.
      * @example
-     * // Update many PurchaseOrders
-     * const purchaseOrder = await prisma.purchaseOrder.updateManyAndReturn({
+     * // Update many PermintaanPembelians
+     * const permintaanPembelian = await prisma.permintaanPembelian.updateManyAndReturn({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -3824,8 +5666,8 @@ export namespace Prisma {
      *   ]
      * })
      * 
-     * // Update zero or more PurchaseOrders and only return the `id`
-     * const purchaseOrderWithIdOnly = await prisma.purchaseOrder.updateManyAndReturn({
+     * // Update zero or more PermintaanPembelians and only return the `id`
+     * const permintaanPembelianWithIdOnly = await prisma.permintaanPembelian.updateManyAndReturn({
      *   select: { id: true },
      *   where: {
      *     // ... provide filter here
@@ -3838,56 +5680,56 @@ export namespace Prisma {
      * Read more here: https://pris.ly/d/null-undefined
      * 
      */
-    updateManyAndReturn<T extends PurchaseOrderUpdateManyAndReturnArgs>(args: SelectSubset<T, PurchaseOrderUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PurchaseOrderPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+    updateManyAndReturn<T extends PermintaanPembelianUpdateManyAndReturnArgs>(args: SelectSubset<T, PermintaanPembelianUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PermintaanPembelianPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
     /**
-     * Create or update one PurchaseOrder.
-     * @param {PurchaseOrderUpsertArgs} args - Arguments to update or create a PurchaseOrder.
+     * Create or update one PermintaanPembelian.
+     * @param {PermintaanPembelianUpsertArgs} args - Arguments to update or create a PermintaanPembelian.
      * @example
-     * // Update or create a PurchaseOrder
-     * const purchaseOrder = await prisma.purchaseOrder.upsert({
+     * // Update or create a PermintaanPembelian
+     * const permintaanPembelian = await prisma.permintaanPembelian.upsert({
      *   create: {
-     *     // ... data to create a PurchaseOrder
+     *     // ... data to create a PermintaanPembelian
      *   },
      *   update: {
      *     // ... in case it already exists, update
      *   },
      *   where: {
-     *     // ... the filter for the PurchaseOrder we want to update
+     *     // ... the filter for the PermintaanPembelian we want to update
      *   }
      * })
      */
-    upsert<T extends PurchaseOrderUpsertArgs>(args: SelectSubset<T, PurchaseOrderUpsertArgs<ExtArgs>>): Prisma__PurchaseOrderClient<$Result.GetResult<Prisma.$PurchaseOrderPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    upsert<T extends PermintaanPembelianUpsertArgs>(args: SelectSubset<T, PermintaanPembelianUpsertArgs<ExtArgs>>): Prisma__PermintaanPembelianClient<$Result.GetResult<Prisma.$PermintaanPembelianPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
 
     /**
-     * Count the number of PurchaseOrders.
+     * Count the number of PermintaanPembelians.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {PurchaseOrderCountArgs} args - Arguments to filter PurchaseOrders to count.
+     * @param {PermintaanPembelianCountArgs} args - Arguments to filter PermintaanPembelians to count.
      * @example
-     * // Count the number of PurchaseOrders
-     * const count = await prisma.purchaseOrder.count({
+     * // Count the number of PermintaanPembelians
+     * const count = await prisma.permintaanPembelian.count({
      *   where: {
-     *     // ... the filter for the PurchaseOrders we want to count
+     *     // ... the filter for the PermintaanPembelians we want to count
      *   }
      * })
     **/
-    count<T extends PurchaseOrderCountArgs>(
-      args?: Subset<T, PurchaseOrderCountArgs>,
+    count<T extends PermintaanPembelianCountArgs>(
+      args?: Subset<T, PermintaanPembelianCountArgs>,
     ): Prisma.PrismaPromise<
       T extends $Utils.Record<'select', any>
         ? T['select'] extends true
           ? number
-          : GetScalarType<T['select'], PurchaseOrderCountAggregateOutputType>
+          : GetScalarType<T['select'], PermintaanPembelianCountAggregateOutputType>
         : number
     >
 
     /**
-     * Allows you to perform aggregations operations on a PurchaseOrder.
+     * Allows you to perform aggregations operations on a PermintaanPembelian.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {PurchaseOrderAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @param {PermintaanPembelianAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
      * @example
      * // Ordered by age ascending
      * // Where email contains prisma.io
@@ -3907,13 +5749,13 @@ export namespace Prisma {
      *   take: 10,
      * })
     **/
-    aggregate<T extends PurchaseOrderAggregateArgs>(args: Subset<T, PurchaseOrderAggregateArgs>): Prisma.PrismaPromise<GetPurchaseOrderAggregateType<T>>
+    aggregate<T extends PermintaanPembelianAggregateArgs>(args: Subset<T, PermintaanPembelianAggregateArgs>): Prisma.PrismaPromise<GetPermintaanPembelianAggregateType<T>>
 
     /**
-     * Group by PurchaseOrder.
+     * Group by PermintaanPembelian.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {PurchaseOrderGroupByArgs} args - Group by arguments.
+     * @param {PermintaanPembelianGroupByArgs} args - Group by arguments.
      * @example
      * // Group by city, order by createdAt, get count
      * const result = await prisma.user.groupBy({
@@ -3928,14 +5770,14 @@ export namespace Prisma {
      * 
     **/
     groupBy<
-      T extends PurchaseOrderGroupByArgs,
+      T extends PermintaanPembelianGroupByArgs,
       HasSelectOrTake extends Or<
         Extends<'skip', Keys<T>>,
         Extends<'take', Keys<T>>
       >,
       OrderByArg extends True extends HasSelectOrTake
-        ? { orderBy: PurchaseOrderGroupByArgs['orderBy'] }
-        : { orderBy?: PurchaseOrderGroupByArgs['orderBy'] },
+        ? { orderBy: PermintaanPembelianGroupByArgs['orderBy'] }
+        : { orderBy?: PermintaanPembelianGroupByArgs['orderBy'] },
       OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
       ByFields extends MaybeTupleToUnion<T['by']>,
       ByValid extends Has<ByFields, OrderFields>,
@@ -3984,21 +5826,22 @@ export namespace Prisma {
             ? never
             : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
         }[OrderFields]
-    >(args: SubsetIntersection<T, PurchaseOrderGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPurchaseOrderGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+    >(args: SubsetIntersection<T, PermintaanPembelianGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPermintaanPembelianGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
   /**
-   * Fields of the PurchaseOrder model
+   * Fields of the PermintaanPembelian model
    */
-  readonly fields: PurchaseOrderFieldRefs;
+  readonly fields: PermintaanPembelianFieldRefs;
   }
 
   /**
-   * The delegate class that acts as a "Promise-like" for PurchaseOrder.
+   * The delegate class that acts as a "Promise-like" for PermintaanPembelian.
    * Why is this prefixed with `Prisma__`?
    * Because we want to prevent naming conflicts as mentioned in
    * https://github.com/prisma/prisma-client-js/issues/707
    */
-  export interface Prisma__PurchaseOrderClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+  export interface Prisma__PermintaanPembelianClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    pesanan_pembelian<T extends PermintaanPembelian$pesanan_pembelianArgs<ExtArgs> = {}>(args?: Subset<T, PermintaanPembelian$pesanan_pembelianArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PesananPembelianPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4025,1727 +5868,841 @@ export namespace Prisma {
 
 
   /**
-   * Fields of the PurchaseOrder model
+   * Fields of the PermintaanPembelian model
    */
-  interface PurchaseOrderFieldRefs {
-    readonly id: FieldRef<"PurchaseOrder", 'String'>
-    readonly prId: FieldRef<"PurchaseOrder", 'String'>
-    readonly vendor: FieldRef<"PurchaseOrder", 'String'>
-    readonly amount: FieldRef<"PurchaseOrder", 'Float'>
-    readonly createdAt: FieldRef<"PurchaseOrder", 'DateTime'>
+  interface PermintaanPembelianFieldRefs {
+    readonly id: FieldRef<"PermintaanPembelian", 'String'>
+    readonly nama_produk: FieldRef<"PermintaanPembelian", 'String'>
+    readonly harga: FieldRef<"PermintaanPembelian", 'Int'>
+    readonly created_at: FieldRef<"PermintaanPembelian", 'DateTime'>
+    readonly deleted_at: FieldRef<"PermintaanPembelian", 'DateTime'>
   }
     
 
   // Custom InputTypes
   /**
-   * PurchaseOrder findUnique
+   * PermintaanPembelian findUnique
    */
-  export type PurchaseOrderFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type PermintaanPembelianFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the PurchaseOrder
+     * Select specific fields to fetch from the PermintaanPembelian
      */
-    select?: PurchaseOrderSelect<ExtArgs> | null
+    select?: PermintaanPembelianSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the PurchaseOrder
+     * Omit specific fields from the PermintaanPembelian
      */
-    omit?: PurchaseOrderOmit<ExtArgs> | null
+    omit?: PermintaanPembelianOmit<ExtArgs> | null
     /**
-     * Filter, which PurchaseOrder to fetch.
+     * Choose, which related nodes to fetch as well
      */
-    where: PurchaseOrderWhereUniqueInput
+    include?: PermintaanPembelianInclude<ExtArgs> | null
+    /**
+     * Filter, which PermintaanPembelian to fetch.
+     */
+    where: PermintaanPembelianWhereUniqueInput
   }
 
   /**
-   * PurchaseOrder findUniqueOrThrow
+   * PermintaanPembelian findUniqueOrThrow
    */
-  export type PurchaseOrderFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type PermintaanPembelianFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the PurchaseOrder
+     * Select specific fields to fetch from the PermintaanPembelian
      */
-    select?: PurchaseOrderSelect<ExtArgs> | null
+    select?: PermintaanPembelianSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the PurchaseOrder
+     * Omit specific fields from the PermintaanPembelian
      */
-    omit?: PurchaseOrderOmit<ExtArgs> | null
+    omit?: PermintaanPembelianOmit<ExtArgs> | null
     /**
-     * Filter, which PurchaseOrder to fetch.
+     * Choose, which related nodes to fetch as well
      */
-    where: PurchaseOrderWhereUniqueInput
+    include?: PermintaanPembelianInclude<ExtArgs> | null
+    /**
+     * Filter, which PermintaanPembelian to fetch.
+     */
+    where: PermintaanPembelianWhereUniqueInput
   }
 
   /**
-   * PurchaseOrder findFirst
+   * PermintaanPembelian findFirst
    */
-  export type PurchaseOrderFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type PermintaanPembelianFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the PurchaseOrder
+     * Select specific fields to fetch from the PermintaanPembelian
      */
-    select?: PurchaseOrderSelect<ExtArgs> | null
+    select?: PermintaanPembelianSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the PurchaseOrder
+     * Omit specific fields from the PermintaanPembelian
      */
-    omit?: PurchaseOrderOmit<ExtArgs> | null
+    omit?: PermintaanPembelianOmit<ExtArgs> | null
     /**
-     * Filter, which PurchaseOrder to fetch.
+     * Choose, which related nodes to fetch as well
      */
-    where?: PurchaseOrderWhereInput
+    include?: PermintaanPembelianInclude<ExtArgs> | null
+    /**
+     * Filter, which PermintaanPembelian to fetch.
+     */
+    where?: PermintaanPembelianWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of PurchaseOrders to fetch.
+     * Determine the order of PermintaanPembelians to fetch.
      */
-    orderBy?: PurchaseOrderOrderByWithRelationInput | PurchaseOrderOrderByWithRelationInput[]
+    orderBy?: PermintaanPembelianOrderByWithRelationInput | PermintaanPembelianOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for searching for PurchaseOrders.
+     * Sets the position for searching for PermintaanPembelians.
      */
-    cursor?: PurchaseOrderWhereUniqueInput
+    cursor?: PermintaanPembelianWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` PurchaseOrders from the position of the cursor.
+     * Take `±n` PermintaanPembelians from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` PurchaseOrders.
+     * Skip the first `n` PermintaanPembelians.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      * 
-     * Filter by unique combinations of PurchaseOrders.
+     * Filter by unique combinations of PermintaanPembelians.
      */
-    distinct?: PurchaseOrderScalarFieldEnum | PurchaseOrderScalarFieldEnum[]
+    distinct?: PermintaanPembelianScalarFieldEnum | PermintaanPembelianScalarFieldEnum[]
   }
 
   /**
-   * PurchaseOrder findFirstOrThrow
+   * PermintaanPembelian findFirstOrThrow
    */
-  export type PurchaseOrderFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type PermintaanPembelianFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the PurchaseOrder
+     * Select specific fields to fetch from the PermintaanPembelian
      */
-    select?: PurchaseOrderSelect<ExtArgs> | null
+    select?: PermintaanPembelianSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the PurchaseOrder
+     * Omit specific fields from the PermintaanPembelian
      */
-    omit?: PurchaseOrderOmit<ExtArgs> | null
+    omit?: PermintaanPembelianOmit<ExtArgs> | null
     /**
-     * Filter, which PurchaseOrder to fetch.
+     * Choose, which related nodes to fetch as well
      */
-    where?: PurchaseOrderWhereInput
+    include?: PermintaanPembelianInclude<ExtArgs> | null
+    /**
+     * Filter, which PermintaanPembelian to fetch.
+     */
+    where?: PermintaanPembelianWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of PurchaseOrders to fetch.
+     * Determine the order of PermintaanPembelians to fetch.
      */
-    orderBy?: PurchaseOrderOrderByWithRelationInput | PurchaseOrderOrderByWithRelationInput[]
+    orderBy?: PermintaanPembelianOrderByWithRelationInput | PermintaanPembelianOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for searching for PurchaseOrders.
+     * Sets the position for searching for PermintaanPembelians.
      */
-    cursor?: PurchaseOrderWhereUniqueInput
+    cursor?: PermintaanPembelianWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` PurchaseOrders from the position of the cursor.
+     * Take `±n` PermintaanPembelians from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` PurchaseOrders.
+     * Skip the first `n` PermintaanPembelians.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      * 
-     * Filter by unique combinations of PurchaseOrders.
+     * Filter by unique combinations of PermintaanPembelians.
      */
-    distinct?: PurchaseOrderScalarFieldEnum | PurchaseOrderScalarFieldEnum[]
+    distinct?: PermintaanPembelianScalarFieldEnum | PermintaanPembelianScalarFieldEnum[]
   }
 
   /**
-   * PurchaseOrder findMany
+   * PermintaanPembelian findMany
    */
-  export type PurchaseOrderFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type PermintaanPembelianFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the PurchaseOrder
+     * Select specific fields to fetch from the PermintaanPembelian
      */
-    select?: PurchaseOrderSelect<ExtArgs> | null
+    select?: PermintaanPembelianSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the PurchaseOrder
+     * Omit specific fields from the PermintaanPembelian
      */
-    omit?: PurchaseOrderOmit<ExtArgs> | null
+    omit?: PermintaanPembelianOmit<ExtArgs> | null
     /**
-     * Filter, which PurchaseOrders to fetch.
+     * Choose, which related nodes to fetch as well
      */
-    where?: PurchaseOrderWhereInput
+    include?: PermintaanPembelianInclude<ExtArgs> | null
+    /**
+     * Filter, which PermintaanPembelians to fetch.
+     */
+    where?: PermintaanPembelianWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of PurchaseOrders to fetch.
+     * Determine the order of PermintaanPembelians to fetch.
      */
-    orderBy?: PurchaseOrderOrderByWithRelationInput | PurchaseOrderOrderByWithRelationInput[]
+    orderBy?: PermintaanPembelianOrderByWithRelationInput | PermintaanPembelianOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for listing PurchaseOrders.
+     * Sets the position for listing PermintaanPembelians.
      */
-    cursor?: PurchaseOrderWhereUniqueInput
+    cursor?: PermintaanPembelianWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` PurchaseOrders from the position of the cursor.
+     * Take `±n` PermintaanPembelians from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` PurchaseOrders.
+     * Skip the first `n` PermintaanPembelians.
      */
     skip?: number
-    distinct?: PurchaseOrderScalarFieldEnum | PurchaseOrderScalarFieldEnum[]
+    distinct?: PermintaanPembelianScalarFieldEnum | PermintaanPembelianScalarFieldEnum[]
   }
 
   /**
-   * PurchaseOrder create
+   * PermintaanPembelian create
    */
-  export type PurchaseOrderCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type PermintaanPembelianCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the PurchaseOrder
+     * Select specific fields to fetch from the PermintaanPembelian
      */
-    select?: PurchaseOrderSelect<ExtArgs> | null
+    select?: PermintaanPembelianSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the PurchaseOrder
+     * Omit specific fields from the PermintaanPembelian
      */
-    omit?: PurchaseOrderOmit<ExtArgs> | null
+    omit?: PermintaanPembelianOmit<ExtArgs> | null
     /**
-     * The data needed to create a PurchaseOrder.
+     * Choose, which related nodes to fetch as well
      */
-    data: XOR<PurchaseOrderCreateInput, PurchaseOrderUncheckedCreateInput>
+    include?: PermintaanPembelianInclude<ExtArgs> | null
+    /**
+     * The data needed to create a PermintaanPembelian.
+     */
+    data: XOR<PermintaanPembelianCreateInput, PermintaanPembelianUncheckedCreateInput>
   }
 
   /**
-   * PurchaseOrder createMany
+   * PermintaanPembelian createMany
    */
-  export type PurchaseOrderCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type PermintaanPembelianCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * The data used to create many PurchaseOrders.
+     * The data used to create many PermintaanPembelians.
      */
-    data: PurchaseOrderCreateManyInput | PurchaseOrderCreateManyInput[]
+    data: PermintaanPembelianCreateManyInput | PermintaanPembelianCreateManyInput[]
     skipDuplicates?: boolean
   }
 
   /**
-   * PurchaseOrder createManyAndReturn
+   * PermintaanPembelian createManyAndReturn
    */
-  export type PurchaseOrderCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type PermintaanPembelianCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the PurchaseOrder
+     * Select specific fields to fetch from the PermintaanPembelian
      */
-    select?: PurchaseOrderSelectCreateManyAndReturn<ExtArgs> | null
+    select?: PermintaanPembelianSelectCreateManyAndReturn<ExtArgs> | null
     /**
-     * Omit specific fields from the PurchaseOrder
+     * Omit specific fields from the PermintaanPembelian
      */
-    omit?: PurchaseOrderOmit<ExtArgs> | null
+    omit?: PermintaanPembelianOmit<ExtArgs> | null
     /**
-     * The data used to create many PurchaseOrders.
+     * The data used to create many PermintaanPembelians.
      */
-    data: PurchaseOrderCreateManyInput | PurchaseOrderCreateManyInput[]
+    data: PermintaanPembelianCreateManyInput | PermintaanPembelianCreateManyInput[]
     skipDuplicates?: boolean
   }
 
   /**
-   * PurchaseOrder update
+   * PermintaanPembelian update
    */
-  export type PurchaseOrderUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type PermintaanPembelianUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the PurchaseOrder
+     * Select specific fields to fetch from the PermintaanPembelian
      */
-    select?: PurchaseOrderSelect<ExtArgs> | null
+    select?: PermintaanPembelianSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the PurchaseOrder
+     * Omit specific fields from the PermintaanPembelian
      */
-    omit?: PurchaseOrderOmit<ExtArgs> | null
+    omit?: PermintaanPembelianOmit<ExtArgs> | null
     /**
-     * The data needed to update a PurchaseOrder.
+     * Choose, which related nodes to fetch as well
      */
-    data: XOR<PurchaseOrderUpdateInput, PurchaseOrderUncheckedUpdateInput>
+    include?: PermintaanPembelianInclude<ExtArgs> | null
     /**
-     * Choose, which PurchaseOrder to update.
+     * The data needed to update a PermintaanPembelian.
      */
-    where: PurchaseOrderWhereUniqueInput
+    data: XOR<PermintaanPembelianUpdateInput, PermintaanPembelianUncheckedUpdateInput>
+    /**
+     * Choose, which PermintaanPembelian to update.
+     */
+    where: PermintaanPembelianWhereUniqueInput
   }
 
   /**
-   * PurchaseOrder updateMany
+   * PermintaanPembelian updateMany
    */
-  export type PurchaseOrderUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type PermintaanPembelianUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * The data used to update PurchaseOrders.
+     * The data used to update PermintaanPembelians.
      */
-    data: XOR<PurchaseOrderUpdateManyMutationInput, PurchaseOrderUncheckedUpdateManyInput>
+    data: XOR<PermintaanPembelianUpdateManyMutationInput, PermintaanPembelianUncheckedUpdateManyInput>
     /**
-     * Filter which PurchaseOrders to update
+     * Filter which PermintaanPembelians to update
      */
-    where?: PurchaseOrderWhereInput
+    where?: PermintaanPembelianWhereInput
     /**
-     * Limit how many PurchaseOrders to update.
+     * Limit how many PermintaanPembelians to update.
      */
     limit?: number
   }
 
   /**
-   * PurchaseOrder updateManyAndReturn
+   * PermintaanPembelian updateManyAndReturn
    */
-  export type PurchaseOrderUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type PermintaanPembelianUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the PurchaseOrder
+     * Select specific fields to fetch from the PermintaanPembelian
      */
-    select?: PurchaseOrderSelectUpdateManyAndReturn<ExtArgs> | null
+    select?: PermintaanPembelianSelectUpdateManyAndReturn<ExtArgs> | null
     /**
-     * Omit specific fields from the PurchaseOrder
+     * Omit specific fields from the PermintaanPembelian
      */
-    omit?: PurchaseOrderOmit<ExtArgs> | null
+    omit?: PermintaanPembelianOmit<ExtArgs> | null
     /**
-     * The data used to update PurchaseOrders.
+     * The data used to update PermintaanPembelians.
      */
-    data: XOR<PurchaseOrderUpdateManyMutationInput, PurchaseOrderUncheckedUpdateManyInput>
+    data: XOR<PermintaanPembelianUpdateManyMutationInput, PermintaanPembelianUncheckedUpdateManyInput>
     /**
-     * Filter which PurchaseOrders to update
+     * Filter which PermintaanPembelians to update
      */
-    where?: PurchaseOrderWhereInput
+    where?: PermintaanPembelianWhereInput
     /**
-     * Limit how many PurchaseOrders to update.
+     * Limit how many PermintaanPembelians to update.
      */
     limit?: number
   }
 
   /**
-   * PurchaseOrder upsert
+   * PermintaanPembelian upsert
    */
-  export type PurchaseOrderUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type PermintaanPembelianUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the PurchaseOrder
+     * Select specific fields to fetch from the PermintaanPembelian
      */
-    select?: PurchaseOrderSelect<ExtArgs> | null
+    select?: PermintaanPembelianSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the PurchaseOrder
+     * Omit specific fields from the PermintaanPembelian
      */
-    omit?: PurchaseOrderOmit<ExtArgs> | null
+    omit?: PermintaanPembelianOmit<ExtArgs> | null
     /**
-     * The filter to search for the PurchaseOrder to update in case it exists.
+     * Choose, which related nodes to fetch as well
      */
-    where: PurchaseOrderWhereUniqueInput
+    include?: PermintaanPembelianInclude<ExtArgs> | null
     /**
-     * In case the PurchaseOrder found by the `where` argument doesn't exist, create a new PurchaseOrder with this data.
+     * The filter to search for the PermintaanPembelian to update in case it exists.
      */
-    create: XOR<PurchaseOrderCreateInput, PurchaseOrderUncheckedCreateInput>
+    where: PermintaanPembelianWhereUniqueInput
     /**
-     * In case the PurchaseOrder was found with the provided `where` argument, update it with this data.
+     * In case the PermintaanPembelian found by the `where` argument doesn't exist, create a new PermintaanPembelian with this data.
      */
-    update: XOR<PurchaseOrderUpdateInput, PurchaseOrderUncheckedUpdateInput>
+    create: XOR<PermintaanPembelianCreateInput, PermintaanPembelianUncheckedCreateInput>
+    /**
+     * In case the PermintaanPembelian was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PermintaanPembelianUpdateInput, PermintaanPembelianUncheckedUpdateInput>
   }
 
   /**
-   * PurchaseOrder delete
+   * PermintaanPembelian delete
    */
-  export type PurchaseOrderDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type PermintaanPembelianDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the PurchaseOrder
+     * Select specific fields to fetch from the PermintaanPembelian
      */
-    select?: PurchaseOrderSelect<ExtArgs> | null
+    select?: PermintaanPembelianSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the PurchaseOrder
+     * Omit specific fields from the PermintaanPembelian
      */
-    omit?: PurchaseOrderOmit<ExtArgs> | null
+    omit?: PermintaanPembelianOmit<ExtArgs> | null
     /**
-     * Filter which PurchaseOrder to delete.
+     * Choose, which related nodes to fetch as well
      */
-    where: PurchaseOrderWhereUniqueInput
+    include?: PermintaanPembelianInclude<ExtArgs> | null
+    /**
+     * Filter which PermintaanPembelian to delete.
+     */
+    where: PermintaanPembelianWhereUniqueInput
   }
 
   /**
-   * PurchaseOrder deleteMany
+   * PermintaanPembelian deleteMany
    */
-  export type PurchaseOrderDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type PermintaanPembelianDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Filter which PurchaseOrders to delete
+     * Filter which PermintaanPembelians to delete
      */
-    where?: PurchaseOrderWhereInput
+    where?: PermintaanPembelianWhereInput
     /**
-     * Limit how many PurchaseOrders to delete.
+     * Limit how many PermintaanPembelians to delete.
      */
     limit?: number
   }
 
   /**
-   * PurchaseOrder without action
+   * PermintaanPembelian.pesanan_pembelian
    */
-  export type PurchaseOrderDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type PermintaanPembelian$pesanan_pembelianArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the PurchaseOrder
+     * Select specific fields to fetch from the PesananPembelian
      */
-    select?: PurchaseOrderSelect<ExtArgs> | null
+    select?: PesananPembelianSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the PurchaseOrder
+     * Omit specific fields from the PesananPembelian
      */
-    omit?: PurchaseOrderOmit<ExtArgs> | null
+    omit?: PesananPembelianOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PesananPembelianInclude<ExtArgs> | null
+    where?: PesananPembelianWhereInput
+    orderBy?: PesananPembelianOrderByWithRelationInput | PesananPembelianOrderByWithRelationInput[]
+    cursor?: PesananPembelianWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PesananPembelianScalarFieldEnum | PesananPembelianScalarFieldEnum[]
+  }
+
+  /**
+   * PermintaanPembelian without action
+   */
+  export type PermintaanPembelianDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PermintaanPembelian
+     */
+    select?: PermintaanPembelianSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PermintaanPembelian
+     */
+    omit?: PermintaanPembelianOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PermintaanPembelianInclude<ExtArgs> | null
   }
 
 
   /**
-   * Model GoodsReceipt
+   * Model Supplier
    */
 
-  export type AggregateGoodsReceipt = {
-    _count: GoodsReceiptCountAggregateOutputType | null
-    _min: GoodsReceiptMinAggregateOutputType | null
-    _max: GoodsReceiptMaxAggregateOutputType | null
+  export type AggregateSupplier = {
+    _count: SupplierCountAggregateOutputType | null
+    _avg: SupplierAvgAggregateOutputType | null
+    _sum: SupplierSumAggregateOutputType | null
+    _min: SupplierMinAggregateOutputType | null
+    _max: SupplierMaxAggregateOutputType | null
   }
 
-  export type GoodsReceiptMinAggregateOutputType = {
+  export type SupplierAvgAggregateOutputType = {
+    telp: number | null
+    saldo_hutang: number | null
+  }
+
+  export type SupplierSumAggregateOutputType = {
+    telp: number | null
+    saldo_hutang: number | null
+  }
+
+  export type SupplierMinAggregateOutputType = {
     id: string | null
-    poId: string | null
-    received: boolean | null
-    createdAt: Date | null
+    nama: string | null
+    telp: number | null
+    saldo_hutang: number | null
+    created_at: Date | null
+    deleted_at: Date | null
   }
 
-  export type GoodsReceiptMaxAggregateOutputType = {
+  export type SupplierMaxAggregateOutputType = {
     id: string | null
-    poId: string | null
-    received: boolean | null
-    createdAt: Date | null
+    nama: string | null
+    telp: number | null
+    saldo_hutang: number | null
+    created_at: Date | null
+    deleted_at: Date | null
   }
 
-  export type GoodsReceiptCountAggregateOutputType = {
+  export type SupplierCountAggregateOutputType = {
     id: number
-    poId: number
-    received: number
-    createdAt: number
+    nama: number
+    telp: number
+    saldo_hutang: number
+    created_at: number
+    deleted_at: number
     _all: number
   }
 
 
-  export type GoodsReceiptMinAggregateInputType = {
-    id?: true
-    poId?: true
-    received?: true
-    createdAt?: true
+  export type SupplierAvgAggregateInputType = {
+    telp?: true
+    saldo_hutang?: true
   }
 
-  export type GoodsReceiptMaxAggregateInputType = {
-    id?: true
-    poId?: true
-    received?: true
-    createdAt?: true
+  export type SupplierSumAggregateInputType = {
+    telp?: true
+    saldo_hutang?: true
   }
 
-  export type GoodsReceiptCountAggregateInputType = {
+  export type SupplierMinAggregateInputType = {
     id?: true
-    poId?: true
-    received?: true
-    createdAt?: true
+    nama?: true
+    telp?: true
+    saldo_hutang?: true
+    created_at?: true
+    deleted_at?: true
+  }
+
+  export type SupplierMaxAggregateInputType = {
+    id?: true
+    nama?: true
+    telp?: true
+    saldo_hutang?: true
+    created_at?: true
+    deleted_at?: true
+  }
+
+  export type SupplierCountAggregateInputType = {
+    id?: true
+    nama?: true
+    telp?: true
+    saldo_hutang?: true
+    created_at?: true
+    deleted_at?: true
     _all?: true
   }
 
-  export type GoodsReceiptAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type SupplierAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Filter which GoodsReceipt to aggregate.
+     * Filter which Supplier to aggregate.
      */
-    where?: GoodsReceiptWhereInput
+    where?: SupplierWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of GoodsReceipts to fetch.
+     * Determine the order of Suppliers to fetch.
      */
-    orderBy?: GoodsReceiptOrderByWithRelationInput | GoodsReceiptOrderByWithRelationInput[]
+    orderBy?: SupplierOrderByWithRelationInput | SupplierOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
      * Sets the start position
      */
-    cursor?: GoodsReceiptWhereUniqueInput
+    cursor?: SupplierWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` GoodsReceipts from the position of the cursor.
+     * Take `±n` Suppliers from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` GoodsReceipts.
+     * Skip the first `n` Suppliers.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
-     * Count returned GoodsReceipts
+     * Count returned Suppliers
     **/
-    _count?: true | GoodsReceiptCountAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to find the minimum value
-    **/
-    _min?: GoodsReceiptMinAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to find the maximum value
-    **/
-    _max?: GoodsReceiptMaxAggregateInputType
-  }
-
-  export type GetGoodsReceiptAggregateType<T extends GoodsReceiptAggregateArgs> = {
-        [P in keyof T & keyof AggregateGoodsReceipt]: P extends '_count' | 'count'
-      ? T[P] extends true
-        ? number
-        : GetScalarType<T[P], AggregateGoodsReceipt[P]>
-      : GetScalarType<T[P], AggregateGoodsReceipt[P]>
-  }
-
-
-
-
-  export type GoodsReceiptGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: GoodsReceiptWhereInput
-    orderBy?: GoodsReceiptOrderByWithAggregationInput | GoodsReceiptOrderByWithAggregationInput[]
-    by: GoodsReceiptScalarFieldEnum[] | GoodsReceiptScalarFieldEnum
-    having?: GoodsReceiptScalarWhereWithAggregatesInput
-    take?: number
-    skip?: number
-    _count?: GoodsReceiptCountAggregateInputType | true
-    _min?: GoodsReceiptMinAggregateInputType
-    _max?: GoodsReceiptMaxAggregateInputType
-  }
-
-  export type GoodsReceiptGroupByOutputType = {
-    id: string
-    poId: string
-    received: boolean
-    createdAt: Date
-    _count: GoodsReceiptCountAggregateOutputType | null
-    _min: GoodsReceiptMinAggregateOutputType | null
-    _max: GoodsReceiptMaxAggregateOutputType | null
-  }
-
-  type GetGoodsReceiptGroupByPayload<T extends GoodsReceiptGroupByArgs> = Prisma.PrismaPromise<
-    Array<
-      PickEnumerable<GoodsReceiptGroupByOutputType, T['by']> &
-        {
-          [P in ((keyof T) & (keyof GoodsReceiptGroupByOutputType))]: P extends '_count'
-            ? T[P] extends boolean
-              ? number
-              : GetScalarType<T[P], GoodsReceiptGroupByOutputType[P]>
-            : GetScalarType<T[P], GoodsReceiptGroupByOutputType[P]>
-        }
-      >
-    >
-
-
-  export type GoodsReceiptSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    poId?: boolean
-    received?: boolean
-    createdAt?: boolean
-  }, ExtArgs["result"]["goodsReceipt"]>
-
-  export type GoodsReceiptSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    poId?: boolean
-    received?: boolean
-    createdAt?: boolean
-  }, ExtArgs["result"]["goodsReceipt"]>
-
-  export type GoodsReceiptSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    poId?: boolean
-    received?: boolean
-    createdAt?: boolean
-  }, ExtArgs["result"]["goodsReceipt"]>
-
-  export type GoodsReceiptSelectScalar = {
-    id?: boolean
-    poId?: boolean
-    received?: boolean
-    createdAt?: boolean
-  }
-
-  export type GoodsReceiptOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "poId" | "received" | "createdAt", ExtArgs["result"]["goodsReceipt"]>
-
-  export type $GoodsReceiptPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    name: "GoodsReceipt"
-    objects: {}
-    scalars: $Extensions.GetPayloadResult<{
-      id: string
-      poId: string
-      received: boolean
-      createdAt: Date
-    }, ExtArgs["result"]["goodsReceipt"]>
-    composites: {}
-  }
-
-  type GoodsReceiptGetPayload<S extends boolean | null | undefined | GoodsReceiptDefaultArgs> = $Result.GetResult<Prisma.$GoodsReceiptPayload, S>
-
-  type GoodsReceiptCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
-    Omit<GoodsReceiptFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
-      select?: GoodsReceiptCountAggregateInputType | true
-    }
-
-  export interface GoodsReceiptDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
-    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['GoodsReceipt'], meta: { name: 'GoodsReceipt' } }
-    /**
-     * Find zero or one GoodsReceipt that matches the filter.
-     * @param {GoodsReceiptFindUniqueArgs} args - Arguments to find a GoodsReceipt
-     * @example
-     * // Get one GoodsReceipt
-     * const goodsReceipt = await prisma.goodsReceipt.findUnique({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findUnique<T extends GoodsReceiptFindUniqueArgs>(args: SelectSubset<T, GoodsReceiptFindUniqueArgs<ExtArgs>>): Prisma__GoodsReceiptClient<$Result.GetResult<Prisma.$GoodsReceiptPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find one GoodsReceipt that matches the filter or throw an error with `error.code='P2025'`
-     * if no matches were found.
-     * @param {GoodsReceiptFindUniqueOrThrowArgs} args - Arguments to find a GoodsReceipt
-     * @example
-     * // Get one GoodsReceipt
-     * const goodsReceipt = await prisma.goodsReceipt.findUniqueOrThrow({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findUniqueOrThrow<T extends GoodsReceiptFindUniqueOrThrowArgs>(args: SelectSubset<T, GoodsReceiptFindUniqueOrThrowArgs<ExtArgs>>): Prisma__GoodsReceiptClient<$Result.GetResult<Prisma.$GoodsReceiptPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find the first GoodsReceipt that matches the filter.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {GoodsReceiptFindFirstArgs} args - Arguments to find a GoodsReceipt
-     * @example
-     * // Get one GoodsReceipt
-     * const goodsReceipt = await prisma.goodsReceipt.findFirst({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findFirst<T extends GoodsReceiptFindFirstArgs>(args?: SelectSubset<T, GoodsReceiptFindFirstArgs<ExtArgs>>): Prisma__GoodsReceiptClient<$Result.GetResult<Prisma.$GoodsReceiptPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find the first GoodsReceipt that matches the filter or
-     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {GoodsReceiptFindFirstOrThrowArgs} args - Arguments to find a GoodsReceipt
-     * @example
-     * // Get one GoodsReceipt
-     * const goodsReceipt = await prisma.goodsReceipt.findFirstOrThrow({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findFirstOrThrow<T extends GoodsReceiptFindFirstOrThrowArgs>(args?: SelectSubset<T, GoodsReceiptFindFirstOrThrowArgs<ExtArgs>>): Prisma__GoodsReceiptClient<$Result.GetResult<Prisma.$GoodsReceiptPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find zero or more GoodsReceipts that matches the filter.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {GoodsReceiptFindManyArgs} args - Arguments to filter and select certain fields only.
-     * @example
-     * // Get all GoodsReceipts
-     * const goodsReceipts = await prisma.goodsReceipt.findMany()
-     * 
-     * // Get first 10 GoodsReceipts
-     * const goodsReceipts = await prisma.goodsReceipt.findMany({ take: 10 })
-     * 
-     * // Only select the `id`
-     * const goodsReceiptWithIdOnly = await prisma.goodsReceipt.findMany({ select: { id: true } })
-     * 
-     */
-    findMany<T extends GoodsReceiptFindManyArgs>(args?: SelectSubset<T, GoodsReceiptFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GoodsReceiptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
-
-    /**
-     * Create a GoodsReceipt.
-     * @param {GoodsReceiptCreateArgs} args - Arguments to create a GoodsReceipt.
-     * @example
-     * // Create one GoodsReceipt
-     * const GoodsReceipt = await prisma.goodsReceipt.create({
-     *   data: {
-     *     // ... data to create a GoodsReceipt
-     *   }
-     * })
-     * 
-     */
-    create<T extends GoodsReceiptCreateArgs>(args: SelectSubset<T, GoodsReceiptCreateArgs<ExtArgs>>): Prisma__GoodsReceiptClient<$Result.GetResult<Prisma.$GoodsReceiptPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Create many GoodsReceipts.
-     * @param {GoodsReceiptCreateManyArgs} args - Arguments to create many GoodsReceipts.
-     * @example
-     * // Create many GoodsReceipts
-     * const goodsReceipt = await prisma.goodsReceipt.createMany({
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     *     
-     */
-    createMany<T extends GoodsReceiptCreateManyArgs>(args?: SelectSubset<T, GoodsReceiptCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Create many GoodsReceipts and returns the data saved in the database.
-     * @param {GoodsReceiptCreateManyAndReturnArgs} args - Arguments to create many GoodsReceipts.
-     * @example
-     * // Create many GoodsReceipts
-     * const goodsReceipt = await prisma.goodsReceipt.createManyAndReturn({
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * 
-     * // Create many GoodsReceipts and only return the `id`
-     * const goodsReceiptWithIdOnly = await prisma.goodsReceipt.createManyAndReturn({
-     *   select: { id: true },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * 
-     */
-    createManyAndReturn<T extends GoodsReceiptCreateManyAndReturnArgs>(args?: SelectSubset<T, GoodsReceiptCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GoodsReceiptPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-    /**
-     * Delete a GoodsReceipt.
-     * @param {GoodsReceiptDeleteArgs} args - Arguments to delete one GoodsReceipt.
-     * @example
-     * // Delete one GoodsReceipt
-     * const GoodsReceipt = await prisma.goodsReceipt.delete({
-     *   where: {
-     *     // ... filter to delete one GoodsReceipt
-     *   }
-     * })
-     * 
-     */
-    delete<T extends GoodsReceiptDeleteArgs>(args: SelectSubset<T, GoodsReceiptDeleteArgs<ExtArgs>>): Prisma__GoodsReceiptClient<$Result.GetResult<Prisma.$GoodsReceiptPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Update one GoodsReceipt.
-     * @param {GoodsReceiptUpdateArgs} args - Arguments to update one GoodsReceipt.
-     * @example
-     * // Update one GoodsReceipt
-     * const goodsReceipt = await prisma.goodsReceipt.update({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: {
-     *     // ... provide data here
-     *   }
-     * })
-     * 
-     */
-    update<T extends GoodsReceiptUpdateArgs>(args: SelectSubset<T, GoodsReceiptUpdateArgs<ExtArgs>>): Prisma__GoodsReceiptClient<$Result.GetResult<Prisma.$GoodsReceiptPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Delete zero or more GoodsReceipts.
-     * @param {GoodsReceiptDeleteManyArgs} args - Arguments to filter GoodsReceipts to delete.
-     * @example
-     * // Delete a few GoodsReceipts
-     * const { count } = await prisma.goodsReceipt.deleteMany({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     * 
-     */
-    deleteMany<T extends GoodsReceiptDeleteManyArgs>(args?: SelectSubset<T, GoodsReceiptDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Update zero or more GoodsReceipts.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {GoodsReceiptUpdateManyArgs} args - Arguments to update one or more rows.
-     * @example
-     * // Update many GoodsReceipts
-     * const goodsReceipt = await prisma.goodsReceipt.updateMany({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: {
-     *     // ... provide data here
-     *   }
-     * })
-     * 
-     */
-    updateMany<T extends GoodsReceiptUpdateManyArgs>(args: SelectSubset<T, GoodsReceiptUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Update zero or more GoodsReceipts and returns the data updated in the database.
-     * @param {GoodsReceiptUpdateManyAndReturnArgs} args - Arguments to update many GoodsReceipts.
-     * @example
-     * // Update many GoodsReceipts
-     * const goodsReceipt = await prisma.goodsReceipt.updateManyAndReturn({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * 
-     * // Update zero or more GoodsReceipts and only return the `id`
-     * const goodsReceiptWithIdOnly = await prisma.goodsReceipt.updateManyAndReturn({
-     *   select: { id: true },
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * 
-     */
-    updateManyAndReturn<T extends GoodsReceiptUpdateManyAndReturnArgs>(args: SelectSubset<T, GoodsReceiptUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GoodsReceiptPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
-
-    /**
-     * Create or update one GoodsReceipt.
-     * @param {GoodsReceiptUpsertArgs} args - Arguments to update or create a GoodsReceipt.
-     * @example
-     * // Update or create a GoodsReceipt
-     * const goodsReceipt = await prisma.goodsReceipt.upsert({
-     *   create: {
-     *     // ... data to create a GoodsReceipt
-     *   },
-     *   update: {
-     *     // ... in case it already exists, update
-     *   },
-     *   where: {
-     *     // ... the filter for the GoodsReceipt we want to update
-     *   }
-     * })
-     */
-    upsert<T extends GoodsReceiptUpsertArgs>(args: SelectSubset<T, GoodsReceiptUpsertArgs<ExtArgs>>): Prisma__GoodsReceiptClient<$Result.GetResult<Prisma.$GoodsReceiptPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-
-    /**
-     * Count the number of GoodsReceipts.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {GoodsReceiptCountArgs} args - Arguments to filter GoodsReceipts to count.
-     * @example
-     * // Count the number of GoodsReceipts
-     * const count = await prisma.goodsReceipt.count({
-     *   where: {
-     *     // ... the filter for the GoodsReceipts we want to count
-     *   }
-     * })
-    **/
-    count<T extends GoodsReceiptCountArgs>(
-      args?: Subset<T, GoodsReceiptCountArgs>,
-    ): Prisma.PrismaPromise<
-      T extends $Utils.Record<'select', any>
-        ? T['select'] extends true
-          ? number
-          : GetScalarType<T['select'], GoodsReceiptCountAggregateOutputType>
-        : number
-    >
-
-    /**
-     * Allows you to perform aggregations operations on a GoodsReceipt.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {GoodsReceiptAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
-     * @example
-     * // Ordered by age ascending
-     * // Where email contains prisma.io
-     * // Limited to the 10 users
-     * const aggregations = await prisma.user.aggregate({
-     *   _avg: {
-     *     age: true,
-     *   },
-     *   where: {
-     *     email: {
-     *       contains: "prisma.io",
-     *     },
-     *   },
-     *   orderBy: {
-     *     age: "asc",
-     *   },
-     *   take: 10,
-     * })
-    **/
-    aggregate<T extends GoodsReceiptAggregateArgs>(args: Subset<T, GoodsReceiptAggregateArgs>): Prisma.PrismaPromise<GetGoodsReceiptAggregateType<T>>
-
-    /**
-     * Group by GoodsReceipt.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {GoodsReceiptGroupByArgs} args - Group by arguments.
-     * @example
-     * // Group by city, order by createdAt, get count
-     * const result = await prisma.user.groupBy({
-     *   by: ['city', 'createdAt'],
-     *   orderBy: {
-     *     createdAt: true
-     *   },
-     *   _count: {
-     *     _all: true
-     *   },
-     * })
-     * 
-    **/
-    groupBy<
-      T extends GoodsReceiptGroupByArgs,
-      HasSelectOrTake extends Or<
-        Extends<'skip', Keys<T>>,
-        Extends<'take', Keys<T>>
-      >,
-      OrderByArg extends True extends HasSelectOrTake
-        ? { orderBy: GoodsReceiptGroupByArgs['orderBy'] }
-        : { orderBy?: GoodsReceiptGroupByArgs['orderBy'] },
-      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
-      ByFields extends MaybeTupleToUnion<T['by']>,
-      ByValid extends Has<ByFields, OrderFields>,
-      HavingFields extends GetHavingFields<T['having']>,
-      HavingValid extends Has<ByFields, HavingFields>,
-      ByEmpty extends T['by'] extends never[] ? True : False,
-      InputErrors extends ByEmpty extends True
-      ? `Error: "by" must not be empty.`
-      : HavingValid extends False
-      ? {
-          [P in HavingFields]: P extends ByFields
-            ? never
-            : P extends string
-            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
-            : [
-                Error,
-                'Field ',
-                P,
-                ` in "having" needs to be provided in "by"`,
-              ]
-        }[HavingFields]
-      : 'take' extends Keys<T>
-      ? 'orderBy' extends Keys<T>
-        ? ByValid extends True
-          ? {}
-          : {
-              [P in OrderFields]: P extends ByFields
-                ? never
-                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-            }[OrderFields]
-        : 'Error: If you provide "take", you also need to provide "orderBy"'
-      : 'skip' extends Keys<T>
-      ? 'orderBy' extends Keys<T>
-        ? ByValid extends True
-          ? {}
-          : {
-              [P in OrderFields]: P extends ByFields
-                ? never
-                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-            }[OrderFields]
-        : 'Error: If you provide "skip", you also need to provide "orderBy"'
-      : ByValid extends True
-      ? {}
-      : {
-          [P in OrderFields]: P extends ByFields
-            ? never
-            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-        }[OrderFields]
-    >(args: SubsetIntersection<T, GoodsReceiptGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetGoodsReceiptGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
-  /**
-   * Fields of the GoodsReceipt model
-   */
-  readonly fields: GoodsReceiptFieldRefs;
-  }
-
-  /**
-   * The delegate class that acts as a "Promise-like" for GoodsReceipt.
-   * Why is this prefixed with `Prisma__`?
-   * Because we want to prevent naming conflicts as mentioned in
-   * https://github.com/prisma/prisma-client-js/issues/707
-   */
-  export interface Prisma__GoodsReceiptClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
-    readonly [Symbol.toStringTag]: "PrismaPromise"
-    /**
-     * Attaches callbacks for the resolution and/or rejection of the Promise.
-     * @param onfulfilled The callback to execute when the Promise is resolved.
-     * @param onrejected The callback to execute when the Promise is rejected.
-     * @returns A Promise for the completion of which ever callback is executed.
-     */
-    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
-    /**
-     * Attaches a callback for only the rejection of the Promise.
-     * @param onrejected The callback to execute when the Promise is rejected.
-     * @returns A Promise for the completion of the callback.
-     */
-    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
-    /**
-     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
-     * resolved value cannot be modified from the callback.
-     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
-     * @returns A Promise for the completion of the callback.
-     */
-    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
-  }
-
-
-
-
-  /**
-   * Fields of the GoodsReceipt model
-   */
-  interface GoodsReceiptFieldRefs {
-    readonly id: FieldRef<"GoodsReceipt", 'String'>
-    readonly poId: FieldRef<"GoodsReceipt", 'String'>
-    readonly received: FieldRef<"GoodsReceipt", 'Boolean'>
-    readonly createdAt: FieldRef<"GoodsReceipt", 'DateTime'>
-  }
-    
-
-  // Custom InputTypes
-  /**
-   * GoodsReceipt findUnique
-   */
-  export type GoodsReceiptFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the GoodsReceipt
-     */
-    select?: GoodsReceiptSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the GoodsReceipt
-     */
-    omit?: GoodsReceiptOmit<ExtArgs> | null
-    /**
-     * Filter, which GoodsReceipt to fetch.
-     */
-    where: GoodsReceiptWhereUniqueInput
-  }
-
-  /**
-   * GoodsReceipt findUniqueOrThrow
-   */
-  export type GoodsReceiptFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the GoodsReceipt
-     */
-    select?: GoodsReceiptSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the GoodsReceipt
-     */
-    omit?: GoodsReceiptOmit<ExtArgs> | null
-    /**
-     * Filter, which GoodsReceipt to fetch.
-     */
-    where: GoodsReceiptWhereUniqueInput
-  }
-
-  /**
-   * GoodsReceipt findFirst
-   */
-  export type GoodsReceiptFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the GoodsReceipt
-     */
-    select?: GoodsReceiptSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the GoodsReceipt
-     */
-    omit?: GoodsReceiptOmit<ExtArgs> | null
-    /**
-     * Filter, which GoodsReceipt to fetch.
-     */
-    where?: GoodsReceiptWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of GoodsReceipts to fetch.
-     */
-    orderBy?: GoodsReceiptOrderByWithRelationInput | GoodsReceiptOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for searching for GoodsReceipts.
-     */
-    cursor?: GoodsReceiptWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` GoodsReceipts from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` GoodsReceipts.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of GoodsReceipts.
-     */
-    distinct?: GoodsReceiptScalarFieldEnum | GoodsReceiptScalarFieldEnum[]
-  }
-
-  /**
-   * GoodsReceipt findFirstOrThrow
-   */
-  export type GoodsReceiptFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the GoodsReceipt
-     */
-    select?: GoodsReceiptSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the GoodsReceipt
-     */
-    omit?: GoodsReceiptOmit<ExtArgs> | null
-    /**
-     * Filter, which GoodsReceipt to fetch.
-     */
-    where?: GoodsReceiptWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of GoodsReceipts to fetch.
-     */
-    orderBy?: GoodsReceiptOrderByWithRelationInput | GoodsReceiptOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for searching for GoodsReceipts.
-     */
-    cursor?: GoodsReceiptWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` GoodsReceipts from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` GoodsReceipts.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of GoodsReceipts.
-     */
-    distinct?: GoodsReceiptScalarFieldEnum | GoodsReceiptScalarFieldEnum[]
-  }
-
-  /**
-   * GoodsReceipt findMany
-   */
-  export type GoodsReceiptFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the GoodsReceipt
-     */
-    select?: GoodsReceiptSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the GoodsReceipt
-     */
-    omit?: GoodsReceiptOmit<ExtArgs> | null
-    /**
-     * Filter, which GoodsReceipts to fetch.
-     */
-    where?: GoodsReceiptWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of GoodsReceipts to fetch.
-     */
-    orderBy?: GoodsReceiptOrderByWithRelationInput | GoodsReceiptOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for listing GoodsReceipts.
-     */
-    cursor?: GoodsReceiptWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` GoodsReceipts from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` GoodsReceipts.
-     */
-    skip?: number
-    distinct?: GoodsReceiptScalarFieldEnum | GoodsReceiptScalarFieldEnum[]
-  }
-
-  /**
-   * GoodsReceipt create
-   */
-  export type GoodsReceiptCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the GoodsReceipt
-     */
-    select?: GoodsReceiptSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the GoodsReceipt
-     */
-    omit?: GoodsReceiptOmit<ExtArgs> | null
-    /**
-     * The data needed to create a GoodsReceipt.
-     */
-    data: XOR<GoodsReceiptCreateInput, GoodsReceiptUncheckedCreateInput>
-  }
-
-  /**
-   * GoodsReceipt createMany
-   */
-  export type GoodsReceiptCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * The data used to create many GoodsReceipts.
-     */
-    data: GoodsReceiptCreateManyInput | GoodsReceiptCreateManyInput[]
-    skipDuplicates?: boolean
-  }
-
-  /**
-   * GoodsReceipt createManyAndReturn
-   */
-  export type GoodsReceiptCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the GoodsReceipt
-     */
-    select?: GoodsReceiptSelectCreateManyAndReturn<ExtArgs> | null
-    /**
-     * Omit specific fields from the GoodsReceipt
-     */
-    omit?: GoodsReceiptOmit<ExtArgs> | null
-    /**
-     * The data used to create many GoodsReceipts.
-     */
-    data: GoodsReceiptCreateManyInput | GoodsReceiptCreateManyInput[]
-    skipDuplicates?: boolean
-  }
-
-  /**
-   * GoodsReceipt update
-   */
-  export type GoodsReceiptUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the GoodsReceipt
-     */
-    select?: GoodsReceiptSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the GoodsReceipt
-     */
-    omit?: GoodsReceiptOmit<ExtArgs> | null
-    /**
-     * The data needed to update a GoodsReceipt.
-     */
-    data: XOR<GoodsReceiptUpdateInput, GoodsReceiptUncheckedUpdateInput>
-    /**
-     * Choose, which GoodsReceipt to update.
-     */
-    where: GoodsReceiptWhereUniqueInput
-  }
-
-  /**
-   * GoodsReceipt updateMany
-   */
-  export type GoodsReceiptUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * The data used to update GoodsReceipts.
-     */
-    data: XOR<GoodsReceiptUpdateManyMutationInput, GoodsReceiptUncheckedUpdateManyInput>
-    /**
-     * Filter which GoodsReceipts to update
-     */
-    where?: GoodsReceiptWhereInput
-    /**
-     * Limit how many GoodsReceipts to update.
-     */
-    limit?: number
-  }
-
-  /**
-   * GoodsReceipt updateManyAndReturn
-   */
-  export type GoodsReceiptUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the GoodsReceipt
-     */
-    select?: GoodsReceiptSelectUpdateManyAndReturn<ExtArgs> | null
-    /**
-     * Omit specific fields from the GoodsReceipt
-     */
-    omit?: GoodsReceiptOmit<ExtArgs> | null
-    /**
-     * The data used to update GoodsReceipts.
-     */
-    data: XOR<GoodsReceiptUpdateManyMutationInput, GoodsReceiptUncheckedUpdateManyInput>
-    /**
-     * Filter which GoodsReceipts to update
-     */
-    where?: GoodsReceiptWhereInput
-    /**
-     * Limit how many GoodsReceipts to update.
-     */
-    limit?: number
-  }
-
-  /**
-   * GoodsReceipt upsert
-   */
-  export type GoodsReceiptUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the GoodsReceipt
-     */
-    select?: GoodsReceiptSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the GoodsReceipt
-     */
-    omit?: GoodsReceiptOmit<ExtArgs> | null
-    /**
-     * The filter to search for the GoodsReceipt to update in case it exists.
-     */
-    where: GoodsReceiptWhereUniqueInput
-    /**
-     * In case the GoodsReceipt found by the `where` argument doesn't exist, create a new GoodsReceipt with this data.
-     */
-    create: XOR<GoodsReceiptCreateInput, GoodsReceiptUncheckedCreateInput>
-    /**
-     * In case the GoodsReceipt was found with the provided `where` argument, update it with this data.
-     */
-    update: XOR<GoodsReceiptUpdateInput, GoodsReceiptUncheckedUpdateInput>
-  }
-
-  /**
-   * GoodsReceipt delete
-   */
-  export type GoodsReceiptDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the GoodsReceipt
-     */
-    select?: GoodsReceiptSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the GoodsReceipt
-     */
-    omit?: GoodsReceiptOmit<ExtArgs> | null
-    /**
-     * Filter which GoodsReceipt to delete.
-     */
-    where: GoodsReceiptWhereUniqueInput
-  }
-
-  /**
-   * GoodsReceipt deleteMany
-   */
-  export type GoodsReceiptDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Filter which GoodsReceipts to delete
-     */
-    where?: GoodsReceiptWhereInput
-    /**
-     * Limit how many GoodsReceipts to delete.
-     */
-    limit?: number
-  }
-
-  /**
-   * GoodsReceipt without action
-   */
-  export type GoodsReceiptDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the GoodsReceipt
-     */
-    select?: GoodsReceiptSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the GoodsReceipt
-     */
-    omit?: GoodsReceiptOmit<ExtArgs> | null
-  }
-
-
-  /**
-   * Model Invoice
-   */
-
-  export type AggregateInvoice = {
-    _count: InvoiceCountAggregateOutputType | null
-    _avg: InvoiceAvgAggregateOutputType | null
-    _sum: InvoiceSumAggregateOutputType | null
-    _min: InvoiceMinAggregateOutputType | null
-    _max: InvoiceMaxAggregateOutputType | null
-  }
-
-  export type InvoiceAvgAggregateOutputType = {
-    amount: number | null
-  }
-
-  export type InvoiceSumAggregateOutputType = {
-    amount: number | null
-  }
-
-  export type InvoiceMinAggregateOutputType = {
-    id: string | null
-    grId: string | null
-    invoiceNo: string | null
-    amount: number | null
-    createdAt: Date | null
-  }
-
-  export type InvoiceMaxAggregateOutputType = {
-    id: string | null
-    grId: string | null
-    invoiceNo: string | null
-    amount: number | null
-    createdAt: Date | null
-  }
-
-  export type InvoiceCountAggregateOutputType = {
-    id: number
-    grId: number
-    invoiceNo: number
-    amount: number
-    createdAt: number
-    _all: number
-  }
-
-
-  export type InvoiceAvgAggregateInputType = {
-    amount?: true
-  }
-
-  export type InvoiceSumAggregateInputType = {
-    amount?: true
-  }
-
-  export type InvoiceMinAggregateInputType = {
-    id?: true
-    grId?: true
-    invoiceNo?: true
-    amount?: true
-    createdAt?: true
-  }
-
-  export type InvoiceMaxAggregateInputType = {
-    id?: true
-    grId?: true
-    invoiceNo?: true
-    amount?: true
-    createdAt?: true
-  }
-
-  export type InvoiceCountAggregateInputType = {
-    id?: true
-    grId?: true
-    invoiceNo?: true
-    amount?: true
-    createdAt?: true
-    _all?: true
-  }
-
-  export type InvoiceAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Filter which Invoice to aggregate.
-     */
-    where?: InvoiceWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of Invoices to fetch.
-     */
-    orderBy?: InvoiceOrderByWithRelationInput | InvoiceOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the start position
-     */
-    cursor?: InvoiceWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` Invoices from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` Invoices.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Count returned Invoices
-    **/
-    _count?: true | InvoiceCountAggregateInputType
+    _count?: true | SupplierCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to average
     **/
-    _avg?: InvoiceAvgAggregateInputType
+    _avg?: SupplierAvgAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to sum
     **/
-    _sum?: InvoiceSumAggregateInputType
+    _sum?: SupplierSumAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to find the minimum value
     **/
-    _min?: InvoiceMinAggregateInputType
+    _min?: SupplierMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to find the maximum value
     **/
-    _max?: InvoiceMaxAggregateInputType
+    _max?: SupplierMaxAggregateInputType
   }
 
-  export type GetInvoiceAggregateType<T extends InvoiceAggregateArgs> = {
-        [P in keyof T & keyof AggregateInvoice]: P extends '_count' | 'count'
+  export type GetSupplierAggregateType<T extends SupplierAggregateArgs> = {
+        [P in keyof T & keyof AggregateSupplier]: P extends '_count' | 'count'
       ? T[P] extends true
         ? number
-        : GetScalarType<T[P], AggregateInvoice[P]>
-      : GetScalarType<T[P], AggregateInvoice[P]>
+        : GetScalarType<T[P], AggregateSupplier[P]>
+      : GetScalarType<T[P], AggregateSupplier[P]>
   }
 
 
 
 
-  export type InvoiceGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: InvoiceWhereInput
-    orderBy?: InvoiceOrderByWithAggregationInput | InvoiceOrderByWithAggregationInput[]
-    by: InvoiceScalarFieldEnum[] | InvoiceScalarFieldEnum
-    having?: InvoiceScalarWhereWithAggregatesInput
+  export type SupplierGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SupplierWhereInput
+    orderBy?: SupplierOrderByWithAggregationInput | SupplierOrderByWithAggregationInput[]
+    by: SupplierScalarFieldEnum[] | SupplierScalarFieldEnum
+    having?: SupplierScalarWhereWithAggregatesInput
     take?: number
     skip?: number
-    _count?: InvoiceCountAggregateInputType | true
-    _avg?: InvoiceAvgAggregateInputType
-    _sum?: InvoiceSumAggregateInputType
-    _min?: InvoiceMinAggregateInputType
-    _max?: InvoiceMaxAggregateInputType
+    _count?: SupplierCountAggregateInputType | true
+    _avg?: SupplierAvgAggregateInputType
+    _sum?: SupplierSumAggregateInputType
+    _min?: SupplierMinAggregateInputType
+    _max?: SupplierMaxAggregateInputType
   }
 
-  export type InvoiceGroupByOutputType = {
+  export type SupplierGroupByOutputType = {
     id: string
-    grId: string
-    invoiceNo: string
-    amount: number
-    createdAt: Date
-    _count: InvoiceCountAggregateOutputType | null
-    _avg: InvoiceAvgAggregateOutputType | null
-    _sum: InvoiceSumAggregateOutputType | null
-    _min: InvoiceMinAggregateOutputType | null
-    _max: InvoiceMaxAggregateOutputType | null
+    nama: string
+    telp: number
+    saldo_hutang: number
+    created_at: Date
+    deleted_at: Date | null
+    _count: SupplierCountAggregateOutputType | null
+    _avg: SupplierAvgAggregateOutputType | null
+    _sum: SupplierSumAggregateOutputType | null
+    _min: SupplierMinAggregateOutputType | null
+    _max: SupplierMaxAggregateOutputType | null
   }
 
-  type GetInvoiceGroupByPayload<T extends InvoiceGroupByArgs> = Prisma.PrismaPromise<
+  type GetSupplierGroupByPayload<T extends SupplierGroupByArgs> = Prisma.PrismaPromise<
     Array<
-      PickEnumerable<InvoiceGroupByOutputType, T['by']> &
+      PickEnumerable<SupplierGroupByOutputType, T['by']> &
         {
-          [P in ((keyof T) & (keyof InvoiceGroupByOutputType))]: P extends '_count'
+          [P in ((keyof T) & (keyof SupplierGroupByOutputType))]: P extends '_count'
             ? T[P] extends boolean
               ? number
-              : GetScalarType<T[P], InvoiceGroupByOutputType[P]>
-            : GetScalarType<T[P], InvoiceGroupByOutputType[P]>
+              : GetScalarType<T[P], SupplierGroupByOutputType[P]>
+            : GetScalarType<T[P], SupplierGroupByOutputType[P]>
         }
       >
     >
 
 
-  export type InvoiceSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type SupplierSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    grId?: boolean
-    invoiceNo?: boolean
-    amount?: boolean
-    createdAt?: boolean
-  }, ExtArgs["result"]["invoice"]>
+    nama?: boolean
+    telp?: boolean
+    saldo_hutang?: boolean
+    created_at?: boolean
+    deleted_at?: boolean
+    pesanan_pembelian?: boolean | Supplier$pesanan_pembelianArgs<ExtArgs>
+    jurnal?: boolean | Supplier$jurnalArgs<ExtArgs>
+    buku_besar?: boolean | Supplier$buku_besarArgs<ExtArgs>
+    _count?: boolean | SupplierCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["supplier"]>
 
-  export type InvoiceSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type SupplierSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    grId?: boolean
-    invoiceNo?: boolean
-    amount?: boolean
-    createdAt?: boolean
-  }, ExtArgs["result"]["invoice"]>
+    nama?: boolean
+    telp?: boolean
+    saldo_hutang?: boolean
+    created_at?: boolean
+    deleted_at?: boolean
+  }, ExtArgs["result"]["supplier"]>
 
-  export type InvoiceSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type SupplierSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    grId?: boolean
-    invoiceNo?: boolean
-    amount?: boolean
-    createdAt?: boolean
-  }, ExtArgs["result"]["invoice"]>
+    nama?: boolean
+    telp?: boolean
+    saldo_hutang?: boolean
+    created_at?: boolean
+    deleted_at?: boolean
+  }, ExtArgs["result"]["supplier"]>
 
-  export type InvoiceSelectScalar = {
+  export type SupplierSelectScalar = {
     id?: boolean
-    grId?: boolean
-    invoiceNo?: boolean
-    amount?: boolean
-    createdAt?: boolean
+    nama?: boolean
+    telp?: boolean
+    saldo_hutang?: boolean
+    created_at?: boolean
+    deleted_at?: boolean
   }
 
-  export type InvoiceOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "grId" | "invoiceNo" | "amount" | "createdAt", ExtArgs["result"]["invoice"]>
+  export type SupplierOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "nama" | "telp" | "saldo_hutang" | "created_at" | "deleted_at", ExtArgs["result"]["supplier"]>
+  export type SupplierInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    pesanan_pembelian?: boolean | Supplier$pesanan_pembelianArgs<ExtArgs>
+    jurnal?: boolean | Supplier$jurnalArgs<ExtArgs>
+    buku_besar?: boolean | Supplier$buku_besarArgs<ExtArgs>
+    _count?: boolean | SupplierCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type SupplierIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type SupplierIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
 
-  export type $InvoicePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    name: "Invoice"
-    objects: {}
+  export type $SupplierPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Supplier"
+    objects: {
+      pesanan_pembelian: Prisma.$PesananPembelianPayload<ExtArgs>[]
+      jurnal: Prisma.$JurnalPayload<ExtArgs>[]
+      buku_besar: Prisma.$BukuBesarPayload<ExtArgs>[]
+    }
     scalars: $Extensions.GetPayloadResult<{
       id: string
-      grId: string
-      invoiceNo: string
-      amount: number
-      createdAt: Date
-    }, ExtArgs["result"]["invoice"]>
+      nama: string
+      telp: number
+      saldo_hutang: number
+      created_at: Date
+      deleted_at: Date | null
+    }, ExtArgs["result"]["supplier"]>
     composites: {}
   }
 
-  type InvoiceGetPayload<S extends boolean | null | undefined | InvoiceDefaultArgs> = $Result.GetResult<Prisma.$InvoicePayload, S>
+  type SupplierGetPayload<S extends boolean | null | undefined | SupplierDefaultArgs> = $Result.GetResult<Prisma.$SupplierPayload, S>
 
-  type InvoiceCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
-    Omit<InvoiceFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
-      select?: InvoiceCountAggregateInputType | true
+  type SupplierCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<SupplierFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: SupplierCountAggregateInputType | true
     }
 
-  export interface InvoiceDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
-    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Invoice'], meta: { name: 'Invoice' } }
+  export interface SupplierDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Supplier'], meta: { name: 'Supplier' } }
     /**
-     * Find zero or one Invoice that matches the filter.
-     * @param {InvoiceFindUniqueArgs} args - Arguments to find a Invoice
+     * Find zero or one Supplier that matches the filter.
+     * @param {SupplierFindUniqueArgs} args - Arguments to find a Supplier
      * @example
-     * // Get one Invoice
-     * const invoice = await prisma.invoice.findUnique({
+     * // Get one Supplier
+     * const supplier = await prisma.supplier.findUnique({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findUnique<T extends InvoiceFindUniqueArgs>(args: SelectSubset<T, InvoiceFindUniqueArgs<ExtArgs>>): Prisma__InvoiceClient<$Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    findUnique<T extends SupplierFindUniqueArgs>(args: SelectSubset<T, SupplierFindUniqueArgs<ExtArgs>>): Prisma__SupplierClient<$Result.GetResult<Prisma.$SupplierPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find one Invoice that matches the filter or throw an error with `error.code='P2025'`
+     * Find one Supplier that matches the filter or throw an error with `error.code='P2025'`
      * if no matches were found.
-     * @param {InvoiceFindUniqueOrThrowArgs} args - Arguments to find a Invoice
+     * @param {SupplierFindUniqueOrThrowArgs} args - Arguments to find a Supplier
      * @example
-     * // Get one Invoice
-     * const invoice = await prisma.invoice.findUniqueOrThrow({
+     * // Get one Supplier
+     * const supplier = await prisma.supplier.findUniqueOrThrow({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findUniqueOrThrow<T extends InvoiceFindUniqueOrThrowArgs>(args: SelectSubset<T, InvoiceFindUniqueOrThrowArgs<ExtArgs>>): Prisma__InvoiceClient<$Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    findUniqueOrThrow<T extends SupplierFindUniqueOrThrowArgs>(args: SelectSubset<T, SupplierFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SupplierClient<$Result.GetResult<Prisma.$SupplierPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find the first Invoice that matches the filter.
+     * Find the first Supplier that matches the filter.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {InvoiceFindFirstArgs} args - Arguments to find a Invoice
+     * @param {SupplierFindFirstArgs} args - Arguments to find a Supplier
      * @example
-     * // Get one Invoice
-     * const invoice = await prisma.invoice.findFirst({
+     * // Get one Supplier
+     * const supplier = await prisma.supplier.findFirst({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findFirst<T extends InvoiceFindFirstArgs>(args?: SelectSubset<T, InvoiceFindFirstArgs<ExtArgs>>): Prisma__InvoiceClient<$Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    findFirst<T extends SupplierFindFirstArgs>(args?: SelectSubset<T, SupplierFindFirstArgs<ExtArgs>>): Prisma__SupplierClient<$Result.GetResult<Prisma.$SupplierPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find the first Invoice that matches the filter or
+     * Find the first Supplier that matches the filter or
      * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {InvoiceFindFirstOrThrowArgs} args - Arguments to find a Invoice
+     * @param {SupplierFindFirstOrThrowArgs} args - Arguments to find a Supplier
      * @example
-     * // Get one Invoice
-     * const invoice = await prisma.invoice.findFirstOrThrow({
+     * // Get one Supplier
+     * const supplier = await prisma.supplier.findFirstOrThrow({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findFirstOrThrow<T extends InvoiceFindFirstOrThrowArgs>(args?: SelectSubset<T, InvoiceFindFirstOrThrowArgs<ExtArgs>>): Prisma__InvoiceClient<$Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    findFirstOrThrow<T extends SupplierFindFirstOrThrowArgs>(args?: SelectSubset<T, SupplierFindFirstOrThrowArgs<ExtArgs>>): Prisma__SupplierClient<$Result.GetResult<Prisma.$SupplierPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find zero or more Invoices that matches the filter.
+     * Find zero or more Suppliers that matches the filter.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {InvoiceFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @param {SupplierFindManyArgs} args - Arguments to filter and select certain fields only.
      * @example
-     * // Get all Invoices
-     * const invoices = await prisma.invoice.findMany()
+     * // Get all Suppliers
+     * const suppliers = await prisma.supplier.findMany()
      * 
-     * // Get first 10 Invoices
-     * const invoices = await prisma.invoice.findMany({ take: 10 })
+     * // Get first 10 Suppliers
+     * const suppliers = await prisma.supplier.findMany({ take: 10 })
      * 
      * // Only select the `id`
-     * const invoiceWithIdOnly = await prisma.invoice.findMany({ select: { id: true } })
+     * const supplierWithIdOnly = await prisma.supplier.findMany({ select: { id: true } })
      * 
      */
-    findMany<T extends InvoiceFindManyArgs>(args?: SelectSubset<T, InvoiceFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+    findMany<T extends SupplierFindManyArgs>(args?: SelectSubset<T, SupplierFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SupplierPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
     /**
-     * Create a Invoice.
-     * @param {InvoiceCreateArgs} args - Arguments to create a Invoice.
+     * Create a Supplier.
+     * @param {SupplierCreateArgs} args - Arguments to create a Supplier.
      * @example
-     * // Create one Invoice
-     * const Invoice = await prisma.invoice.create({
+     * // Create one Supplier
+     * const Supplier = await prisma.supplier.create({
      *   data: {
-     *     // ... data to create a Invoice
+     *     // ... data to create a Supplier
      *   }
      * })
      * 
      */
-    create<T extends InvoiceCreateArgs>(args: SelectSubset<T, InvoiceCreateArgs<ExtArgs>>): Prisma__InvoiceClient<$Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    create<T extends SupplierCreateArgs>(args: SelectSubset<T, SupplierCreateArgs<ExtArgs>>): Prisma__SupplierClient<$Result.GetResult<Prisma.$SupplierPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Create many Invoices.
-     * @param {InvoiceCreateManyArgs} args - Arguments to create many Invoices.
+     * Create many Suppliers.
+     * @param {SupplierCreateManyArgs} args - Arguments to create many Suppliers.
      * @example
-     * // Create many Invoices
-     * const invoice = await prisma.invoice.createMany({
+     * // Create many Suppliers
+     * const supplier = await prisma.supplier.createMany({
      *   data: [
      *     // ... provide data here
      *   ]
      * })
      *     
      */
-    createMany<T extends InvoiceCreateManyArgs>(args?: SelectSubset<T, InvoiceCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    createMany<T extends SupplierCreateManyArgs>(args?: SelectSubset<T, SupplierCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Create many Invoices and returns the data saved in the database.
-     * @param {InvoiceCreateManyAndReturnArgs} args - Arguments to create many Invoices.
+     * Create many Suppliers and returns the data saved in the database.
+     * @param {SupplierCreateManyAndReturnArgs} args - Arguments to create many Suppliers.
      * @example
-     * // Create many Invoices
-     * const invoice = await prisma.invoice.createManyAndReturn({
+     * // Create many Suppliers
+     * const supplier = await prisma.supplier.createManyAndReturn({
      *   data: [
      *     // ... provide data here
      *   ]
      * })
      * 
-     * // Create many Invoices and only return the `id`
-     * const invoiceWithIdOnly = await prisma.invoice.createManyAndReturn({
+     * // Create many Suppliers and only return the `id`
+     * const supplierWithIdOnly = await prisma.supplier.createManyAndReturn({
      *   select: { id: true },
      *   data: [
      *     // ... provide data here
@@ -5755,28 +6712,28 @@ export namespace Prisma {
      * Read more here: https://pris.ly/d/null-undefined
      * 
      */
-    createManyAndReturn<T extends InvoiceCreateManyAndReturnArgs>(args?: SelectSubset<T, InvoiceCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+    createManyAndReturn<T extends SupplierCreateManyAndReturnArgs>(args?: SelectSubset<T, SupplierCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SupplierPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
     /**
-     * Delete a Invoice.
-     * @param {InvoiceDeleteArgs} args - Arguments to delete one Invoice.
+     * Delete a Supplier.
+     * @param {SupplierDeleteArgs} args - Arguments to delete one Supplier.
      * @example
-     * // Delete one Invoice
-     * const Invoice = await prisma.invoice.delete({
+     * // Delete one Supplier
+     * const Supplier = await prisma.supplier.delete({
      *   where: {
-     *     // ... filter to delete one Invoice
+     *     // ... filter to delete one Supplier
      *   }
      * })
      * 
      */
-    delete<T extends InvoiceDeleteArgs>(args: SelectSubset<T, InvoiceDeleteArgs<ExtArgs>>): Prisma__InvoiceClient<$Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    delete<T extends SupplierDeleteArgs>(args: SelectSubset<T, SupplierDeleteArgs<ExtArgs>>): Prisma__SupplierClient<$Result.GetResult<Prisma.$SupplierPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Update one Invoice.
-     * @param {InvoiceUpdateArgs} args - Arguments to update one Invoice.
+     * Update one Supplier.
+     * @param {SupplierUpdateArgs} args - Arguments to update one Supplier.
      * @example
-     * // Update one Invoice
-     * const invoice = await prisma.invoice.update({
+     * // Update one Supplier
+     * const supplier = await prisma.supplier.update({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -5786,30 +6743,30 @@ export namespace Prisma {
      * })
      * 
      */
-    update<T extends InvoiceUpdateArgs>(args: SelectSubset<T, InvoiceUpdateArgs<ExtArgs>>): Prisma__InvoiceClient<$Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    update<T extends SupplierUpdateArgs>(args: SelectSubset<T, SupplierUpdateArgs<ExtArgs>>): Prisma__SupplierClient<$Result.GetResult<Prisma.$SupplierPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Delete zero or more Invoices.
-     * @param {InvoiceDeleteManyArgs} args - Arguments to filter Invoices to delete.
+     * Delete zero or more Suppliers.
+     * @param {SupplierDeleteManyArgs} args - Arguments to filter Suppliers to delete.
      * @example
-     * // Delete a few Invoices
-     * const { count } = await prisma.invoice.deleteMany({
+     * // Delete a few Suppliers
+     * const { count } = await prisma.supplier.deleteMany({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      * 
      */
-    deleteMany<T extends InvoiceDeleteManyArgs>(args?: SelectSubset<T, InvoiceDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    deleteMany<T extends SupplierDeleteManyArgs>(args?: SelectSubset<T, SupplierDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Update zero or more Invoices.
+     * Update zero or more Suppliers.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {InvoiceUpdateManyArgs} args - Arguments to update one or more rows.
+     * @param {SupplierUpdateManyArgs} args - Arguments to update one or more rows.
      * @example
-     * // Update many Invoices
-     * const invoice = await prisma.invoice.updateMany({
+     * // Update many Suppliers
+     * const supplier = await prisma.supplier.updateMany({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -5819,14 +6776,14 @@ export namespace Prisma {
      * })
      * 
      */
-    updateMany<T extends InvoiceUpdateManyArgs>(args: SelectSubset<T, InvoiceUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    updateMany<T extends SupplierUpdateManyArgs>(args: SelectSubset<T, SupplierUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Update zero or more Invoices and returns the data updated in the database.
-     * @param {InvoiceUpdateManyAndReturnArgs} args - Arguments to update many Invoices.
+     * Update zero or more Suppliers and returns the data updated in the database.
+     * @param {SupplierUpdateManyAndReturnArgs} args - Arguments to update many Suppliers.
      * @example
-     * // Update many Invoices
-     * const invoice = await prisma.invoice.updateManyAndReturn({
+     * // Update many Suppliers
+     * const supplier = await prisma.supplier.updateManyAndReturn({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -5835,8 +6792,8 @@ export namespace Prisma {
      *   ]
      * })
      * 
-     * // Update zero or more Invoices and only return the `id`
-     * const invoiceWithIdOnly = await prisma.invoice.updateManyAndReturn({
+     * // Update zero or more Suppliers and only return the `id`
+     * const supplierWithIdOnly = await prisma.supplier.updateManyAndReturn({
      *   select: { id: true },
      *   where: {
      *     // ... provide filter here
@@ -5849,56 +6806,56 @@ export namespace Prisma {
      * Read more here: https://pris.ly/d/null-undefined
      * 
      */
-    updateManyAndReturn<T extends InvoiceUpdateManyAndReturnArgs>(args: SelectSubset<T, InvoiceUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+    updateManyAndReturn<T extends SupplierUpdateManyAndReturnArgs>(args: SelectSubset<T, SupplierUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SupplierPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
     /**
-     * Create or update one Invoice.
-     * @param {InvoiceUpsertArgs} args - Arguments to update or create a Invoice.
+     * Create or update one Supplier.
+     * @param {SupplierUpsertArgs} args - Arguments to update or create a Supplier.
      * @example
-     * // Update or create a Invoice
-     * const invoice = await prisma.invoice.upsert({
+     * // Update or create a Supplier
+     * const supplier = await prisma.supplier.upsert({
      *   create: {
-     *     // ... data to create a Invoice
+     *     // ... data to create a Supplier
      *   },
      *   update: {
      *     // ... in case it already exists, update
      *   },
      *   where: {
-     *     // ... the filter for the Invoice we want to update
+     *     // ... the filter for the Supplier we want to update
      *   }
      * })
      */
-    upsert<T extends InvoiceUpsertArgs>(args: SelectSubset<T, InvoiceUpsertArgs<ExtArgs>>): Prisma__InvoiceClient<$Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    upsert<T extends SupplierUpsertArgs>(args: SelectSubset<T, SupplierUpsertArgs<ExtArgs>>): Prisma__SupplierClient<$Result.GetResult<Prisma.$SupplierPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
 
     /**
-     * Count the number of Invoices.
+     * Count the number of Suppliers.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {InvoiceCountArgs} args - Arguments to filter Invoices to count.
+     * @param {SupplierCountArgs} args - Arguments to filter Suppliers to count.
      * @example
-     * // Count the number of Invoices
-     * const count = await prisma.invoice.count({
+     * // Count the number of Suppliers
+     * const count = await prisma.supplier.count({
      *   where: {
-     *     // ... the filter for the Invoices we want to count
+     *     // ... the filter for the Suppliers we want to count
      *   }
      * })
     **/
-    count<T extends InvoiceCountArgs>(
-      args?: Subset<T, InvoiceCountArgs>,
+    count<T extends SupplierCountArgs>(
+      args?: Subset<T, SupplierCountArgs>,
     ): Prisma.PrismaPromise<
       T extends $Utils.Record<'select', any>
         ? T['select'] extends true
           ? number
-          : GetScalarType<T['select'], InvoiceCountAggregateOutputType>
+          : GetScalarType<T['select'], SupplierCountAggregateOutputType>
         : number
     >
 
     /**
-     * Allows you to perform aggregations operations on a Invoice.
+     * Allows you to perform aggregations operations on a Supplier.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {InvoiceAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @param {SupplierAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
      * @example
      * // Ordered by age ascending
      * // Where email contains prisma.io
@@ -5918,13 +6875,13 @@ export namespace Prisma {
      *   take: 10,
      * })
     **/
-    aggregate<T extends InvoiceAggregateArgs>(args: Subset<T, InvoiceAggregateArgs>): Prisma.PrismaPromise<GetInvoiceAggregateType<T>>
+    aggregate<T extends SupplierAggregateArgs>(args: Subset<T, SupplierAggregateArgs>): Prisma.PrismaPromise<GetSupplierAggregateType<T>>
 
     /**
-     * Group by Invoice.
+     * Group by Supplier.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {InvoiceGroupByArgs} args - Group by arguments.
+     * @param {SupplierGroupByArgs} args - Group by arguments.
      * @example
      * // Group by city, order by createdAt, get count
      * const result = await prisma.user.groupBy({
@@ -5939,14 +6896,14 @@ export namespace Prisma {
      * 
     **/
     groupBy<
-      T extends InvoiceGroupByArgs,
+      T extends SupplierGroupByArgs,
       HasSelectOrTake extends Or<
         Extends<'skip', Keys<T>>,
         Extends<'take', Keys<T>>
       >,
       OrderByArg extends True extends HasSelectOrTake
-        ? { orderBy: InvoiceGroupByArgs['orderBy'] }
-        : { orderBy?: InvoiceGroupByArgs['orderBy'] },
+        ? { orderBy: SupplierGroupByArgs['orderBy'] }
+        : { orderBy?: SupplierGroupByArgs['orderBy'] },
       OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
       ByFields extends MaybeTupleToUnion<T['by']>,
       ByValid extends Has<ByFields, OrderFields>,
@@ -5995,21 +6952,24 @@ export namespace Prisma {
             ? never
             : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
         }[OrderFields]
-    >(args: SubsetIntersection<T, InvoiceGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetInvoiceGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+    >(args: SubsetIntersection<T, SupplierGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSupplierGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
   /**
-   * Fields of the Invoice model
+   * Fields of the Supplier model
    */
-  readonly fields: InvoiceFieldRefs;
+  readonly fields: SupplierFieldRefs;
   }
 
   /**
-   * The delegate class that acts as a "Promise-like" for Invoice.
+   * The delegate class that acts as a "Promise-like" for Supplier.
    * Why is this prefixed with `Prisma__`?
    * Because we want to prevent naming conflicts as mentioned in
    * https://github.com/prisma/prisma-client-js/issues/707
    */
-  export interface Prisma__InvoiceClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+  export interface Prisma__SupplierClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    pesanan_pembelian<T extends Supplier$pesanan_pembelianArgs<ExtArgs> = {}>(args?: Subset<T, Supplier$pesanan_pembelianArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PesananPembelianPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    jurnal<T extends Supplier$jurnalArgs<ExtArgs> = {}>(args?: Subset<T, Supplier$jurnalArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$JurnalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    buku_besar<T extends Supplier$buku_besarArgs<ExtArgs> = {}>(args?: Subset<T, Supplier$buku_besarArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BukuBesarPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -6036,711 +6996,976 @@ export namespace Prisma {
 
 
   /**
-   * Fields of the Invoice model
+   * Fields of the Supplier model
    */
-  interface InvoiceFieldRefs {
-    readonly id: FieldRef<"Invoice", 'String'>
-    readonly grId: FieldRef<"Invoice", 'String'>
-    readonly invoiceNo: FieldRef<"Invoice", 'String'>
-    readonly amount: FieldRef<"Invoice", 'Float'>
-    readonly createdAt: FieldRef<"Invoice", 'DateTime'>
+  interface SupplierFieldRefs {
+    readonly id: FieldRef<"Supplier", 'String'>
+    readonly nama: FieldRef<"Supplier", 'String'>
+    readonly telp: FieldRef<"Supplier", 'Int'>
+    readonly saldo_hutang: FieldRef<"Supplier", 'Float'>
+    readonly created_at: FieldRef<"Supplier", 'DateTime'>
+    readonly deleted_at: FieldRef<"Supplier", 'DateTime'>
   }
     
 
   // Custom InputTypes
   /**
-   * Invoice findUnique
+   * Supplier findUnique
    */
-  export type InvoiceFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type SupplierFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Invoice
+     * Select specific fields to fetch from the Supplier
      */
-    select?: InvoiceSelect<ExtArgs> | null
+    select?: SupplierSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Invoice
+     * Omit specific fields from the Supplier
      */
-    omit?: InvoiceOmit<ExtArgs> | null
+    omit?: SupplierOmit<ExtArgs> | null
     /**
-     * Filter, which Invoice to fetch.
+     * Choose, which related nodes to fetch as well
      */
-    where: InvoiceWhereUniqueInput
+    include?: SupplierInclude<ExtArgs> | null
+    /**
+     * Filter, which Supplier to fetch.
+     */
+    where: SupplierWhereUniqueInput
   }
 
   /**
-   * Invoice findUniqueOrThrow
+   * Supplier findUniqueOrThrow
    */
-  export type InvoiceFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type SupplierFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Invoice
+     * Select specific fields to fetch from the Supplier
      */
-    select?: InvoiceSelect<ExtArgs> | null
+    select?: SupplierSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Invoice
+     * Omit specific fields from the Supplier
      */
-    omit?: InvoiceOmit<ExtArgs> | null
+    omit?: SupplierOmit<ExtArgs> | null
     /**
-     * Filter, which Invoice to fetch.
+     * Choose, which related nodes to fetch as well
      */
-    where: InvoiceWhereUniqueInput
+    include?: SupplierInclude<ExtArgs> | null
+    /**
+     * Filter, which Supplier to fetch.
+     */
+    where: SupplierWhereUniqueInput
   }
 
   /**
-   * Invoice findFirst
+   * Supplier findFirst
    */
-  export type InvoiceFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type SupplierFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Invoice
+     * Select specific fields to fetch from the Supplier
      */
-    select?: InvoiceSelect<ExtArgs> | null
+    select?: SupplierSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Invoice
+     * Omit specific fields from the Supplier
      */
-    omit?: InvoiceOmit<ExtArgs> | null
+    omit?: SupplierOmit<ExtArgs> | null
     /**
-     * Filter, which Invoice to fetch.
+     * Choose, which related nodes to fetch as well
      */
-    where?: InvoiceWhereInput
+    include?: SupplierInclude<ExtArgs> | null
+    /**
+     * Filter, which Supplier to fetch.
+     */
+    where?: SupplierWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of Invoices to fetch.
+     * Determine the order of Suppliers to fetch.
      */
-    orderBy?: InvoiceOrderByWithRelationInput | InvoiceOrderByWithRelationInput[]
+    orderBy?: SupplierOrderByWithRelationInput | SupplierOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for searching for Invoices.
+     * Sets the position for searching for Suppliers.
      */
-    cursor?: InvoiceWhereUniqueInput
+    cursor?: SupplierWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` Invoices from the position of the cursor.
+     * Take `±n` Suppliers from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` Invoices.
+     * Skip the first `n` Suppliers.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      * 
-     * Filter by unique combinations of Invoices.
+     * Filter by unique combinations of Suppliers.
      */
-    distinct?: InvoiceScalarFieldEnum | InvoiceScalarFieldEnum[]
+    distinct?: SupplierScalarFieldEnum | SupplierScalarFieldEnum[]
   }
 
   /**
-   * Invoice findFirstOrThrow
+   * Supplier findFirstOrThrow
    */
-  export type InvoiceFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type SupplierFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Invoice
+     * Select specific fields to fetch from the Supplier
      */
-    select?: InvoiceSelect<ExtArgs> | null
+    select?: SupplierSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Invoice
+     * Omit specific fields from the Supplier
      */
-    omit?: InvoiceOmit<ExtArgs> | null
+    omit?: SupplierOmit<ExtArgs> | null
     /**
-     * Filter, which Invoice to fetch.
+     * Choose, which related nodes to fetch as well
      */
-    where?: InvoiceWhereInput
+    include?: SupplierInclude<ExtArgs> | null
+    /**
+     * Filter, which Supplier to fetch.
+     */
+    where?: SupplierWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of Invoices to fetch.
+     * Determine the order of Suppliers to fetch.
      */
-    orderBy?: InvoiceOrderByWithRelationInput | InvoiceOrderByWithRelationInput[]
+    orderBy?: SupplierOrderByWithRelationInput | SupplierOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for searching for Invoices.
+     * Sets the position for searching for Suppliers.
      */
-    cursor?: InvoiceWhereUniqueInput
+    cursor?: SupplierWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` Invoices from the position of the cursor.
+     * Take `±n` Suppliers from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` Invoices.
+     * Skip the first `n` Suppliers.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      * 
-     * Filter by unique combinations of Invoices.
+     * Filter by unique combinations of Suppliers.
      */
-    distinct?: InvoiceScalarFieldEnum | InvoiceScalarFieldEnum[]
+    distinct?: SupplierScalarFieldEnum | SupplierScalarFieldEnum[]
   }
 
   /**
-   * Invoice findMany
+   * Supplier findMany
    */
-  export type InvoiceFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type SupplierFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Invoice
+     * Select specific fields to fetch from the Supplier
      */
-    select?: InvoiceSelect<ExtArgs> | null
+    select?: SupplierSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Invoice
+     * Omit specific fields from the Supplier
      */
-    omit?: InvoiceOmit<ExtArgs> | null
+    omit?: SupplierOmit<ExtArgs> | null
     /**
-     * Filter, which Invoices to fetch.
+     * Choose, which related nodes to fetch as well
      */
-    where?: InvoiceWhereInput
+    include?: SupplierInclude<ExtArgs> | null
+    /**
+     * Filter, which Suppliers to fetch.
+     */
+    where?: SupplierWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of Invoices to fetch.
+     * Determine the order of Suppliers to fetch.
      */
-    orderBy?: InvoiceOrderByWithRelationInput | InvoiceOrderByWithRelationInput[]
+    orderBy?: SupplierOrderByWithRelationInput | SupplierOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for listing Invoices.
+     * Sets the position for listing Suppliers.
      */
-    cursor?: InvoiceWhereUniqueInput
+    cursor?: SupplierWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` Invoices from the position of the cursor.
+     * Take `±n` Suppliers from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` Invoices.
+     * Skip the first `n` Suppliers.
      */
     skip?: number
-    distinct?: InvoiceScalarFieldEnum | InvoiceScalarFieldEnum[]
+    distinct?: SupplierScalarFieldEnum | SupplierScalarFieldEnum[]
   }
 
   /**
-   * Invoice create
+   * Supplier create
    */
-  export type InvoiceCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type SupplierCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Invoice
+     * Select specific fields to fetch from the Supplier
      */
-    select?: InvoiceSelect<ExtArgs> | null
+    select?: SupplierSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Invoice
+     * Omit specific fields from the Supplier
      */
-    omit?: InvoiceOmit<ExtArgs> | null
+    omit?: SupplierOmit<ExtArgs> | null
     /**
-     * The data needed to create a Invoice.
+     * Choose, which related nodes to fetch as well
      */
-    data: XOR<InvoiceCreateInput, InvoiceUncheckedCreateInput>
+    include?: SupplierInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Supplier.
+     */
+    data: XOR<SupplierCreateInput, SupplierUncheckedCreateInput>
   }
 
   /**
-   * Invoice createMany
+   * Supplier createMany
    */
-  export type InvoiceCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type SupplierCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * The data used to create many Invoices.
+     * The data used to create many Suppliers.
      */
-    data: InvoiceCreateManyInput | InvoiceCreateManyInput[]
+    data: SupplierCreateManyInput | SupplierCreateManyInput[]
     skipDuplicates?: boolean
   }
 
   /**
-   * Invoice createManyAndReturn
+   * Supplier createManyAndReturn
    */
-  export type InvoiceCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type SupplierCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Invoice
+     * Select specific fields to fetch from the Supplier
      */
-    select?: InvoiceSelectCreateManyAndReturn<ExtArgs> | null
+    select?: SupplierSelectCreateManyAndReturn<ExtArgs> | null
     /**
-     * Omit specific fields from the Invoice
+     * Omit specific fields from the Supplier
      */
-    omit?: InvoiceOmit<ExtArgs> | null
+    omit?: SupplierOmit<ExtArgs> | null
     /**
-     * The data used to create many Invoices.
+     * The data used to create many Suppliers.
      */
-    data: InvoiceCreateManyInput | InvoiceCreateManyInput[]
+    data: SupplierCreateManyInput | SupplierCreateManyInput[]
     skipDuplicates?: boolean
   }
 
   /**
-   * Invoice update
+   * Supplier update
    */
-  export type InvoiceUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type SupplierUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Invoice
+     * Select specific fields to fetch from the Supplier
      */
-    select?: InvoiceSelect<ExtArgs> | null
+    select?: SupplierSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Invoice
+     * Omit specific fields from the Supplier
      */
-    omit?: InvoiceOmit<ExtArgs> | null
+    omit?: SupplierOmit<ExtArgs> | null
     /**
-     * The data needed to update a Invoice.
+     * Choose, which related nodes to fetch as well
      */
-    data: XOR<InvoiceUpdateInput, InvoiceUncheckedUpdateInput>
+    include?: SupplierInclude<ExtArgs> | null
     /**
-     * Choose, which Invoice to update.
+     * The data needed to update a Supplier.
      */
-    where: InvoiceWhereUniqueInput
+    data: XOR<SupplierUpdateInput, SupplierUncheckedUpdateInput>
+    /**
+     * Choose, which Supplier to update.
+     */
+    where: SupplierWhereUniqueInput
   }
 
   /**
-   * Invoice updateMany
+   * Supplier updateMany
    */
-  export type InvoiceUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type SupplierUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * The data used to update Invoices.
+     * The data used to update Suppliers.
      */
-    data: XOR<InvoiceUpdateManyMutationInput, InvoiceUncheckedUpdateManyInput>
+    data: XOR<SupplierUpdateManyMutationInput, SupplierUncheckedUpdateManyInput>
     /**
-     * Filter which Invoices to update
+     * Filter which Suppliers to update
      */
-    where?: InvoiceWhereInput
+    where?: SupplierWhereInput
     /**
-     * Limit how many Invoices to update.
+     * Limit how many Suppliers to update.
      */
     limit?: number
   }
 
   /**
-   * Invoice updateManyAndReturn
+   * Supplier updateManyAndReturn
    */
-  export type InvoiceUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type SupplierUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Invoice
+     * Select specific fields to fetch from the Supplier
      */
-    select?: InvoiceSelectUpdateManyAndReturn<ExtArgs> | null
+    select?: SupplierSelectUpdateManyAndReturn<ExtArgs> | null
     /**
-     * Omit specific fields from the Invoice
+     * Omit specific fields from the Supplier
      */
-    omit?: InvoiceOmit<ExtArgs> | null
+    omit?: SupplierOmit<ExtArgs> | null
     /**
-     * The data used to update Invoices.
+     * The data used to update Suppliers.
      */
-    data: XOR<InvoiceUpdateManyMutationInput, InvoiceUncheckedUpdateManyInput>
+    data: XOR<SupplierUpdateManyMutationInput, SupplierUncheckedUpdateManyInput>
     /**
-     * Filter which Invoices to update
+     * Filter which Suppliers to update
      */
-    where?: InvoiceWhereInput
+    where?: SupplierWhereInput
     /**
-     * Limit how many Invoices to update.
+     * Limit how many Suppliers to update.
      */
     limit?: number
   }
 
   /**
-   * Invoice upsert
+   * Supplier upsert
    */
-  export type InvoiceUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type SupplierUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Invoice
+     * Select specific fields to fetch from the Supplier
      */
-    select?: InvoiceSelect<ExtArgs> | null
+    select?: SupplierSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Invoice
+     * Omit specific fields from the Supplier
      */
-    omit?: InvoiceOmit<ExtArgs> | null
+    omit?: SupplierOmit<ExtArgs> | null
     /**
-     * The filter to search for the Invoice to update in case it exists.
+     * Choose, which related nodes to fetch as well
      */
-    where: InvoiceWhereUniqueInput
+    include?: SupplierInclude<ExtArgs> | null
     /**
-     * In case the Invoice found by the `where` argument doesn't exist, create a new Invoice with this data.
+     * The filter to search for the Supplier to update in case it exists.
      */
-    create: XOR<InvoiceCreateInput, InvoiceUncheckedCreateInput>
+    where: SupplierWhereUniqueInput
     /**
-     * In case the Invoice was found with the provided `where` argument, update it with this data.
+     * In case the Supplier found by the `where` argument doesn't exist, create a new Supplier with this data.
      */
-    update: XOR<InvoiceUpdateInput, InvoiceUncheckedUpdateInput>
+    create: XOR<SupplierCreateInput, SupplierUncheckedCreateInput>
+    /**
+     * In case the Supplier was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<SupplierUpdateInput, SupplierUncheckedUpdateInput>
   }
 
   /**
-   * Invoice delete
+   * Supplier delete
    */
-  export type InvoiceDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type SupplierDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Invoice
+     * Select specific fields to fetch from the Supplier
      */
-    select?: InvoiceSelect<ExtArgs> | null
+    select?: SupplierSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Invoice
+     * Omit specific fields from the Supplier
      */
-    omit?: InvoiceOmit<ExtArgs> | null
+    omit?: SupplierOmit<ExtArgs> | null
     /**
-     * Filter which Invoice to delete.
+     * Choose, which related nodes to fetch as well
      */
-    where: InvoiceWhereUniqueInput
+    include?: SupplierInclude<ExtArgs> | null
+    /**
+     * Filter which Supplier to delete.
+     */
+    where: SupplierWhereUniqueInput
   }
 
   /**
-   * Invoice deleteMany
+   * Supplier deleteMany
    */
-  export type InvoiceDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type SupplierDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Filter which Invoices to delete
+     * Filter which Suppliers to delete
      */
-    where?: InvoiceWhereInput
+    where?: SupplierWhereInput
     /**
-     * Limit how many Invoices to delete.
+     * Limit how many Suppliers to delete.
      */
     limit?: number
   }
 
   /**
-   * Invoice without action
+   * Supplier.pesanan_pembelian
    */
-  export type InvoiceDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Supplier$pesanan_pembelianArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Invoice
+     * Select specific fields to fetch from the PesananPembelian
      */
-    select?: InvoiceSelect<ExtArgs> | null
+    select?: PesananPembelianSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Invoice
+     * Omit specific fields from the PesananPembelian
      */
-    omit?: InvoiceOmit<ExtArgs> | null
+    omit?: PesananPembelianOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PesananPembelianInclude<ExtArgs> | null
+    where?: PesananPembelianWhereInput
+    orderBy?: PesananPembelianOrderByWithRelationInput | PesananPembelianOrderByWithRelationInput[]
+    cursor?: PesananPembelianWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PesananPembelianScalarFieldEnum | PesananPembelianScalarFieldEnum[]
+  }
+
+  /**
+   * Supplier.jurnal
+   */
+  export type Supplier$jurnalArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Jurnal
+     */
+    select?: JurnalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Jurnal
+     */
+    omit?: JurnalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JurnalInclude<ExtArgs> | null
+    where?: JurnalWhereInput
+    orderBy?: JurnalOrderByWithRelationInput | JurnalOrderByWithRelationInput[]
+    cursor?: JurnalWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: JurnalScalarFieldEnum | JurnalScalarFieldEnum[]
+  }
+
+  /**
+   * Supplier.buku_besar
+   */
+  export type Supplier$buku_besarArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BukuBesar
+     */
+    select?: BukuBesarSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BukuBesar
+     */
+    omit?: BukuBesarOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BukuBesarInclude<ExtArgs> | null
+    where?: BukuBesarWhereInput
+    orderBy?: BukuBesarOrderByWithRelationInput | BukuBesarOrderByWithRelationInput[]
+    cursor?: BukuBesarWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: BukuBesarScalarFieldEnum | BukuBesarScalarFieldEnum[]
+  }
+
+  /**
+   * Supplier without action
+   */
+  export type SupplierDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Supplier
+     */
+    select?: SupplierSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Supplier
+     */
+    omit?: SupplierOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplierInclude<ExtArgs> | null
   }
 
 
   /**
-   * Model Payment
+   * Model PesananPembelian
    */
 
-  export type AggregatePayment = {
-    _count: PaymentCountAggregateOutputType | null
-    _min: PaymentMinAggregateOutputType | null
-    _max: PaymentMaxAggregateOutputType | null
+  export type AggregatePesananPembelian = {
+    _count: PesananPembelianCountAggregateOutputType | null
+    _avg: PesananPembelianAvgAggregateOutputType | null
+    _sum: PesananPembelianSumAggregateOutputType | null
+    _min: PesananPembelianMinAggregateOutputType | null
+    _max: PesananPembelianMaxAggregateOutputType | null
   }
 
-  export type PaymentMinAggregateOutputType = {
+  export type PesananPembelianAvgAggregateOutputType = {
+    total: number | null
+    nominal_pembayaran: number | null
+  }
+
+  export type PesananPembelianSumAggregateOutputType = {
+    total: number | null
+    nominal_pembayaran: number | null
+  }
+
+  export type PesananPembelianMinAggregateOutputType = {
     id: string | null
-    invoiceId: string | null
-    paid: boolean | null
-    paidDate: Date | null
-    createdAt: Date | null
+    id_akun: string | null
+    id_supplier: string | null
+    id_permintaan_pembelian: string | null
+    invoice: string | null
+    nama_pesanan: string | null
+    total: number | null
+    tipe_pembayaran: $Enums.TipePembayaran | null
+    nominal_pembayaran: number | null
+    tanggal_jatuh_tempo: Date | null
+    created_at: Date | null
   }
 
-  export type PaymentMaxAggregateOutputType = {
+  export type PesananPembelianMaxAggregateOutputType = {
     id: string | null
-    invoiceId: string | null
-    paid: boolean | null
-    paidDate: Date | null
-    createdAt: Date | null
+    id_akun: string | null
+    id_supplier: string | null
+    id_permintaan_pembelian: string | null
+    invoice: string | null
+    nama_pesanan: string | null
+    total: number | null
+    tipe_pembayaran: $Enums.TipePembayaran | null
+    nominal_pembayaran: number | null
+    tanggal_jatuh_tempo: Date | null
+    created_at: Date | null
   }
 
-  export type PaymentCountAggregateOutputType = {
+  export type PesananPembelianCountAggregateOutputType = {
     id: number
-    invoiceId: number
-    paid: number
-    paidDate: number
-    createdAt: number
+    id_akun: number
+    id_supplier: number
+    id_permintaan_pembelian: number
+    invoice: number
+    nama_pesanan: number
+    total: number
+    tipe_pembayaran: number
+    nominal_pembayaran: number
+    tanggal_jatuh_tempo: number
+    created_at: number
     _all: number
   }
 
 
-  export type PaymentMinAggregateInputType = {
-    id?: true
-    invoiceId?: true
-    paid?: true
-    paidDate?: true
-    createdAt?: true
+  export type PesananPembelianAvgAggregateInputType = {
+    total?: true
+    nominal_pembayaran?: true
   }
 
-  export type PaymentMaxAggregateInputType = {
-    id?: true
-    invoiceId?: true
-    paid?: true
-    paidDate?: true
-    createdAt?: true
+  export type PesananPembelianSumAggregateInputType = {
+    total?: true
+    nominal_pembayaran?: true
   }
 
-  export type PaymentCountAggregateInputType = {
+  export type PesananPembelianMinAggregateInputType = {
     id?: true
-    invoiceId?: true
-    paid?: true
-    paidDate?: true
-    createdAt?: true
+    id_akun?: true
+    id_supplier?: true
+    id_permintaan_pembelian?: true
+    invoice?: true
+    nama_pesanan?: true
+    total?: true
+    tipe_pembayaran?: true
+    nominal_pembayaran?: true
+    tanggal_jatuh_tempo?: true
+    created_at?: true
+  }
+
+  export type PesananPembelianMaxAggregateInputType = {
+    id?: true
+    id_akun?: true
+    id_supplier?: true
+    id_permintaan_pembelian?: true
+    invoice?: true
+    nama_pesanan?: true
+    total?: true
+    tipe_pembayaran?: true
+    nominal_pembayaran?: true
+    tanggal_jatuh_tempo?: true
+    created_at?: true
+  }
+
+  export type PesananPembelianCountAggregateInputType = {
+    id?: true
+    id_akun?: true
+    id_supplier?: true
+    id_permintaan_pembelian?: true
+    invoice?: true
+    nama_pesanan?: true
+    total?: true
+    tipe_pembayaran?: true
+    nominal_pembayaran?: true
+    tanggal_jatuh_tempo?: true
+    created_at?: true
     _all?: true
   }
 
-  export type PaymentAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type PesananPembelianAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Filter which Payment to aggregate.
+     * Filter which PesananPembelian to aggregate.
      */
-    where?: PaymentWhereInput
+    where?: PesananPembelianWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of Payments to fetch.
+     * Determine the order of PesananPembelians to fetch.
      */
-    orderBy?: PaymentOrderByWithRelationInput | PaymentOrderByWithRelationInput[]
+    orderBy?: PesananPembelianOrderByWithRelationInput | PesananPembelianOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
      * Sets the start position
      */
-    cursor?: PaymentWhereUniqueInput
+    cursor?: PesananPembelianWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` Payments from the position of the cursor.
+     * Take `±n` PesananPembelians from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` Payments.
+     * Skip the first `n` PesananPembelians.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
-     * Count returned Payments
+     * Count returned PesananPembelians
     **/
-    _count?: true | PaymentCountAggregateInputType
+    _count?: true | PesananPembelianCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: PesananPembelianAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: PesananPembelianSumAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to find the minimum value
     **/
-    _min?: PaymentMinAggregateInputType
+    _min?: PesananPembelianMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to find the maximum value
     **/
-    _max?: PaymentMaxAggregateInputType
+    _max?: PesananPembelianMaxAggregateInputType
   }
 
-  export type GetPaymentAggregateType<T extends PaymentAggregateArgs> = {
-        [P in keyof T & keyof AggregatePayment]: P extends '_count' | 'count'
+  export type GetPesananPembelianAggregateType<T extends PesananPembelianAggregateArgs> = {
+        [P in keyof T & keyof AggregatePesananPembelian]: P extends '_count' | 'count'
       ? T[P] extends true
         ? number
-        : GetScalarType<T[P], AggregatePayment[P]>
-      : GetScalarType<T[P], AggregatePayment[P]>
+        : GetScalarType<T[P], AggregatePesananPembelian[P]>
+      : GetScalarType<T[P], AggregatePesananPembelian[P]>
   }
 
 
 
 
-  export type PaymentGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: PaymentWhereInput
-    orderBy?: PaymentOrderByWithAggregationInput | PaymentOrderByWithAggregationInput[]
-    by: PaymentScalarFieldEnum[] | PaymentScalarFieldEnum
-    having?: PaymentScalarWhereWithAggregatesInput
+  export type PesananPembelianGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PesananPembelianWhereInput
+    orderBy?: PesananPembelianOrderByWithAggregationInput | PesananPembelianOrderByWithAggregationInput[]
+    by: PesananPembelianScalarFieldEnum[] | PesananPembelianScalarFieldEnum
+    having?: PesananPembelianScalarWhereWithAggregatesInput
     take?: number
     skip?: number
-    _count?: PaymentCountAggregateInputType | true
-    _min?: PaymentMinAggregateInputType
-    _max?: PaymentMaxAggregateInputType
+    _count?: PesananPembelianCountAggregateInputType | true
+    _avg?: PesananPembelianAvgAggregateInputType
+    _sum?: PesananPembelianSumAggregateInputType
+    _min?: PesananPembelianMinAggregateInputType
+    _max?: PesananPembelianMaxAggregateInputType
   }
 
-  export type PaymentGroupByOutputType = {
+  export type PesananPembelianGroupByOutputType = {
     id: string
-    invoiceId: string
-    paid: boolean
-    paidDate: Date | null
-    createdAt: Date
-    _count: PaymentCountAggregateOutputType | null
-    _min: PaymentMinAggregateOutputType | null
-    _max: PaymentMaxAggregateOutputType | null
+    id_akun: string
+    id_supplier: string
+    id_permintaan_pembelian: string
+    invoice: string
+    nama_pesanan: string
+    total: number
+    tipe_pembayaran: $Enums.TipePembayaran
+    nominal_pembayaran: number
+    tanggal_jatuh_tempo: Date
+    created_at: Date
+    _count: PesananPembelianCountAggregateOutputType | null
+    _avg: PesananPembelianAvgAggregateOutputType | null
+    _sum: PesananPembelianSumAggregateOutputType | null
+    _min: PesananPembelianMinAggregateOutputType | null
+    _max: PesananPembelianMaxAggregateOutputType | null
   }
 
-  type GetPaymentGroupByPayload<T extends PaymentGroupByArgs> = Prisma.PrismaPromise<
+  type GetPesananPembelianGroupByPayload<T extends PesananPembelianGroupByArgs> = Prisma.PrismaPromise<
     Array<
-      PickEnumerable<PaymentGroupByOutputType, T['by']> &
+      PickEnumerable<PesananPembelianGroupByOutputType, T['by']> &
         {
-          [P in ((keyof T) & (keyof PaymentGroupByOutputType))]: P extends '_count'
+          [P in ((keyof T) & (keyof PesananPembelianGroupByOutputType))]: P extends '_count'
             ? T[P] extends boolean
               ? number
-              : GetScalarType<T[P], PaymentGroupByOutputType[P]>
-            : GetScalarType<T[P], PaymentGroupByOutputType[P]>
+              : GetScalarType<T[P], PesananPembelianGroupByOutputType[P]>
+            : GetScalarType<T[P], PesananPembelianGroupByOutputType[P]>
         }
       >
     >
 
 
-  export type PaymentSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type PesananPembelianSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    invoiceId?: boolean
-    paid?: boolean
-    paidDate?: boolean
-    createdAt?: boolean
-  }, ExtArgs["result"]["payment"]>
+    id_akun?: boolean
+    id_supplier?: boolean
+    id_permintaan_pembelian?: boolean
+    invoice?: boolean
+    nama_pesanan?: boolean
+    total?: boolean
+    tipe_pembayaran?: boolean
+    nominal_pembayaran?: boolean
+    tanggal_jatuh_tempo?: boolean
+    created_at?: boolean
+    akun?: boolean | AkunDefaultArgs<ExtArgs>
+    supplier?: boolean | SupplierDefaultArgs<ExtArgs>
+    permintaan_pembelian?: boolean | PermintaanPembelianDefaultArgs<ExtArgs>
+    penerimaan_barang?: boolean | PesananPembelian$penerimaan_barangArgs<ExtArgs>
+    pembayaran?: boolean | PesananPembelian$pembayaranArgs<ExtArgs>
+    jurnal?: boolean | PesananPembelian$jurnalArgs<ExtArgs>
+    buku_besar?: boolean | PesananPembelian$buku_besarArgs<ExtArgs>
+    _count?: boolean | PesananPembelianCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["pesananPembelian"]>
 
-  export type PaymentSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type PesananPembelianSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    invoiceId?: boolean
-    paid?: boolean
-    paidDate?: boolean
-    createdAt?: boolean
-  }, ExtArgs["result"]["payment"]>
+    id_akun?: boolean
+    id_supplier?: boolean
+    id_permintaan_pembelian?: boolean
+    invoice?: boolean
+    nama_pesanan?: boolean
+    total?: boolean
+    tipe_pembayaran?: boolean
+    nominal_pembayaran?: boolean
+    tanggal_jatuh_tempo?: boolean
+    created_at?: boolean
+    akun?: boolean | AkunDefaultArgs<ExtArgs>
+    supplier?: boolean | SupplierDefaultArgs<ExtArgs>
+    permintaan_pembelian?: boolean | PermintaanPembelianDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["pesananPembelian"]>
 
-  export type PaymentSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type PesananPembelianSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    invoiceId?: boolean
-    paid?: boolean
-    paidDate?: boolean
-    createdAt?: boolean
-  }, ExtArgs["result"]["payment"]>
+    id_akun?: boolean
+    id_supplier?: boolean
+    id_permintaan_pembelian?: boolean
+    invoice?: boolean
+    nama_pesanan?: boolean
+    total?: boolean
+    tipe_pembayaran?: boolean
+    nominal_pembayaran?: boolean
+    tanggal_jatuh_tempo?: boolean
+    created_at?: boolean
+    akun?: boolean | AkunDefaultArgs<ExtArgs>
+    supplier?: boolean | SupplierDefaultArgs<ExtArgs>
+    permintaan_pembelian?: boolean | PermintaanPembelianDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["pesananPembelian"]>
 
-  export type PaymentSelectScalar = {
+  export type PesananPembelianSelectScalar = {
     id?: boolean
-    invoiceId?: boolean
-    paid?: boolean
-    paidDate?: boolean
-    createdAt?: boolean
+    id_akun?: boolean
+    id_supplier?: boolean
+    id_permintaan_pembelian?: boolean
+    invoice?: boolean
+    nama_pesanan?: boolean
+    total?: boolean
+    tipe_pembayaran?: boolean
+    nominal_pembayaran?: boolean
+    tanggal_jatuh_tempo?: boolean
+    created_at?: boolean
   }
 
-  export type PaymentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "invoiceId" | "paid" | "paidDate" | "createdAt", ExtArgs["result"]["payment"]>
+  export type PesananPembelianOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "id_akun" | "id_supplier" | "id_permintaan_pembelian" | "invoice" | "nama_pesanan" | "total" | "tipe_pembayaran" | "nominal_pembayaran" | "tanggal_jatuh_tempo" | "created_at", ExtArgs["result"]["pesananPembelian"]>
+  export type PesananPembelianInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    akun?: boolean | AkunDefaultArgs<ExtArgs>
+    supplier?: boolean | SupplierDefaultArgs<ExtArgs>
+    permintaan_pembelian?: boolean | PermintaanPembelianDefaultArgs<ExtArgs>
+    penerimaan_barang?: boolean | PesananPembelian$penerimaan_barangArgs<ExtArgs>
+    pembayaran?: boolean | PesananPembelian$pembayaranArgs<ExtArgs>
+    jurnal?: boolean | PesananPembelian$jurnalArgs<ExtArgs>
+    buku_besar?: boolean | PesananPembelian$buku_besarArgs<ExtArgs>
+    _count?: boolean | PesananPembelianCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type PesananPembelianIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    akun?: boolean | AkunDefaultArgs<ExtArgs>
+    supplier?: boolean | SupplierDefaultArgs<ExtArgs>
+    permintaan_pembelian?: boolean | PermintaanPembelianDefaultArgs<ExtArgs>
+  }
+  export type PesananPembelianIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    akun?: boolean | AkunDefaultArgs<ExtArgs>
+    supplier?: boolean | SupplierDefaultArgs<ExtArgs>
+    permintaan_pembelian?: boolean | PermintaanPembelianDefaultArgs<ExtArgs>
+  }
 
-  export type $PaymentPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    name: "Payment"
-    objects: {}
+  export type $PesananPembelianPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "PesananPembelian"
+    objects: {
+      akun: Prisma.$AkunPayload<ExtArgs>
+      supplier: Prisma.$SupplierPayload<ExtArgs>
+      permintaan_pembelian: Prisma.$PermintaanPembelianPayload<ExtArgs>
+      penerimaan_barang: Prisma.$PenerimaanBarangPayload<ExtArgs>[]
+      pembayaran: Prisma.$PembayaranPayload<ExtArgs>[]
+      jurnal: Prisma.$JurnalPayload<ExtArgs>[]
+      buku_besar: Prisma.$BukuBesarPayload<ExtArgs>[]
+    }
     scalars: $Extensions.GetPayloadResult<{
       id: string
-      invoiceId: string
-      paid: boolean
-      paidDate: Date | null
-      createdAt: Date
-    }, ExtArgs["result"]["payment"]>
+      id_akun: string
+      id_supplier: string
+      id_permintaan_pembelian: string
+      invoice: string
+      nama_pesanan: string
+      total: number
+      tipe_pembayaran: $Enums.TipePembayaran
+      nominal_pembayaran: number
+      tanggal_jatuh_tempo: Date
+      created_at: Date
+    }, ExtArgs["result"]["pesananPembelian"]>
     composites: {}
   }
 
-  type PaymentGetPayload<S extends boolean | null | undefined | PaymentDefaultArgs> = $Result.GetResult<Prisma.$PaymentPayload, S>
+  type PesananPembelianGetPayload<S extends boolean | null | undefined | PesananPembelianDefaultArgs> = $Result.GetResult<Prisma.$PesananPembelianPayload, S>
 
-  type PaymentCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
-    Omit<PaymentFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
-      select?: PaymentCountAggregateInputType | true
+  type PesananPembelianCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<PesananPembelianFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: PesananPembelianCountAggregateInputType | true
     }
 
-  export interface PaymentDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
-    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Payment'], meta: { name: 'Payment' } }
+  export interface PesananPembelianDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PesananPembelian'], meta: { name: 'PesananPembelian' } }
     /**
-     * Find zero or one Payment that matches the filter.
-     * @param {PaymentFindUniqueArgs} args - Arguments to find a Payment
+     * Find zero or one PesananPembelian that matches the filter.
+     * @param {PesananPembelianFindUniqueArgs} args - Arguments to find a PesananPembelian
      * @example
-     * // Get one Payment
-     * const payment = await prisma.payment.findUnique({
+     * // Get one PesananPembelian
+     * const pesananPembelian = await prisma.pesananPembelian.findUnique({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findUnique<T extends PaymentFindUniqueArgs>(args: SelectSubset<T, PaymentFindUniqueArgs<ExtArgs>>): Prisma__PaymentClient<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    findUnique<T extends PesananPembelianFindUniqueArgs>(args: SelectSubset<T, PesananPembelianFindUniqueArgs<ExtArgs>>): Prisma__PesananPembelianClient<$Result.GetResult<Prisma.$PesananPembelianPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find one Payment that matches the filter or throw an error with `error.code='P2025'`
+     * Find one PesananPembelian that matches the filter or throw an error with `error.code='P2025'`
      * if no matches were found.
-     * @param {PaymentFindUniqueOrThrowArgs} args - Arguments to find a Payment
+     * @param {PesananPembelianFindUniqueOrThrowArgs} args - Arguments to find a PesananPembelian
      * @example
-     * // Get one Payment
-     * const payment = await prisma.payment.findUniqueOrThrow({
+     * // Get one PesananPembelian
+     * const pesananPembelian = await prisma.pesananPembelian.findUniqueOrThrow({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findUniqueOrThrow<T extends PaymentFindUniqueOrThrowArgs>(args: SelectSubset<T, PaymentFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PaymentClient<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    findUniqueOrThrow<T extends PesananPembelianFindUniqueOrThrowArgs>(args: SelectSubset<T, PesananPembelianFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PesananPembelianClient<$Result.GetResult<Prisma.$PesananPembelianPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find the first Payment that matches the filter.
+     * Find the first PesananPembelian that matches the filter.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {PaymentFindFirstArgs} args - Arguments to find a Payment
+     * @param {PesananPembelianFindFirstArgs} args - Arguments to find a PesananPembelian
      * @example
-     * // Get one Payment
-     * const payment = await prisma.payment.findFirst({
+     * // Get one PesananPembelian
+     * const pesananPembelian = await prisma.pesananPembelian.findFirst({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findFirst<T extends PaymentFindFirstArgs>(args?: SelectSubset<T, PaymentFindFirstArgs<ExtArgs>>): Prisma__PaymentClient<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    findFirst<T extends PesananPembelianFindFirstArgs>(args?: SelectSubset<T, PesananPembelianFindFirstArgs<ExtArgs>>): Prisma__PesananPembelianClient<$Result.GetResult<Prisma.$PesananPembelianPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find the first Payment that matches the filter or
+     * Find the first PesananPembelian that matches the filter or
      * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {PaymentFindFirstOrThrowArgs} args - Arguments to find a Payment
+     * @param {PesananPembelianFindFirstOrThrowArgs} args - Arguments to find a PesananPembelian
      * @example
-     * // Get one Payment
-     * const payment = await prisma.payment.findFirstOrThrow({
+     * // Get one PesananPembelian
+     * const pesananPembelian = await prisma.pesananPembelian.findFirstOrThrow({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findFirstOrThrow<T extends PaymentFindFirstOrThrowArgs>(args?: SelectSubset<T, PaymentFindFirstOrThrowArgs<ExtArgs>>): Prisma__PaymentClient<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    findFirstOrThrow<T extends PesananPembelianFindFirstOrThrowArgs>(args?: SelectSubset<T, PesananPembelianFindFirstOrThrowArgs<ExtArgs>>): Prisma__PesananPembelianClient<$Result.GetResult<Prisma.$PesananPembelianPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find zero or more Payments that matches the filter.
+     * Find zero or more PesananPembelians that matches the filter.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {PaymentFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @param {PesananPembelianFindManyArgs} args - Arguments to filter and select certain fields only.
      * @example
-     * // Get all Payments
-     * const payments = await prisma.payment.findMany()
+     * // Get all PesananPembelians
+     * const pesananPembelians = await prisma.pesananPembelian.findMany()
      * 
-     * // Get first 10 Payments
-     * const payments = await prisma.payment.findMany({ take: 10 })
+     * // Get first 10 PesananPembelians
+     * const pesananPembelians = await prisma.pesananPembelian.findMany({ take: 10 })
      * 
      * // Only select the `id`
-     * const paymentWithIdOnly = await prisma.payment.findMany({ select: { id: true } })
+     * const pesananPembelianWithIdOnly = await prisma.pesananPembelian.findMany({ select: { id: true } })
      * 
      */
-    findMany<T extends PaymentFindManyArgs>(args?: SelectSubset<T, PaymentFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+    findMany<T extends PesananPembelianFindManyArgs>(args?: SelectSubset<T, PesananPembelianFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PesananPembelianPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
     /**
-     * Create a Payment.
-     * @param {PaymentCreateArgs} args - Arguments to create a Payment.
+     * Create a PesananPembelian.
+     * @param {PesananPembelianCreateArgs} args - Arguments to create a PesananPembelian.
      * @example
-     * // Create one Payment
-     * const Payment = await prisma.payment.create({
+     * // Create one PesananPembelian
+     * const PesananPembelian = await prisma.pesananPembelian.create({
      *   data: {
-     *     // ... data to create a Payment
+     *     // ... data to create a PesananPembelian
      *   }
      * })
      * 
      */
-    create<T extends PaymentCreateArgs>(args: SelectSubset<T, PaymentCreateArgs<ExtArgs>>): Prisma__PaymentClient<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    create<T extends PesananPembelianCreateArgs>(args: SelectSubset<T, PesananPembelianCreateArgs<ExtArgs>>): Prisma__PesananPembelianClient<$Result.GetResult<Prisma.$PesananPembelianPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Create many Payments.
-     * @param {PaymentCreateManyArgs} args - Arguments to create many Payments.
+     * Create many PesananPembelians.
+     * @param {PesananPembelianCreateManyArgs} args - Arguments to create many PesananPembelians.
      * @example
-     * // Create many Payments
-     * const payment = await prisma.payment.createMany({
+     * // Create many PesananPembelians
+     * const pesananPembelian = await prisma.pesananPembelian.createMany({
      *   data: [
      *     // ... provide data here
      *   ]
      * })
      *     
      */
-    createMany<T extends PaymentCreateManyArgs>(args?: SelectSubset<T, PaymentCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    createMany<T extends PesananPembelianCreateManyArgs>(args?: SelectSubset<T, PesananPembelianCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Create many Payments and returns the data saved in the database.
-     * @param {PaymentCreateManyAndReturnArgs} args - Arguments to create many Payments.
+     * Create many PesananPembelians and returns the data saved in the database.
+     * @param {PesananPembelianCreateManyAndReturnArgs} args - Arguments to create many PesananPembelians.
      * @example
-     * // Create many Payments
-     * const payment = await prisma.payment.createManyAndReturn({
+     * // Create many PesananPembelians
+     * const pesananPembelian = await prisma.pesananPembelian.createManyAndReturn({
      *   data: [
      *     // ... provide data here
      *   ]
      * })
      * 
-     * // Create many Payments and only return the `id`
-     * const paymentWithIdOnly = await prisma.payment.createManyAndReturn({
+     * // Create many PesananPembelians and only return the `id`
+     * const pesananPembelianWithIdOnly = await prisma.pesananPembelian.createManyAndReturn({
      *   select: { id: true },
      *   data: [
      *     // ... provide data here
@@ -6750,28 +7975,28 @@ export namespace Prisma {
      * Read more here: https://pris.ly/d/null-undefined
      * 
      */
-    createManyAndReturn<T extends PaymentCreateManyAndReturnArgs>(args?: SelectSubset<T, PaymentCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+    createManyAndReturn<T extends PesananPembelianCreateManyAndReturnArgs>(args?: SelectSubset<T, PesananPembelianCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PesananPembelianPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
     /**
-     * Delete a Payment.
-     * @param {PaymentDeleteArgs} args - Arguments to delete one Payment.
+     * Delete a PesananPembelian.
+     * @param {PesananPembelianDeleteArgs} args - Arguments to delete one PesananPembelian.
      * @example
-     * // Delete one Payment
-     * const Payment = await prisma.payment.delete({
+     * // Delete one PesananPembelian
+     * const PesananPembelian = await prisma.pesananPembelian.delete({
      *   where: {
-     *     // ... filter to delete one Payment
+     *     // ... filter to delete one PesananPembelian
      *   }
      * })
      * 
      */
-    delete<T extends PaymentDeleteArgs>(args: SelectSubset<T, PaymentDeleteArgs<ExtArgs>>): Prisma__PaymentClient<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    delete<T extends PesananPembelianDeleteArgs>(args: SelectSubset<T, PesananPembelianDeleteArgs<ExtArgs>>): Prisma__PesananPembelianClient<$Result.GetResult<Prisma.$PesananPembelianPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Update one Payment.
-     * @param {PaymentUpdateArgs} args - Arguments to update one Payment.
+     * Update one PesananPembelian.
+     * @param {PesananPembelianUpdateArgs} args - Arguments to update one PesananPembelian.
      * @example
-     * // Update one Payment
-     * const payment = await prisma.payment.update({
+     * // Update one PesananPembelian
+     * const pesananPembelian = await prisma.pesananPembelian.update({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -6781,30 +8006,30 @@ export namespace Prisma {
      * })
      * 
      */
-    update<T extends PaymentUpdateArgs>(args: SelectSubset<T, PaymentUpdateArgs<ExtArgs>>): Prisma__PaymentClient<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    update<T extends PesananPembelianUpdateArgs>(args: SelectSubset<T, PesananPembelianUpdateArgs<ExtArgs>>): Prisma__PesananPembelianClient<$Result.GetResult<Prisma.$PesananPembelianPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Delete zero or more Payments.
-     * @param {PaymentDeleteManyArgs} args - Arguments to filter Payments to delete.
+     * Delete zero or more PesananPembelians.
+     * @param {PesananPembelianDeleteManyArgs} args - Arguments to filter PesananPembelians to delete.
      * @example
-     * // Delete a few Payments
-     * const { count } = await prisma.payment.deleteMany({
+     * // Delete a few PesananPembelians
+     * const { count } = await prisma.pesananPembelian.deleteMany({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      * 
      */
-    deleteMany<T extends PaymentDeleteManyArgs>(args?: SelectSubset<T, PaymentDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    deleteMany<T extends PesananPembelianDeleteManyArgs>(args?: SelectSubset<T, PesananPembelianDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Update zero or more Payments.
+     * Update zero or more PesananPembelians.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {PaymentUpdateManyArgs} args - Arguments to update one or more rows.
+     * @param {PesananPembelianUpdateManyArgs} args - Arguments to update one or more rows.
      * @example
-     * // Update many Payments
-     * const payment = await prisma.payment.updateMany({
+     * // Update many PesananPembelians
+     * const pesananPembelian = await prisma.pesananPembelian.updateMany({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -6814,14 +8039,14 @@ export namespace Prisma {
      * })
      * 
      */
-    updateMany<T extends PaymentUpdateManyArgs>(args: SelectSubset<T, PaymentUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    updateMany<T extends PesananPembelianUpdateManyArgs>(args: SelectSubset<T, PesananPembelianUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Update zero or more Payments and returns the data updated in the database.
-     * @param {PaymentUpdateManyAndReturnArgs} args - Arguments to update many Payments.
+     * Update zero or more PesananPembelians and returns the data updated in the database.
+     * @param {PesananPembelianUpdateManyAndReturnArgs} args - Arguments to update many PesananPembelians.
      * @example
-     * // Update many Payments
-     * const payment = await prisma.payment.updateManyAndReturn({
+     * // Update many PesananPembelians
+     * const pesananPembelian = await prisma.pesananPembelian.updateManyAndReturn({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -6830,8 +8055,8 @@ export namespace Prisma {
      *   ]
      * })
      * 
-     * // Update zero or more Payments and only return the `id`
-     * const paymentWithIdOnly = await prisma.payment.updateManyAndReturn({
+     * // Update zero or more PesananPembelians and only return the `id`
+     * const pesananPembelianWithIdOnly = await prisma.pesananPembelian.updateManyAndReturn({
      *   select: { id: true },
      *   where: {
      *     // ... provide filter here
@@ -6844,56 +8069,56 @@ export namespace Prisma {
      * Read more here: https://pris.ly/d/null-undefined
      * 
      */
-    updateManyAndReturn<T extends PaymentUpdateManyAndReturnArgs>(args: SelectSubset<T, PaymentUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+    updateManyAndReturn<T extends PesananPembelianUpdateManyAndReturnArgs>(args: SelectSubset<T, PesananPembelianUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PesananPembelianPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
     /**
-     * Create or update one Payment.
-     * @param {PaymentUpsertArgs} args - Arguments to update or create a Payment.
+     * Create or update one PesananPembelian.
+     * @param {PesananPembelianUpsertArgs} args - Arguments to update or create a PesananPembelian.
      * @example
-     * // Update or create a Payment
-     * const payment = await prisma.payment.upsert({
+     * // Update or create a PesananPembelian
+     * const pesananPembelian = await prisma.pesananPembelian.upsert({
      *   create: {
-     *     // ... data to create a Payment
+     *     // ... data to create a PesananPembelian
      *   },
      *   update: {
      *     // ... in case it already exists, update
      *   },
      *   where: {
-     *     // ... the filter for the Payment we want to update
+     *     // ... the filter for the PesananPembelian we want to update
      *   }
      * })
      */
-    upsert<T extends PaymentUpsertArgs>(args: SelectSubset<T, PaymentUpsertArgs<ExtArgs>>): Prisma__PaymentClient<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    upsert<T extends PesananPembelianUpsertArgs>(args: SelectSubset<T, PesananPembelianUpsertArgs<ExtArgs>>): Prisma__PesananPembelianClient<$Result.GetResult<Prisma.$PesananPembelianPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
 
     /**
-     * Count the number of Payments.
+     * Count the number of PesananPembelians.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {PaymentCountArgs} args - Arguments to filter Payments to count.
+     * @param {PesananPembelianCountArgs} args - Arguments to filter PesananPembelians to count.
      * @example
-     * // Count the number of Payments
-     * const count = await prisma.payment.count({
+     * // Count the number of PesananPembelians
+     * const count = await prisma.pesananPembelian.count({
      *   where: {
-     *     // ... the filter for the Payments we want to count
+     *     // ... the filter for the PesananPembelians we want to count
      *   }
      * })
     **/
-    count<T extends PaymentCountArgs>(
-      args?: Subset<T, PaymentCountArgs>,
+    count<T extends PesananPembelianCountArgs>(
+      args?: Subset<T, PesananPembelianCountArgs>,
     ): Prisma.PrismaPromise<
       T extends $Utils.Record<'select', any>
         ? T['select'] extends true
           ? number
-          : GetScalarType<T['select'], PaymentCountAggregateOutputType>
+          : GetScalarType<T['select'], PesananPembelianCountAggregateOutputType>
         : number
     >
 
     /**
-     * Allows you to perform aggregations operations on a Payment.
+     * Allows you to perform aggregations operations on a PesananPembelian.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {PaymentAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @param {PesananPembelianAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
      * @example
      * // Ordered by age ascending
      * // Where email contains prisma.io
@@ -6913,13 +8138,13 @@ export namespace Prisma {
      *   take: 10,
      * })
     **/
-    aggregate<T extends PaymentAggregateArgs>(args: Subset<T, PaymentAggregateArgs>): Prisma.PrismaPromise<GetPaymentAggregateType<T>>
+    aggregate<T extends PesananPembelianAggregateArgs>(args: Subset<T, PesananPembelianAggregateArgs>): Prisma.PrismaPromise<GetPesananPembelianAggregateType<T>>
 
     /**
-     * Group by Payment.
+     * Group by PesananPembelian.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {PaymentGroupByArgs} args - Group by arguments.
+     * @param {PesananPembelianGroupByArgs} args - Group by arguments.
      * @example
      * // Group by city, order by createdAt, get count
      * const result = await prisma.user.groupBy({
@@ -6934,14 +8159,14 @@ export namespace Prisma {
      * 
     **/
     groupBy<
-      T extends PaymentGroupByArgs,
+      T extends PesananPembelianGroupByArgs,
       HasSelectOrTake extends Or<
         Extends<'skip', Keys<T>>,
         Extends<'take', Keys<T>>
       >,
       OrderByArg extends True extends HasSelectOrTake
-        ? { orderBy: PaymentGroupByArgs['orderBy'] }
-        : { orderBy?: PaymentGroupByArgs['orderBy'] },
+        ? { orderBy: PesananPembelianGroupByArgs['orderBy'] }
+        : { orderBy?: PesananPembelianGroupByArgs['orderBy'] },
       OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
       ByFields extends MaybeTupleToUnion<T['by']>,
       ByValid extends Has<ByFields, OrderFields>,
@@ -6990,21 +8215,28 @@ export namespace Prisma {
             ? never
             : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
         }[OrderFields]
-    >(args: SubsetIntersection<T, PaymentGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPaymentGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+    >(args: SubsetIntersection<T, PesananPembelianGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPesananPembelianGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
   /**
-   * Fields of the Payment model
+   * Fields of the PesananPembelian model
    */
-  readonly fields: PaymentFieldRefs;
+  readonly fields: PesananPembelianFieldRefs;
   }
 
   /**
-   * The delegate class that acts as a "Promise-like" for Payment.
+   * The delegate class that acts as a "Promise-like" for PesananPembelian.
    * Why is this prefixed with `Prisma__`?
    * Because we want to prevent naming conflicts as mentioned in
    * https://github.com/prisma/prisma-client-js/issues/707
    */
-  export interface Prisma__PaymentClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+  export interface Prisma__PesananPembelianClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    akun<T extends AkunDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AkunDefaultArgs<ExtArgs>>): Prisma__AkunClient<$Result.GetResult<Prisma.$AkunPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    supplier<T extends SupplierDefaultArgs<ExtArgs> = {}>(args?: Subset<T, SupplierDefaultArgs<ExtArgs>>): Prisma__SupplierClient<$Result.GetResult<Prisma.$SupplierPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    permintaan_pembelian<T extends PermintaanPembelianDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PermintaanPembelianDefaultArgs<ExtArgs>>): Prisma__PermintaanPembelianClient<$Result.GetResult<Prisma.$PermintaanPembelianPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    penerimaan_barang<T extends PesananPembelian$penerimaan_barangArgs<ExtArgs> = {}>(args?: Subset<T, PesananPembelian$penerimaan_barangArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PenerimaanBarangPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    pembayaran<T extends PesananPembelian$pembayaranArgs<ExtArgs> = {}>(args?: Subset<T, PesananPembelian$pembayaranArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PembayaranPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    jurnal<T extends PesananPembelian$jurnalArgs<ExtArgs> = {}>(args?: Subset<T, PesananPembelian$jurnalArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$JurnalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    buku_besar<T extends PesananPembelian$buku_besarArgs<ExtArgs> = {}>(args?: Subset<T, PesananPembelian$buku_besarArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BukuBesarPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -7031,377 +8263,5082 @@ export namespace Prisma {
 
 
   /**
-   * Fields of the Payment model
+   * Fields of the PesananPembelian model
    */
-  interface PaymentFieldRefs {
-    readonly id: FieldRef<"Payment", 'String'>
-    readonly invoiceId: FieldRef<"Payment", 'String'>
-    readonly paid: FieldRef<"Payment", 'Boolean'>
-    readonly paidDate: FieldRef<"Payment", 'DateTime'>
-    readonly createdAt: FieldRef<"Payment", 'DateTime'>
+  interface PesananPembelianFieldRefs {
+    readonly id: FieldRef<"PesananPembelian", 'String'>
+    readonly id_akun: FieldRef<"PesananPembelian", 'String'>
+    readonly id_supplier: FieldRef<"PesananPembelian", 'String'>
+    readonly id_permintaan_pembelian: FieldRef<"PesananPembelian", 'String'>
+    readonly invoice: FieldRef<"PesananPembelian", 'String'>
+    readonly nama_pesanan: FieldRef<"PesananPembelian", 'String'>
+    readonly total: FieldRef<"PesananPembelian", 'Int'>
+    readonly tipe_pembayaran: FieldRef<"PesananPembelian", 'TipePembayaran'>
+    readonly nominal_pembayaran: FieldRef<"PesananPembelian", 'Int'>
+    readonly tanggal_jatuh_tempo: FieldRef<"PesananPembelian", 'DateTime'>
+    readonly created_at: FieldRef<"PesananPembelian", 'DateTime'>
   }
     
 
   // Custom InputTypes
   /**
-   * Payment findUnique
+   * PesananPembelian findUnique
    */
-  export type PaymentFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type PesananPembelianFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Payment
+     * Select specific fields to fetch from the PesananPembelian
      */
-    select?: PaymentSelect<ExtArgs> | null
+    select?: PesananPembelianSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Payment
+     * Omit specific fields from the PesananPembelian
      */
-    omit?: PaymentOmit<ExtArgs> | null
+    omit?: PesananPembelianOmit<ExtArgs> | null
     /**
-     * Filter, which Payment to fetch.
+     * Choose, which related nodes to fetch as well
      */
-    where: PaymentWhereUniqueInput
+    include?: PesananPembelianInclude<ExtArgs> | null
+    /**
+     * Filter, which PesananPembelian to fetch.
+     */
+    where: PesananPembelianWhereUniqueInput
   }
 
   /**
-   * Payment findUniqueOrThrow
+   * PesananPembelian findUniqueOrThrow
    */
-  export type PaymentFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type PesananPembelianFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Payment
+     * Select specific fields to fetch from the PesananPembelian
      */
-    select?: PaymentSelect<ExtArgs> | null
+    select?: PesananPembelianSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Payment
+     * Omit specific fields from the PesananPembelian
      */
-    omit?: PaymentOmit<ExtArgs> | null
+    omit?: PesananPembelianOmit<ExtArgs> | null
     /**
-     * Filter, which Payment to fetch.
+     * Choose, which related nodes to fetch as well
      */
-    where: PaymentWhereUniqueInput
+    include?: PesananPembelianInclude<ExtArgs> | null
+    /**
+     * Filter, which PesananPembelian to fetch.
+     */
+    where: PesananPembelianWhereUniqueInput
   }
 
   /**
-   * Payment findFirst
+   * PesananPembelian findFirst
    */
-  export type PaymentFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type PesananPembelianFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Payment
+     * Select specific fields to fetch from the PesananPembelian
      */
-    select?: PaymentSelect<ExtArgs> | null
+    select?: PesananPembelianSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Payment
+     * Omit specific fields from the PesananPembelian
      */
-    omit?: PaymentOmit<ExtArgs> | null
+    omit?: PesananPembelianOmit<ExtArgs> | null
     /**
-     * Filter, which Payment to fetch.
+     * Choose, which related nodes to fetch as well
      */
-    where?: PaymentWhereInput
+    include?: PesananPembelianInclude<ExtArgs> | null
+    /**
+     * Filter, which PesananPembelian to fetch.
+     */
+    where?: PesananPembelianWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of Payments to fetch.
+     * Determine the order of PesananPembelians to fetch.
      */
-    orderBy?: PaymentOrderByWithRelationInput | PaymentOrderByWithRelationInput[]
+    orderBy?: PesananPembelianOrderByWithRelationInput | PesananPembelianOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for searching for Payments.
+     * Sets the position for searching for PesananPembelians.
      */
-    cursor?: PaymentWhereUniqueInput
+    cursor?: PesananPembelianWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` Payments from the position of the cursor.
+     * Take `±n` PesananPembelians from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` Payments.
+     * Skip the first `n` PesananPembelians.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      * 
-     * Filter by unique combinations of Payments.
+     * Filter by unique combinations of PesananPembelians.
      */
-    distinct?: PaymentScalarFieldEnum | PaymentScalarFieldEnum[]
+    distinct?: PesananPembelianScalarFieldEnum | PesananPembelianScalarFieldEnum[]
   }
 
   /**
-   * Payment findFirstOrThrow
+   * PesananPembelian findFirstOrThrow
    */
-  export type PaymentFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type PesananPembelianFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Payment
+     * Select specific fields to fetch from the PesananPembelian
      */
-    select?: PaymentSelect<ExtArgs> | null
+    select?: PesananPembelianSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Payment
+     * Omit specific fields from the PesananPembelian
      */
-    omit?: PaymentOmit<ExtArgs> | null
+    omit?: PesananPembelianOmit<ExtArgs> | null
     /**
-     * Filter, which Payment to fetch.
+     * Choose, which related nodes to fetch as well
      */
-    where?: PaymentWhereInput
+    include?: PesananPembelianInclude<ExtArgs> | null
+    /**
+     * Filter, which PesananPembelian to fetch.
+     */
+    where?: PesananPembelianWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of Payments to fetch.
+     * Determine the order of PesananPembelians to fetch.
      */
-    orderBy?: PaymentOrderByWithRelationInput | PaymentOrderByWithRelationInput[]
+    orderBy?: PesananPembelianOrderByWithRelationInput | PesananPembelianOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for searching for Payments.
+     * Sets the position for searching for PesananPembelians.
      */
-    cursor?: PaymentWhereUniqueInput
+    cursor?: PesananPembelianWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` Payments from the position of the cursor.
+     * Take `±n` PesananPembelians from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` Payments.
+     * Skip the first `n` PesananPembelians.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      * 
-     * Filter by unique combinations of Payments.
+     * Filter by unique combinations of PesananPembelians.
      */
-    distinct?: PaymentScalarFieldEnum | PaymentScalarFieldEnum[]
+    distinct?: PesananPembelianScalarFieldEnum | PesananPembelianScalarFieldEnum[]
   }
 
   /**
-   * Payment findMany
+   * PesananPembelian findMany
    */
-  export type PaymentFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type PesananPembelianFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Payment
+     * Select specific fields to fetch from the PesananPembelian
      */
-    select?: PaymentSelect<ExtArgs> | null
+    select?: PesananPembelianSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Payment
+     * Omit specific fields from the PesananPembelian
      */
-    omit?: PaymentOmit<ExtArgs> | null
+    omit?: PesananPembelianOmit<ExtArgs> | null
     /**
-     * Filter, which Payments to fetch.
+     * Choose, which related nodes to fetch as well
      */
-    where?: PaymentWhereInput
+    include?: PesananPembelianInclude<ExtArgs> | null
+    /**
+     * Filter, which PesananPembelians to fetch.
+     */
+    where?: PesananPembelianWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of Payments to fetch.
+     * Determine the order of PesananPembelians to fetch.
      */
-    orderBy?: PaymentOrderByWithRelationInput | PaymentOrderByWithRelationInput[]
+    orderBy?: PesananPembelianOrderByWithRelationInput | PesananPembelianOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for listing Payments.
+     * Sets the position for listing PesananPembelians.
      */
-    cursor?: PaymentWhereUniqueInput
+    cursor?: PesananPembelianWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` Payments from the position of the cursor.
+     * Take `±n` PesananPembelians from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` Payments.
+     * Skip the first `n` PesananPembelians.
      */
     skip?: number
-    distinct?: PaymentScalarFieldEnum | PaymentScalarFieldEnum[]
+    distinct?: PesananPembelianScalarFieldEnum | PesananPembelianScalarFieldEnum[]
   }
 
   /**
-   * Payment create
+   * PesananPembelian create
    */
-  export type PaymentCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type PesananPembelianCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Payment
+     * Select specific fields to fetch from the PesananPembelian
      */
-    select?: PaymentSelect<ExtArgs> | null
+    select?: PesananPembelianSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Payment
+     * Omit specific fields from the PesananPembelian
      */
-    omit?: PaymentOmit<ExtArgs> | null
+    omit?: PesananPembelianOmit<ExtArgs> | null
     /**
-     * The data needed to create a Payment.
+     * Choose, which related nodes to fetch as well
      */
-    data: XOR<PaymentCreateInput, PaymentUncheckedCreateInput>
+    include?: PesananPembelianInclude<ExtArgs> | null
+    /**
+     * The data needed to create a PesananPembelian.
+     */
+    data: XOR<PesananPembelianCreateInput, PesananPembelianUncheckedCreateInput>
   }
 
   /**
-   * Payment createMany
+   * PesananPembelian createMany
    */
-  export type PaymentCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type PesananPembelianCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * The data used to create many Payments.
+     * The data used to create many PesananPembelians.
      */
-    data: PaymentCreateManyInput | PaymentCreateManyInput[]
+    data: PesananPembelianCreateManyInput | PesananPembelianCreateManyInput[]
     skipDuplicates?: boolean
   }
 
   /**
-   * Payment createManyAndReturn
+   * PesananPembelian createManyAndReturn
    */
-  export type PaymentCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type PesananPembelianCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Payment
+     * Select specific fields to fetch from the PesananPembelian
      */
-    select?: PaymentSelectCreateManyAndReturn<ExtArgs> | null
+    select?: PesananPembelianSelectCreateManyAndReturn<ExtArgs> | null
     /**
-     * Omit specific fields from the Payment
+     * Omit specific fields from the PesananPembelian
      */
-    omit?: PaymentOmit<ExtArgs> | null
+    omit?: PesananPembelianOmit<ExtArgs> | null
     /**
-     * The data used to create many Payments.
+     * The data used to create many PesananPembelians.
      */
-    data: PaymentCreateManyInput | PaymentCreateManyInput[]
+    data: PesananPembelianCreateManyInput | PesananPembelianCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PesananPembelianIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * PesananPembelian update
+   */
+  export type PesananPembelianUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PesananPembelian
+     */
+    select?: PesananPembelianSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PesananPembelian
+     */
+    omit?: PesananPembelianOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PesananPembelianInclude<ExtArgs> | null
+    /**
+     * The data needed to update a PesananPembelian.
+     */
+    data: XOR<PesananPembelianUpdateInput, PesananPembelianUncheckedUpdateInput>
+    /**
+     * Choose, which PesananPembelian to update.
+     */
+    where: PesananPembelianWhereUniqueInput
+  }
+
+  /**
+   * PesananPembelian updateMany
+   */
+  export type PesananPembelianUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update PesananPembelians.
+     */
+    data: XOR<PesananPembelianUpdateManyMutationInput, PesananPembelianUncheckedUpdateManyInput>
+    /**
+     * Filter which PesananPembelians to update
+     */
+    where?: PesananPembelianWhereInput
+    /**
+     * Limit how many PesananPembelians to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * PesananPembelian updateManyAndReturn
+   */
+  export type PesananPembelianUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PesananPembelian
+     */
+    select?: PesananPembelianSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the PesananPembelian
+     */
+    omit?: PesananPembelianOmit<ExtArgs> | null
+    /**
+     * The data used to update PesananPembelians.
+     */
+    data: XOR<PesananPembelianUpdateManyMutationInput, PesananPembelianUncheckedUpdateManyInput>
+    /**
+     * Filter which PesananPembelians to update
+     */
+    where?: PesananPembelianWhereInput
+    /**
+     * Limit how many PesananPembelians to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PesananPembelianIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * PesananPembelian upsert
+   */
+  export type PesananPembelianUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PesananPembelian
+     */
+    select?: PesananPembelianSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PesananPembelian
+     */
+    omit?: PesananPembelianOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PesananPembelianInclude<ExtArgs> | null
+    /**
+     * The filter to search for the PesananPembelian to update in case it exists.
+     */
+    where: PesananPembelianWhereUniqueInput
+    /**
+     * In case the PesananPembelian found by the `where` argument doesn't exist, create a new PesananPembelian with this data.
+     */
+    create: XOR<PesananPembelianCreateInput, PesananPembelianUncheckedCreateInput>
+    /**
+     * In case the PesananPembelian was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PesananPembelianUpdateInput, PesananPembelianUncheckedUpdateInput>
+  }
+
+  /**
+   * PesananPembelian delete
+   */
+  export type PesananPembelianDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PesananPembelian
+     */
+    select?: PesananPembelianSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PesananPembelian
+     */
+    omit?: PesananPembelianOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PesananPembelianInclude<ExtArgs> | null
+    /**
+     * Filter which PesananPembelian to delete.
+     */
+    where: PesananPembelianWhereUniqueInput
+  }
+
+  /**
+   * PesananPembelian deleteMany
+   */
+  export type PesananPembelianDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PesananPembelians to delete
+     */
+    where?: PesananPembelianWhereInput
+    /**
+     * Limit how many PesananPembelians to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * PesananPembelian.penerimaan_barang
+   */
+  export type PesananPembelian$penerimaan_barangArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PenerimaanBarang
+     */
+    select?: PenerimaanBarangSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PenerimaanBarang
+     */
+    omit?: PenerimaanBarangOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PenerimaanBarangInclude<ExtArgs> | null
+    where?: PenerimaanBarangWhereInput
+    orderBy?: PenerimaanBarangOrderByWithRelationInput | PenerimaanBarangOrderByWithRelationInput[]
+    cursor?: PenerimaanBarangWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PenerimaanBarangScalarFieldEnum | PenerimaanBarangScalarFieldEnum[]
+  }
+
+  /**
+   * PesananPembelian.pembayaran
+   */
+  export type PesananPembelian$pembayaranArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Pembayaran
+     */
+    select?: PembayaranSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Pembayaran
+     */
+    omit?: PembayaranOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PembayaranInclude<ExtArgs> | null
+    where?: PembayaranWhereInput
+    orderBy?: PembayaranOrderByWithRelationInput | PembayaranOrderByWithRelationInput[]
+    cursor?: PembayaranWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PembayaranScalarFieldEnum | PembayaranScalarFieldEnum[]
+  }
+
+  /**
+   * PesananPembelian.jurnal
+   */
+  export type PesananPembelian$jurnalArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Jurnal
+     */
+    select?: JurnalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Jurnal
+     */
+    omit?: JurnalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JurnalInclude<ExtArgs> | null
+    where?: JurnalWhereInput
+    orderBy?: JurnalOrderByWithRelationInput | JurnalOrderByWithRelationInput[]
+    cursor?: JurnalWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: JurnalScalarFieldEnum | JurnalScalarFieldEnum[]
+  }
+
+  /**
+   * PesananPembelian.buku_besar
+   */
+  export type PesananPembelian$buku_besarArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BukuBesar
+     */
+    select?: BukuBesarSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BukuBesar
+     */
+    omit?: BukuBesarOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BukuBesarInclude<ExtArgs> | null
+    where?: BukuBesarWhereInput
+    orderBy?: BukuBesarOrderByWithRelationInput | BukuBesarOrderByWithRelationInput[]
+    cursor?: BukuBesarWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: BukuBesarScalarFieldEnum | BukuBesarScalarFieldEnum[]
+  }
+
+  /**
+   * PesananPembelian without action
+   */
+  export type PesananPembelianDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PesananPembelian
+     */
+    select?: PesananPembelianSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PesananPembelian
+     */
+    omit?: PesananPembelianOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PesananPembelianInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model PenerimaanBarang
+   */
+
+  export type AggregatePenerimaanBarang = {
+    _count: PenerimaanBarangCountAggregateOutputType | null
+    _avg: PenerimaanBarangAvgAggregateOutputType | null
+    _sum: PenerimaanBarangSumAggregateOutputType | null
+    _min: PenerimaanBarangMinAggregateOutputType | null
+    _max: PenerimaanBarangMaxAggregateOutputType | null
+  }
+
+  export type PenerimaanBarangAvgAggregateOutputType = {
+    kuantitas: number | null
+  }
+
+  export type PenerimaanBarangSumAggregateOutputType = {
+    kuantitas: number | null
+  }
+
+  export type PenerimaanBarangMinAggregateOutputType = {
+    id: string | null
+    id_pesanan_pembelian: string | null
+    tanggal_penerimaan: Date | null
+    invoice_no: string | null
+    nama_produk: string | null
+    kuantitas: number | null
+    status_pembayaran: $Enums.TipePembayaran | null
+    created_at: Date | null
+  }
+
+  export type PenerimaanBarangMaxAggregateOutputType = {
+    id: string | null
+    id_pesanan_pembelian: string | null
+    tanggal_penerimaan: Date | null
+    invoice_no: string | null
+    nama_produk: string | null
+    kuantitas: number | null
+    status_pembayaran: $Enums.TipePembayaran | null
+    created_at: Date | null
+  }
+
+  export type PenerimaanBarangCountAggregateOutputType = {
+    id: number
+    id_pesanan_pembelian: number
+    tanggal_penerimaan: number
+    invoice_no: number
+    nama_produk: number
+    kuantitas: number
+    status_pembayaran: number
+    created_at: number
+    _all: number
+  }
+
+
+  export type PenerimaanBarangAvgAggregateInputType = {
+    kuantitas?: true
+  }
+
+  export type PenerimaanBarangSumAggregateInputType = {
+    kuantitas?: true
+  }
+
+  export type PenerimaanBarangMinAggregateInputType = {
+    id?: true
+    id_pesanan_pembelian?: true
+    tanggal_penerimaan?: true
+    invoice_no?: true
+    nama_produk?: true
+    kuantitas?: true
+    status_pembayaran?: true
+    created_at?: true
+  }
+
+  export type PenerimaanBarangMaxAggregateInputType = {
+    id?: true
+    id_pesanan_pembelian?: true
+    tanggal_penerimaan?: true
+    invoice_no?: true
+    nama_produk?: true
+    kuantitas?: true
+    status_pembayaran?: true
+    created_at?: true
+  }
+
+  export type PenerimaanBarangCountAggregateInputType = {
+    id?: true
+    id_pesanan_pembelian?: true
+    tanggal_penerimaan?: true
+    invoice_no?: true
+    nama_produk?: true
+    kuantitas?: true
+    status_pembayaran?: true
+    created_at?: true
+    _all?: true
+  }
+
+  export type PenerimaanBarangAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PenerimaanBarang to aggregate.
+     */
+    where?: PenerimaanBarangWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PenerimaanBarangs to fetch.
+     */
+    orderBy?: PenerimaanBarangOrderByWithRelationInput | PenerimaanBarangOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PenerimaanBarangWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PenerimaanBarangs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PenerimaanBarangs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned PenerimaanBarangs
+    **/
+    _count?: true | PenerimaanBarangCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: PenerimaanBarangAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: PenerimaanBarangSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PenerimaanBarangMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PenerimaanBarangMaxAggregateInputType
+  }
+
+  export type GetPenerimaanBarangAggregateType<T extends PenerimaanBarangAggregateArgs> = {
+        [P in keyof T & keyof AggregatePenerimaanBarang]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePenerimaanBarang[P]>
+      : GetScalarType<T[P], AggregatePenerimaanBarang[P]>
+  }
+
+
+
+
+  export type PenerimaanBarangGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PenerimaanBarangWhereInput
+    orderBy?: PenerimaanBarangOrderByWithAggregationInput | PenerimaanBarangOrderByWithAggregationInput[]
+    by: PenerimaanBarangScalarFieldEnum[] | PenerimaanBarangScalarFieldEnum
+    having?: PenerimaanBarangScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PenerimaanBarangCountAggregateInputType | true
+    _avg?: PenerimaanBarangAvgAggregateInputType
+    _sum?: PenerimaanBarangSumAggregateInputType
+    _min?: PenerimaanBarangMinAggregateInputType
+    _max?: PenerimaanBarangMaxAggregateInputType
+  }
+
+  export type PenerimaanBarangGroupByOutputType = {
+    id: string
+    id_pesanan_pembelian: string
+    tanggal_penerimaan: Date
+    invoice_no: string
+    nama_produk: string
+    kuantitas: number
+    status_pembayaran: $Enums.TipePembayaran
+    created_at: Date
+    _count: PenerimaanBarangCountAggregateOutputType | null
+    _avg: PenerimaanBarangAvgAggregateOutputType | null
+    _sum: PenerimaanBarangSumAggregateOutputType | null
+    _min: PenerimaanBarangMinAggregateOutputType | null
+    _max: PenerimaanBarangMaxAggregateOutputType | null
+  }
+
+  type GetPenerimaanBarangGroupByPayload<T extends PenerimaanBarangGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PenerimaanBarangGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PenerimaanBarangGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PenerimaanBarangGroupByOutputType[P]>
+            : GetScalarType<T[P], PenerimaanBarangGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PenerimaanBarangSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    id_pesanan_pembelian?: boolean
+    tanggal_penerimaan?: boolean
+    invoice_no?: boolean
+    nama_produk?: boolean
+    kuantitas?: boolean
+    status_pembayaran?: boolean
+    created_at?: boolean
+    pesanan_pembelian?: boolean | PesananPembelianDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["penerimaanBarang"]>
+
+  export type PenerimaanBarangSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    id_pesanan_pembelian?: boolean
+    tanggal_penerimaan?: boolean
+    invoice_no?: boolean
+    nama_produk?: boolean
+    kuantitas?: boolean
+    status_pembayaran?: boolean
+    created_at?: boolean
+    pesanan_pembelian?: boolean | PesananPembelianDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["penerimaanBarang"]>
+
+  export type PenerimaanBarangSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    id_pesanan_pembelian?: boolean
+    tanggal_penerimaan?: boolean
+    invoice_no?: boolean
+    nama_produk?: boolean
+    kuantitas?: boolean
+    status_pembayaran?: boolean
+    created_at?: boolean
+    pesanan_pembelian?: boolean | PesananPembelianDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["penerimaanBarang"]>
+
+  export type PenerimaanBarangSelectScalar = {
+    id?: boolean
+    id_pesanan_pembelian?: boolean
+    tanggal_penerimaan?: boolean
+    invoice_no?: boolean
+    nama_produk?: boolean
+    kuantitas?: boolean
+    status_pembayaran?: boolean
+    created_at?: boolean
+  }
+
+  export type PenerimaanBarangOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "id_pesanan_pembelian" | "tanggal_penerimaan" | "invoice_no" | "nama_produk" | "kuantitas" | "status_pembayaran" | "created_at", ExtArgs["result"]["penerimaanBarang"]>
+  export type PenerimaanBarangInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    pesanan_pembelian?: boolean | PesananPembelianDefaultArgs<ExtArgs>
+  }
+  export type PenerimaanBarangIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    pesanan_pembelian?: boolean | PesananPembelianDefaultArgs<ExtArgs>
+  }
+  export type PenerimaanBarangIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    pesanan_pembelian?: boolean | PesananPembelianDefaultArgs<ExtArgs>
+  }
+
+  export type $PenerimaanBarangPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "PenerimaanBarang"
+    objects: {
+      pesanan_pembelian: Prisma.$PesananPembelianPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      id_pesanan_pembelian: string
+      tanggal_penerimaan: Date
+      invoice_no: string
+      nama_produk: string
+      kuantitas: number
+      status_pembayaran: $Enums.TipePembayaran
+      created_at: Date
+    }, ExtArgs["result"]["penerimaanBarang"]>
+    composites: {}
+  }
+
+  type PenerimaanBarangGetPayload<S extends boolean | null | undefined | PenerimaanBarangDefaultArgs> = $Result.GetResult<Prisma.$PenerimaanBarangPayload, S>
+
+  type PenerimaanBarangCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<PenerimaanBarangFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: PenerimaanBarangCountAggregateInputType | true
+    }
+
+  export interface PenerimaanBarangDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PenerimaanBarang'], meta: { name: 'PenerimaanBarang' } }
+    /**
+     * Find zero or one PenerimaanBarang that matches the filter.
+     * @param {PenerimaanBarangFindUniqueArgs} args - Arguments to find a PenerimaanBarang
+     * @example
+     * // Get one PenerimaanBarang
+     * const penerimaanBarang = await prisma.penerimaanBarang.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PenerimaanBarangFindUniqueArgs>(args: SelectSubset<T, PenerimaanBarangFindUniqueArgs<ExtArgs>>): Prisma__PenerimaanBarangClient<$Result.GetResult<Prisma.$PenerimaanBarangPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one PenerimaanBarang that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {PenerimaanBarangFindUniqueOrThrowArgs} args - Arguments to find a PenerimaanBarang
+     * @example
+     * // Get one PenerimaanBarang
+     * const penerimaanBarang = await prisma.penerimaanBarang.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PenerimaanBarangFindUniqueOrThrowArgs>(args: SelectSubset<T, PenerimaanBarangFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PenerimaanBarangClient<$Result.GetResult<Prisma.$PenerimaanBarangPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PenerimaanBarang that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PenerimaanBarangFindFirstArgs} args - Arguments to find a PenerimaanBarang
+     * @example
+     * // Get one PenerimaanBarang
+     * const penerimaanBarang = await prisma.penerimaanBarang.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PenerimaanBarangFindFirstArgs>(args?: SelectSubset<T, PenerimaanBarangFindFirstArgs<ExtArgs>>): Prisma__PenerimaanBarangClient<$Result.GetResult<Prisma.$PenerimaanBarangPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PenerimaanBarang that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PenerimaanBarangFindFirstOrThrowArgs} args - Arguments to find a PenerimaanBarang
+     * @example
+     * // Get one PenerimaanBarang
+     * const penerimaanBarang = await prisma.penerimaanBarang.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PenerimaanBarangFindFirstOrThrowArgs>(args?: SelectSubset<T, PenerimaanBarangFindFirstOrThrowArgs<ExtArgs>>): Prisma__PenerimaanBarangClient<$Result.GetResult<Prisma.$PenerimaanBarangPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more PenerimaanBarangs that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PenerimaanBarangFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all PenerimaanBarangs
+     * const penerimaanBarangs = await prisma.penerimaanBarang.findMany()
+     * 
+     * // Get first 10 PenerimaanBarangs
+     * const penerimaanBarangs = await prisma.penerimaanBarang.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const penerimaanBarangWithIdOnly = await prisma.penerimaanBarang.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PenerimaanBarangFindManyArgs>(args?: SelectSubset<T, PenerimaanBarangFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PenerimaanBarangPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a PenerimaanBarang.
+     * @param {PenerimaanBarangCreateArgs} args - Arguments to create a PenerimaanBarang.
+     * @example
+     * // Create one PenerimaanBarang
+     * const PenerimaanBarang = await prisma.penerimaanBarang.create({
+     *   data: {
+     *     // ... data to create a PenerimaanBarang
+     *   }
+     * })
+     * 
+     */
+    create<T extends PenerimaanBarangCreateArgs>(args: SelectSubset<T, PenerimaanBarangCreateArgs<ExtArgs>>): Prisma__PenerimaanBarangClient<$Result.GetResult<Prisma.$PenerimaanBarangPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many PenerimaanBarangs.
+     * @param {PenerimaanBarangCreateManyArgs} args - Arguments to create many PenerimaanBarangs.
+     * @example
+     * // Create many PenerimaanBarangs
+     * const penerimaanBarang = await prisma.penerimaanBarang.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PenerimaanBarangCreateManyArgs>(args?: SelectSubset<T, PenerimaanBarangCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many PenerimaanBarangs and returns the data saved in the database.
+     * @param {PenerimaanBarangCreateManyAndReturnArgs} args - Arguments to create many PenerimaanBarangs.
+     * @example
+     * // Create many PenerimaanBarangs
+     * const penerimaanBarang = await prisma.penerimaanBarang.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many PenerimaanBarangs and only return the `id`
+     * const penerimaanBarangWithIdOnly = await prisma.penerimaanBarang.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends PenerimaanBarangCreateManyAndReturnArgs>(args?: SelectSubset<T, PenerimaanBarangCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PenerimaanBarangPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a PenerimaanBarang.
+     * @param {PenerimaanBarangDeleteArgs} args - Arguments to delete one PenerimaanBarang.
+     * @example
+     * // Delete one PenerimaanBarang
+     * const PenerimaanBarang = await prisma.penerimaanBarang.delete({
+     *   where: {
+     *     // ... filter to delete one PenerimaanBarang
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PenerimaanBarangDeleteArgs>(args: SelectSubset<T, PenerimaanBarangDeleteArgs<ExtArgs>>): Prisma__PenerimaanBarangClient<$Result.GetResult<Prisma.$PenerimaanBarangPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one PenerimaanBarang.
+     * @param {PenerimaanBarangUpdateArgs} args - Arguments to update one PenerimaanBarang.
+     * @example
+     * // Update one PenerimaanBarang
+     * const penerimaanBarang = await prisma.penerimaanBarang.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PenerimaanBarangUpdateArgs>(args: SelectSubset<T, PenerimaanBarangUpdateArgs<ExtArgs>>): Prisma__PenerimaanBarangClient<$Result.GetResult<Prisma.$PenerimaanBarangPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more PenerimaanBarangs.
+     * @param {PenerimaanBarangDeleteManyArgs} args - Arguments to filter PenerimaanBarangs to delete.
+     * @example
+     * // Delete a few PenerimaanBarangs
+     * const { count } = await prisma.penerimaanBarang.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PenerimaanBarangDeleteManyArgs>(args?: SelectSubset<T, PenerimaanBarangDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PenerimaanBarangs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PenerimaanBarangUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many PenerimaanBarangs
+     * const penerimaanBarang = await prisma.penerimaanBarang.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PenerimaanBarangUpdateManyArgs>(args: SelectSubset<T, PenerimaanBarangUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PenerimaanBarangs and returns the data updated in the database.
+     * @param {PenerimaanBarangUpdateManyAndReturnArgs} args - Arguments to update many PenerimaanBarangs.
+     * @example
+     * // Update many PenerimaanBarangs
+     * const penerimaanBarang = await prisma.penerimaanBarang.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more PenerimaanBarangs and only return the `id`
+     * const penerimaanBarangWithIdOnly = await prisma.penerimaanBarang.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends PenerimaanBarangUpdateManyAndReturnArgs>(args: SelectSubset<T, PenerimaanBarangUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PenerimaanBarangPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one PenerimaanBarang.
+     * @param {PenerimaanBarangUpsertArgs} args - Arguments to update or create a PenerimaanBarang.
+     * @example
+     * // Update or create a PenerimaanBarang
+     * const penerimaanBarang = await prisma.penerimaanBarang.upsert({
+     *   create: {
+     *     // ... data to create a PenerimaanBarang
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the PenerimaanBarang we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PenerimaanBarangUpsertArgs>(args: SelectSubset<T, PenerimaanBarangUpsertArgs<ExtArgs>>): Prisma__PenerimaanBarangClient<$Result.GetResult<Prisma.$PenerimaanBarangPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of PenerimaanBarangs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PenerimaanBarangCountArgs} args - Arguments to filter PenerimaanBarangs to count.
+     * @example
+     * // Count the number of PenerimaanBarangs
+     * const count = await prisma.penerimaanBarang.count({
+     *   where: {
+     *     // ... the filter for the PenerimaanBarangs we want to count
+     *   }
+     * })
+    **/
+    count<T extends PenerimaanBarangCountArgs>(
+      args?: Subset<T, PenerimaanBarangCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PenerimaanBarangCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a PenerimaanBarang.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PenerimaanBarangAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PenerimaanBarangAggregateArgs>(args: Subset<T, PenerimaanBarangAggregateArgs>): Prisma.PrismaPromise<GetPenerimaanBarangAggregateType<T>>
+
+    /**
+     * Group by PenerimaanBarang.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PenerimaanBarangGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PenerimaanBarangGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PenerimaanBarangGroupByArgs['orderBy'] }
+        : { orderBy?: PenerimaanBarangGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PenerimaanBarangGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPenerimaanBarangGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the PenerimaanBarang model
+   */
+  readonly fields: PenerimaanBarangFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for PenerimaanBarang.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PenerimaanBarangClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    pesanan_pembelian<T extends PesananPembelianDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PesananPembelianDefaultArgs<ExtArgs>>): Prisma__PesananPembelianClient<$Result.GetResult<Prisma.$PesananPembelianPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the PenerimaanBarang model
+   */
+  interface PenerimaanBarangFieldRefs {
+    readonly id: FieldRef<"PenerimaanBarang", 'String'>
+    readonly id_pesanan_pembelian: FieldRef<"PenerimaanBarang", 'String'>
+    readonly tanggal_penerimaan: FieldRef<"PenerimaanBarang", 'DateTime'>
+    readonly invoice_no: FieldRef<"PenerimaanBarang", 'String'>
+    readonly nama_produk: FieldRef<"PenerimaanBarang", 'String'>
+    readonly kuantitas: FieldRef<"PenerimaanBarang", 'Int'>
+    readonly status_pembayaran: FieldRef<"PenerimaanBarang", 'TipePembayaran'>
+    readonly created_at: FieldRef<"PenerimaanBarang", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * PenerimaanBarang findUnique
+   */
+  export type PenerimaanBarangFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PenerimaanBarang
+     */
+    select?: PenerimaanBarangSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PenerimaanBarang
+     */
+    omit?: PenerimaanBarangOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PenerimaanBarangInclude<ExtArgs> | null
+    /**
+     * Filter, which PenerimaanBarang to fetch.
+     */
+    where: PenerimaanBarangWhereUniqueInput
+  }
+
+  /**
+   * PenerimaanBarang findUniqueOrThrow
+   */
+  export type PenerimaanBarangFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PenerimaanBarang
+     */
+    select?: PenerimaanBarangSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PenerimaanBarang
+     */
+    omit?: PenerimaanBarangOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PenerimaanBarangInclude<ExtArgs> | null
+    /**
+     * Filter, which PenerimaanBarang to fetch.
+     */
+    where: PenerimaanBarangWhereUniqueInput
+  }
+
+  /**
+   * PenerimaanBarang findFirst
+   */
+  export type PenerimaanBarangFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PenerimaanBarang
+     */
+    select?: PenerimaanBarangSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PenerimaanBarang
+     */
+    omit?: PenerimaanBarangOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PenerimaanBarangInclude<ExtArgs> | null
+    /**
+     * Filter, which PenerimaanBarang to fetch.
+     */
+    where?: PenerimaanBarangWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PenerimaanBarangs to fetch.
+     */
+    orderBy?: PenerimaanBarangOrderByWithRelationInput | PenerimaanBarangOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PenerimaanBarangs.
+     */
+    cursor?: PenerimaanBarangWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PenerimaanBarangs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PenerimaanBarangs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PenerimaanBarangs.
+     */
+    distinct?: PenerimaanBarangScalarFieldEnum | PenerimaanBarangScalarFieldEnum[]
+  }
+
+  /**
+   * PenerimaanBarang findFirstOrThrow
+   */
+  export type PenerimaanBarangFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PenerimaanBarang
+     */
+    select?: PenerimaanBarangSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PenerimaanBarang
+     */
+    omit?: PenerimaanBarangOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PenerimaanBarangInclude<ExtArgs> | null
+    /**
+     * Filter, which PenerimaanBarang to fetch.
+     */
+    where?: PenerimaanBarangWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PenerimaanBarangs to fetch.
+     */
+    orderBy?: PenerimaanBarangOrderByWithRelationInput | PenerimaanBarangOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PenerimaanBarangs.
+     */
+    cursor?: PenerimaanBarangWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PenerimaanBarangs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PenerimaanBarangs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PenerimaanBarangs.
+     */
+    distinct?: PenerimaanBarangScalarFieldEnum | PenerimaanBarangScalarFieldEnum[]
+  }
+
+  /**
+   * PenerimaanBarang findMany
+   */
+  export type PenerimaanBarangFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PenerimaanBarang
+     */
+    select?: PenerimaanBarangSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PenerimaanBarang
+     */
+    omit?: PenerimaanBarangOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PenerimaanBarangInclude<ExtArgs> | null
+    /**
+     * Filter, which PenerimaanBarangs to fetch.
+     */
+    where?: PenerimaanBarangWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PenerimaanBarangs to fetch.
+     */
+    orderBy?: PenerimaanBarangOrderByWithRelationInput | PenerimaanBarangOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing PenerimaanBarangs.
+     */
+    cursor?: PenerimaanBarangWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PenerimaanBarangs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PenerimaanBarangs.
+     */
+    skip?: number
+    distinct?: PenerimaanBarangScalarFieldEnum | PenerimaanBarangScalarFieldEnum[]
+  }
+
+  /**
+   * PenerimaanBarang create
+   */
+  export type PenerimaanBarangCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PenerimaanBarang
+     */
+    select?: PenerimaanBarangSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PenerimaanBarang
+     */
+    omit?: PenerimaanBarangOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PenerimaanBarangInclude<ExtArgs> | null
+    /**
+     * The data needed to create a PenerimaanBarang.
+     */
+    data: XOR<PenerimaanBarangCreateInput, PenerimaanBarangUncheckedCreateInput>
+  }
+
+  /**
+   * PenerimaanBarang createMany
+   */
+  export type PenerimaanBarangCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many PenerimaanBarangs.
+     */
+    data: PenerimaanBarangCreateManyInput | PenerimaanBarangCreateManyInput[]
     skipDuplicates?: boolean
   }
 
   /**
-   * Payment update
+   * PenerimaanBarang createManyAndReturn
    */
-  export type PaymentUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type PenerimaanBarangCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Payment
+     * Select specific fields to fetch from the PenerimaanBarang
      */
-    select?: PaymentSelect<ExtArgs> | null
+    select?: PenerimaanBarangSelectCreateManyAndReturn<ExtArgs> | null
     /**
-     * Omit specific fields from the Payment
+     * Omit specific fields from the PenerimaanBarang
      */
-    omit?: PaymentOmit<ExtArgs> | null
+    omit?: PenerimaanBarangOmit<ExtArgs> | null
     /**
-     * The data needed to update a Payment.
+     * The data used to create many PenerimaanBarangs.
      */
-    data: XOR<PaymentUpdateInput, PaymentUncheckedUpdateInput>
+    data: PenerimaanBarangCreateManyInput | PenerimaanBarangCreateManyInput[]
+    skipDuplicates?: boolean
     /**
-     * Choose, which Payment to update.
+     * Choose, which related nodes to fetch as well
      */
-    where: PaymentWhereUniqueInput
+    include?: PenerimaanBarangIncludeCreateManyAndReturn<ExtArgs> | null
   }
 
   /**
-   * Payment updateMany
+   * PenerimaanBarang update
    */
-  export type PaymentUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type PenerimaanBarangUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * The data used to update Payments.
+     * Select specific fields to fetch from the PenerimaanBarang
      */
-    data: XOR<PaymentUpdateManyMutationInput, PaymentUncheckedUpdateManyInput>
+    select?: PenerimaanBarangSelect<ExtArgs> | null
     /**
-     * Filter which Payments to update
+     * Omit specific fields from the PenerimaanBarang
      */
-    where?: PaymentWhereInput
+    omit?: PenerimaanBarangOmit<ExtArgs> | null
     /**
-     * Limit how many Payments to update.
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PenerimaanBarangInclude<ExtArgs> | null
+    /**
+     * The data needed to update a PenerimaanBarang.
+     */
+    data: XOR<PenerimaanBarangUpdateInput, PenerimaanBarangUncheckedUpdateInput>
+    /**
+     * Choose, which PenerimaanBarang to update.
+     */
+    where: PenerimaanBarangWhereUniqueInput
+  }
+
+  /**
+   * PenerimaanBarang updateMany
+   */
+  export type PenerimaanBarangUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update PenerimaanBarangs.
+     */
+    data: XOR<PenerimaanBarangUpdateManyMutationInput, PenerimaanBarangUncheckedUpdateManyInput>
+    /**
+     * Filter which PenerimaanBarangs to update
+     */
+    where?: PenerimaanBarangWhereInput
+    /**
+     * Limit how many PenerimaanBarangs to update.
      */
     limit?: number
   }
 
   /**
-   * Payment updateManyAndReturn
+   * PenerimaanBarang updateManyAndReturn
    */
-  export type PaymentUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type PenerimaanBarangUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Payment
+     * Select specific fields to fetch from the PenerimaanBarang
      */
-    select?: PaymentSelectUpdateManyAndReturn<ExtArgs> | null
+    select?: PenerimaanBarangSelectUpdateManyAndReturn<ExtArgs> | null
     /**
-     * Omit specific fields from the Payment
+     * Omit specific fields from the PenerimaanBarang
      */
-    omit?: PaymentOmit<ExtArgs> | null
+    omit?: PenerimaanBarangOmit<ExtArgs> | null
     /**
-     * The data used to update Payments.
+     * The data used to update PenerimaanBarangs.
      */
-    data: XOR<PaymentUpdateManyMutationInput, PaymentUncheckedUpdateManyInput>
+    data: XOR<PenerimaanBarangUpdateManyMutationInput, PenerimaanBarangUncheckedUpdateManyInput>
     /**
-     * Filter which Payments to update
+     * Filter which PenerimaanBarangs to update
      */
-    where?: PaymentWhereInput
+    where?: PenerimaanBarangWhereInput
     /**
-     * Limit how many Payments to update.
+     * Limit how many PenerimaanBarangs to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PenerimaanBarangIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * PenerimaanBarang upsert
+   */
+  export type PenerimaanBarangUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PenerimaanBarang
+     */
+    select?: PenerimaanBarangSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PenerimaanBarang
+     */
+    omit?: PenerimaanBarangOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PenerimaanBarangInclude<ExtArgs> | null
+    /**
+     * The filter to search for the PenerimaanBarang to update in case it exists.
+     */
+    where: PenerimaanBarangWhereUniqueInput
+    /**
+     * In case the PenerimaanBarang found by the `where` argument doesn't exist, create a new PenerimaanBarang with this data.
+     */
+    create: XOR<PenerimaanBarangCreateInput, PenerimaanBarangUncheckedCreateInput>
+    /**
+     * In case the PenerimaanBarang was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PenerimaanBarangUpdateInput, PenerimaanBarangUncheckedUpdateInput>
+  }
+
+  /**
+   * PenerimaanBarang delete
+   */
+  export type PenerimaanBarangDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PenerimaanBarang
+     */
+    select?: PenerimaanBarangSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PenerimaanBarang
+     */
+    omit?: PenerimaanBarangOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PenerimaanBarangInclude<ExtArgs> | null
+    /**
+     * Filter which PenerimaanBarang to delete.
+     */
+    where: PenerimaanBarangWhereUniqueInput
+  }
+
+  /**
+   * PenerimaanBarang deleteMany
+   */
+  export type PenerimaanBarangDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PenerimaanBarangs to delete
+     */
+    where?: PenerimaanBarangWhereInput
+    /**
+     * Limit how many PenerimaanBarangs to delete.
      */
     limit?: number
   }
 
   /**
-   * Payment upsert
+   * PenerimaanBarang without action
    */
-  export type PaymentUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type PenerimaanBarangDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Payment
+     * Select specific fields to fetch from the PenerimaanBarang
      */
-    select?: PaymentSelect<ExtArgs> | null
+    select?: PenerimaanBarangSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Payment
+     * Omit specific fields from the PenerimaanBarang
      */
-    omit?: PaymentOmit<ExtArgs> | null
+    omit?: PenerimaanBarangOmit<ExtArgs> | null
     /**
-     * The filter to search for the Payment to update in case it exists.
+     * Choose, which related nodes to fetch as well
      */
-    where: PaymentWhereUniqueInput
+    include?: PenerimaanBarangInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Pembayaran
+   */
+
+  export type AggregatePembayaran = {
+    _count: PembayaranCountAggregateOutputType | null
+    _avg: PembayaranAvgAggregateOutputType | null
+    _sum: PembayaranSumAggregateOutputType | null
+    _min: PembayaranMinAggregateOutputType | null
+    _max: PembayaranMaxAggregateOutputType | null
+  }
+
+  export type PembayaranAvgAggregateOutputType = {
+    nominal_pembayaran_hutang: number | null
+  }
+
+  export type PembayaranSumAggregateOutputType = {
+    nominal_pembayaran_hutang: number | null
+  }
+
+  export type PembayaranMinAggregateOutputType = {
+    id: string | null
+    id_pesanan_pembelian: string | null
+    invoice_pembayaran_hutang: string | null
+    nama_pembayaran_hutang: string | null
+    nominal_pembayaran_hutang: number | null
+    created_at: Date | null
+  }
+
+  export type PembayaranMaxAggregateOutputType = {
+    id: string | null
+    id_pesanan_pembelian: string | null
+    invoice_pembayaran_hutang: string | null
+    nama_pembayaran_hutang: string | null
+    nominal_pembayaran_hutang: number | null
+    created_at: Date | null
+  }
+
+  export type PembayaranCountAggregateOutputType = {
+    id: number
+    id_pesanan_pembelian: number
+    invoice_pembayaran_hutang: number
+    nama_pembayaran_hutang: number
+    nominal_pembayaran_hutang: number
+    created_at: number
+    _all: number
+  }
+
+
+  export type PembayaranAvgAggregateInputType = {
+    nominal_pembayaran_hutang?: true
+  }
+
+  export type PembayaranSumAggregateInputType = {
+    nominal_pembayaran_hutang?: true
+  }
+
+  export type PembayaranMinAggregateInputType = {
+    id?: true
+    id_pesanan_pembelian?: true
+    invoice_pembayaran_hutang?: true
+    nama_pembayaran_hutang?: true
+    nominal_pembayaran_hutang?: true
+    created_at?: true
+  }
+
+  export type PembayaranMaxAggregateInputType = {
+    id?: true
+    id_pesanan_pembelian?: true
+    invoice_pembayaran_hutang?: true
+    nama_pembayaran_hutang?: true
+    nominal_pembayaran_hutang?: true
+    created_at?: true
+  }
+
+  export type PembayaranCountAggregateInputType = {
+    id?: true
+    id_pesanan_pembelian?: true
+    invoice_pembayaran_hutang?: true
+    nama_pembayaran_hutang?: true
+    nominal_pembayaran_hutang?: true
+    created_at?: true
+    _all?: true
+  }
+
+  export type PembayaranAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * In case the Payment found by the `where` argument doesn't exist, create a new Payment with this data.
+     * Filter which Pembayaran to aggregate.
      */
-    create: XOR<PaymentCreateInput, PaymentUncheckedCreateInput>
+    where?: PembayaranWhereInput
     /**
-     * In case the Payment was found with the provided `where` argument, update it with this data.
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Pembayarans to fetch.
      */
-    update: XOR<PaymentUpdateInput, PaymentUncheckedUpdateInput>
+    orderBy?: PembayaranOrderByWithRelationInput | PembayaranOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PembayaranWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Pembayarans from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Pembayarans.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Pembayarans
+    **/
+    _count?: true | PembayaranCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: PembayaranAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: PembayaranSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PembayaranMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PembayaranMaxAggregateInputType
+  }
+
+  export type GetPembayaranAggregateType<T extends PembayaranAggregateArgs> = {
+        [P in keyof T & keyof AggregatePembayaran]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePembayaran[P]>
+      : GetScalarType<T[P], AggregatePembayaran[P]>
+  }
+
+
+
+
+  export type PembayaranGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PembayaranWhereInput
+    orderBy?: PembayaranOrderByWithAggregationInput | PembayaranOrderByWithAggregationInput[]
+    by: PembayaranScalarFieldEnum[] | PembayaranScalarFieldEnum
+    having?: PembayaranScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PembayaranCountAggregateInputType | true
+    _avg?: PembayaranAvgAggregateInputType
+    _sum?: PembayaranSumAggregateInputType
+    _min?: PembayaranMinAggregateInputType
+    _max?: PembayaranMaxAggregateInputType
+  }
+
+  export type PembayaranGroupByOutputType = {
+    id: string
+    id_pesanan_pembelian: string
+    invoice_pembayaran_hutang: string
+    nama_pembayaran_hutang: string
+    nominal_pembayaran_hutang: number
+    created_at: Date
+    _count: PembayaranCountAggregateOutputType | null
+    _avg: PembayaranAvgAggregateOutputType | null
+    _sum: PembayaranSumAggregateOutputType | null
+    _min: PembayaranMinAggregateOutputType | null
+    _max: PembayaranMaxAggregateOutputType | null
+  }
+
+  type GetPembayaranGroupByPayload<T extends PembayaranGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PembayaranGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PembayaranGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PembayaranGroupByOutputType[P]>
+            : GetScalarType<T[P], PembayaranGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PembayaranSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    id_pesanan_pembelian?: boolean
+    invoice_pembayaran_hutang?: boolean
+    nama_pembayaran_hutang?: boolean
+    nominal_pembayaran_hutang?: boolean
+    created_at?: boolean
+    pesanan_pembelian?: boolean | PesananPembelianDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["pembayaran"]>
+
+  export type PembayaranSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    id_pesanan_pembelian?: boolean
+    invoice_pembayaran_hutang?: boolean
+    nama_pembayaran_hutang?: boolean
+    nominal_pembayaran_hutang?: boolean
+    created_at?: boolean
+    pesanan_pembelian?: boolean | PesananPembelianDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["pembayaran"]>
+
+  export type PembayaranSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    id_pesanan_pembelian?: boolean
+    invoice_pembayaran_hutang?: boolean
+    nama_pembayaran_hutang?: boolean
+    nominal_pembayaran_hutang?: boolean
+    created_at?: boolean
+    pesanan_pembelian?: boolean | PesananPembelianDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["pembayaran"]>
+
+  export type PembayaranSelectScalar = {
+    id?: boolean
+    id_pesanan_pembelian?: boolean
+    invoice_pembayaran_hutang?: boolean
+    nama_pembayaran_hutang?: boolean
+    nominal_pembayaran_hutang?: boolean
+    created_at?: boolean
+  }
+
+  export type PembayaranOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "id_pesanan_pembelian" | "invoice_pembayaran_hutang" | "nama_pembayaran_hutang" | "nominal_pembayaran_hutang" | "created_at", ExtArgs["result"]["pembayaran"]>
+  export type PembayaranInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    pesanan_pembelian?: boolean | PesananPembelianDefaultArgs<ExtArgs>
+  }
+  export type PembayaranIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    pesanan_pembelian?: boolean | PesananPembelianDefaultArgs<ExtArgs>
+  }
+  export type PembayaranIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    pesanan_pembelian?: boolean | PesananPembelianDefaultArgs<ExtArgs>
+  }
+
+  export type $PembayaranPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Pembayaran"
+    objects: {
+      pesanan_pembelian: Prisma.$PesananPembelianPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      id_pesanan_pembelian: string
+      invoice_pembayaran_hutang: string
+      nama_pembayaran_hutang: string
+      nominal_pembayaran_hutang: number
+      created_at: Date
+    }, ExtArgs["result"]["pembayaran"]>
+    composites: {}
+  }
+
+  type PembayaranGetPayload<S extends boolean | null | undefined | PembayaranDefaultArgs> = $Result.GetResult<Prisma.$PembayaranPayload, S>
+
+  type PembayaranCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<PembayaranFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: PembayaranCountAggregateInputType | true
+    }
+
+  export interface PembayaranDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Pembayaran'], meta: { name: 'Pembayaran' } }
+    /**
+     * Find zero or one Pembayaran that matches the filter.
+     * @param {PembayaranFindUniqueArgs} args - Arguments to find a Pembayaran
+     * @example
+     * // Get one Pembayaran
+     * const pembayaran = await prisma.pembayaran.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PembayaranFindUniqueArgs>(args: SelectSubset<T, PembayaranFindUniqueArgs<ExtArgs>>): Prisma__PembayaranClient<$Result.GetResult<Prisma.$PembayaranPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Pembayaran that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {PembayaranFindUniqueOrThrowArgs} args - Arguments to find a Pembayaran
+     * @example
+     * // Get one Pembayaran
+     * const pembayaran = await prisma.pembayaran.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PembayaranFindUniqueOrThrowArgs>(args: SelectSubset<T, PembayaranFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PembayaranClient<$Result.GetResult<Prisma.$PembayaranPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Pembayaran that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PembayaranFindFirstArgs} args - Arguments to find a Pembayaran
+     * @example
+     * // Get one Pembayaran
+     * const pembayaran = await prisma.pembayaran.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PembayaranFindFirstArgs>(args?: SelectSubset<T, PembayaranFindFirstArgs<ExtArgs>>): Prisma__PembayaranClient<$Result.GetResult<Prisma.$PembayaranPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Pembayaran that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PembayaranFindFirstOrThrowArgs} args - Arguments to find a Pembayaran
+     * @example
+     * // Get one Pembayaran
+     * const pembayaran = await prisma.pembayaran.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PembayaranFindFirstOrThrowArgs>(args?: SelectSubset<T, PembayaranFindFirstOrThrowArgs<ExtArgs>>): Prisma__PembayaranClient<$Result.GetResult<Prisma.$PembayaranPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Pembayarans that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PembayaranFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Pembayarans
+     * const pembayarans = await prisma.pembayaran.findMany()
+     * 
+     * // Get first 10 Pembayarans
+     * const pembayarans = await prisma.pembayaran.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const pembayaranWithIdOnly = await prisma.pembayaran.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PembayaranFindManyArgs>(args?: SelectSubset<T, PembayaranFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PembayaranPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Pembayaran.
+     * @param {PembayaranCreateArgs} args - Arguments to create a Pembayaran.
+     * @example
+     * // Create one Pembayaran
+     * const Pembayaran = await prisma.pembayaran.create({
+     *   data: {
+     *     // ... data to create a Pembayaran
+     *   }
+     * })
+     * 
+     */
+    create<T extends PembayaranCreateArgs>(args: SelectSubset<T, PembayaranCreateArgs<ExtArgs>>): Prisma__PembayaranClient<$Result.GetResult<Prisma.$PembayaranPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Pembayarans.
+     * @param {PembayaranCreateManyArgs} args - Arguments to create many Pembayarans.
+     * @example
+     * // Create many Pembayarans
+     * const pembayaran = await prisma.pembayaran.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PembayaranCreateManyArgs>(args?: SelectSubset<T, PembayaranCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Pembayarans and returns the data saved in the database.
+     * @param {PembayaranCreateManyAndReturnArgs} args - Arguments to create many Pembayarans.
+     * @example
+     * // Create many Pembayarans
+     * const pembayaran = await prisma.pembayaran.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Pembayarans and only return the `id`
+     * const pembayaranWithIdOnly = await prisma.pembayaran.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends PembayaranCreateManyAndReturnArgs>(args?: SelectSubset<T, PembayaranCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PembayaranPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Pembayaran.
+     * @param {PembayaranDeleteArgs} args - Arguments to delete one Pembayaran.
+     * @example
+     * // Delete one Pembayaran
+     * const Pembayaran = await prisma.pembayaran.delete({
+     *   where: {
+     *     // ... filter to delete one Pembayaran
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PembayaranDeleteArgs>(args: SelectSubset<T, PembayaranDeleteArgs<ExtArgs>>): Prisma__PembayaranClient<$Result.GetResult<Prisma.$PembayaranPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Pembayaran.
+     * @param {PembayaranUpdateArgs} args - Arguments to update one Pembayaran.
+     * @example
+     * // Update one Pembayaran
+     * const pembayaran = await prisma.pembayaran.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PembayaranUpdateArgs>(args: SelectSubset<T, PembayaranUpdateArgs<ExtArgs>>): Prisma__PembayaranClient<$Result.GetResult<Prisma.$PembayaranPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Pembayarans.
+     * @param {PembayaranDeleteManyArgs} args - Arguments to filter Pembayarans to delete.
+     * @example
+     * // Delete a few Pembayarans
+     * const { count } = await prisma.pembayaran.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PembayaranDeleteManyArgs>(args?: SelectSubset<T, PembayaranDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Pembayarans.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PembayaranUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Pembayarans
+     * const pembayaran = await prisma.pembayaran.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PembayaranUpdateManyArgs>(args: SelectSubset<T, PembayaranUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Pembayarans and returns the data updated in the database.
+     * @param {PembayaranUpdateManyAndReturnArgs} args - Arguments to update many Pembayarans.
+     * @example
+     * // Update many Pembayarans
+     * const pembayaran = await prisma.pembayaran.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Pembayarans and only return the `id`
+     * const pembayaranWithIdOnly = await prisma.pembayaran.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends PembayaranUpdateManyAndReturnArgs>(args: SelectSubset<T, PembayaranUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PembayaranPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Pembayaran.
+     * @param {PembayaranUpsertArgs} args - Arguments to update or create a Pembayaran.
+     * @example
+     * // Update or create a Pembayaran
+     * const pembayaran = await prisma.pembayaran.upsert({
+     *   create: {
+     *     // ... data to create a Pembayaran
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Pembayaran we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PembayaranUpsertArgs>(args: SelectSubset<T, PembayaranUpsertArgs<ExtArgs>>): Prisma__PembayaranClient<$Result.GetResult<Prisma.$PembayaranPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Pembayarans.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PembayaranCountArgs} args - Arguments to filter Pembayarans to count.
+     * @example
+     * // Count the number of Pembayarans
+     * const count = await prisma.pembayaran.count({
+     *   where: {
+     *     // ... the filter for the Pembayarans we want to count
+     *   }
+     * })
+    **/
+    count<T extends PembayaranCountArgs>(
+      args?: Subset<T, PembayaranCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PembayaranCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Pembayaran.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PembayaranAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PembayaranAggregateArgs>(args: Subset<T, PembayaranAggregateArgs>): Prisma.PrismaPromise<GetPembayaranAggregateType<T>>
+
+    /**
+     * Group by Pembayaran.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PembayaranGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PembayaranGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PembayaranGroupByArgs['orderBy'] }
+        : { orderBy?: PembayaranGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PembayaranGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPembayaranGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Pembayaran model
+   */
+  readonly fields: PembayaranFieldRefs;
   }
 
   /**
-   * Payment delete
+   * The delegate class that acts as a "Promise-like" for Pembayaran.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
    */
-  export type PaymentDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export interface Prisma__PembayaranClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    pesanan_pembelian<T extends PesananPembelianDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PesananPembelianDefaultArgs<ExtArgs>>): Prisma__PesananPembelianClient<$Result.GetResult<Prisma.$PesananPembelianPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     /**
-     * Select specific fields to fetch from the Payment
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
      */
-    select?: PaymentSelect<ExtArgs> | null
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
     /**
-     * Omit specific fields from the Payment
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
      */
-    omit?: PaymentOmit<ExtArgs> | null
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
     /**
-     * Filter which Payment to delete.
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
      */
-    where: PaymentWhereUniqueInput
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Pembayaran model
+   */
+  interface PembayaranFieldRefs {
+    readonly id: FieldRef<"Pembayaran", 'String'>
+    readonly id_pesanan_pembelian: FieldRef<"Pembayaran", 'String'>
+    readonly invoice_pembayaran_hutang: FieldRef<"Pembayaran", 'String'>
+    readonly nama_pembayaran_hutang: FieldRef<"Pembayaran", 'String'>
+    readonly nominal_pembayaran_hutang: FieldRef<"Pembayaran", 'Float'>
+    readonly created_at: FieldRef<"Pembayaran", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Pembayaran findUnique
+   */
+  export type PembayaranFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Pembayaran
+     */
+    select?: PembayaranSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Pembayaran
+     */
+    omit?: PembayaranOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PembayaranInclude<ExtArgs> | null
+    /**
+     * Filter, which Pembayaran to fetch.
+     */
+    where: PembayaranWhereUniqueInput
   }
 
   /**
-   * Payment deleteMany
+   * Pembayaran findUniqueOrThrow
    */
-  export type PaymentDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type PembayaranFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Filter which Payments to delete
+     * Select specific fields to fetch from the Pembayaran
      */
-    where?: PaymentWhereInput
+    select?: PembayaranSelect<ExtArgs> | null
     /**
-     * Limit how many Payments to delete.
+     * Omit specific fields from the Pembayaran
+     */
+    omit?: PembayaranOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PembayaranInclude<ExtArgs> | null
+    /**
+     * Filter, which Pembayaran to fetch.
+     */
+    where: PembayaranWhereUniqueInput
+  }
+
+  /**
+   * Pembayaran findFirst
+   */
+  export type PembayaranFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Pembayaran
+     */
+    select?: PembayaranSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Pembayaran
+     */
+    omit?: PembayaranOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PembayaranInclude<ExtArgs> | null
+    /**
+     * Filter, which Pembayaran to fetch.
+     */
+    where?: PembayaranWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Pembayarans to fetch.
+     */
+    orderBy?: PembayaranOrderByWithRelationInput | PembayaranOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Pembayarans.
+     */
+    cursor?: PembayaranWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Pembayarans from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Pembayarans.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Pembayarans.
+     */
+    distinct?: PembayaranScalarFieldEnum | PembayaranScalarFieldEnum[]
+  }
+
+  /**
+   * Pembayaran findFirstOrThrow
+   */
+  export type PembayaranFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Pembayaran
+     */
+    select?: PembayaranSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Pembayaran
+     */
+    omit?: PembayaranOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PembayaranInclude<ExtArgs> | null
+    /**
+     * Filter, which Pembayaran to fetch.
+     */
+    where?: PembayaranWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Pembayarans to fetch.
+     */
+    orderBy?: PembayaranOrderByWithRelationInput | PembayaranOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Pembayarans.
+     */
+    cursor?: PembayaranWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Pembayarans from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Pembayarans.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Pembayarans.
+     */
+    distinct?: PembayaranScalarFieldEnum | PembayaranScalarFieldEnum[]
+  }
+
+  /**
+   * Pembayaran findMany
+   */
+  export type PembayaranFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Pembayaran
+     */
+    select?: PembayaranSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Pembayaran
+     */
+    omit?: PembayaranOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PembayaranInclude<ExtArgs> | null
+    /**
+     * Filter, which Pembayarans to fetch.
+     */
+    where?: PembayaranWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Pembayarans to fetch.
+     */
+    orderBy?: PembayaranOrderByWithRelationInput | PembayaranOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Pembayarans.
+     */
+    cursor?: PembayaranWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Pembayarans from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Pembayarans.
+     */
+    skip?: number
+    distinct?: PembayaranScalarFieldEnum | PembayaranScalarFieldEnum[]
+  }
+
+  /**
+   * Pembayaran create
+   */
+  export type PembayaranCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Pembayaran
+     */
+    select?: PembayaranSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Pembayaran
+     */
+    omit?: PembayaranOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PembayaranInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Pembayaran.
+     */
+    data: XOR<PembayaranCreateInput, PembayaranUncheckedCreateInput>
+  }
+
+  /**
+   * Pembayaran createMany
+   */
+  export type PembayaranCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Pembayarans.
+     */
+    data: PembayaranCreateManyInput | PembayaranCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Pembayaran createManyAndReturn
+   */
+  export type PembayaranCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Pembayaran
+     */
+    select?: PembayaranSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Pembayaran
+     */
+    omit?: PembayaranOmit<ExtArgs> | null
+    /**
+     * The data used to create many Pembayarans.
+     */
+    data: PembayaranCreateManyInput | PembayaranCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PembayaranIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Pembayaran update
+   */
+  export type PembayaranUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Pembayaran
+     */
+    select?: PembayaranSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Pembayaran
+     */
+    omit?: PembayaranOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PembayaranInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Pembayaran.
+     */
+    data: XOR<PembayaranUpdateInput, PembayaranUncheckedUpdateInput>
+    /**
+     * Choose, which Pembayaran to update.
+     */
+    where: PembayaranWhereUniqueInput
+  }
+
+  /**
+   * Pembayaran updateMany
+   */
+  export type PembayaranUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Pembayarans.
+     */
+    data: XOR<PembayaranUpdateManyMutationInput, PembayaranUncheckedUpdateManyInput>
+    /**
+     * Filter which Pembayarans to update
+     */
+    where?: PembayaranWhereInput
+    /**
+     * Limit how many Pembayarans to update.
      */
     limit?: number
   }
 
   /**
-   * Payment without action
+   * Pembayaran updateManyAndReturn
    */
-  export type PaymentDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type PembayaranUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Payment
+     * Select specific fields to fetch from the Pembayaran
      */
-    select?: PaymentSelect<ExtArgs> | null
+    select?: PembayaranSelectUpdateManyAndReturn<ExtArgs> | null
     /**
-     * Omit specific fields from the Payment
+     * Omit specific fields from the Pembayaran
      */
-    omit?: PaymentOmit<ExtArgs> | null
+    omit?: PembayaranOmit<ExtArgs> | null
+    /**
+     * The data used to update Pembayarans.
+     */
+    data: XOR<PembayaranUpdateManyMutationInput, PembayaranUncheckedUpdateManyInput>
+    /**
+     * Filter which Pembayarans to update
+     */
+    where?: PembayaranWhereInput
+    /**
+     * Limit how many Pembayarans to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PembayaranIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Pembayaran upsert
+   */
+  export type PembayaranUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Pembayaran
+     */
+    select?: PembayaranSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Pembayaran
+     */
+    omit?: PembayaranOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PembayaranInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Pembayaran to update in case it exists.
+     */
+    where: PembayaranWhereUniqueInput
+    /**
+     * In case the Pembayaran found by the `where` argument doesn't exist, create a new Pembayaran with this data.
+     */
+    create: XOR<PembayaranCreateInput, PembayaranUncheckedCreateInput>
+    /**
+     * In case the Pembayaran was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PembayaranUpdateInput, PembayaranUncheckedUpdateInput>
+  }
+
+  /**
+   * Pembayaran delete
+   */
+  export type PembayaranDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Pembayaran
+     */
+    select?: PembayaranSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Pembayaran
+     */
+    omit?: PembayaranOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PembayaranInclude<ExtArgs> | null
+    /**
+     * Filter which Pembayaran to delete.
+     */
+    where: PembayaranWhereUniqueInput
+  }
+
+  /**
+   * Pembayaran deleteMany
+   */
+  export type PembayaranDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Pembayarans to delete
+     */
+    where?: PembayaranWhereInput
+    /**
+     * Limit how many Pembayarans to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Pembayaran without action
+   */
+  export type PembayaranDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Pembayaran
+     */
+    select?: PembayaranSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Pembayaran
+     */
+    omit?: PembayaranOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PembayaranInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Jurnal
+   */
+
+  export type AggregateJurnal = {
+    _count: JurnalCountAggregateOutputType | null
+    _avg: JurnalAvgAggregateOutputType | null
+    _sum: JurnalSumAggregateOutputType | null
+    _min: JurnalMinAggregateOutputType | null
+    _max: JurnalMaxAggregateOutputType | null
+  }
+
+  export type JurnalAvgAggregateOutputType = {
+    debet: number | null
+    kredit: number | null
+  }
+
+  export type JurnalSumAggregateOutputType = {
+    debet: number | null
+    kredit: number | null
+  }
+
+  export type JurnalMinAggregateOutputType = {
+    id: string | null
+    id_akun: string | null
+    id_pesanan_pembelian: string | null
+    id_hutang: string | null
+    nama_jurnal_umum: string | null
+    debet: number | null
+    kredit: number | null
+    created_at: Date | null
+  }
+
+  export type JurnalMaxAggregateOutputType = {
+    id: string | null
+    id_akun: string | null
+    id_pesanan_pembelian: string | null
+    id_hutang: string | null
+    nama_jurnal_umum: string | null
+    debet: number | null
+    kredit: number | null
+    created_at: Date | null
+  }
+
+  export type JurnalCountAggregateOutputType = {
+    id: number
+    id_akun: number
+    id_pesanan_pembelian: number
+    id_hutang: number
+    nama_jurnal_umum: number
+    debet: number
+    kredit: number
+    created_at: number
+    _all: number
+  }
+
+
+  export type JurnalAvgAggregateInputType = {
+    debet?: true
+    kredit?: true
+  }
+
+  export type JurnalSumAggregateInputType = {
+    debet?: true
+    kredit?: true
+  }
+
+  export type JurnalMinAggregateInputType = {
+    id?: true
+    id_akun?: true
+    id_pesanan_pembelian?: true
+    id_hutang?: true
+    nama_jurnal_umum?: true
+    debet?: true
+    kredit?: true
+    created_at?: true
+  }
+
+  export type JurnalMaxAggregateInputType = {
+    id?: true
+    id_akun?: true
+    id_pesanan_pembelian?: true
+    id_hutang?: true
+    nama_jurnal_umum?: true
+    debet?: true
+    kredit?: true
+    created_at?: true
+  }
+
+  export type JurnalCountAggregateInputType = {
+    id?: true
+    id_akun?: true
+    id_pesanan_pembelian?: true
+    id_hutang?: true
+    nama_jurnal_umum?: true
+    debet?: true
+    kredit?: true
+    created_at?: true
+    _all?: true
+  }
+
+  export type JurnalAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Jurnal to aggregate.
+     */
+    where?: JurnalWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Jurnals to fetch.
+     */
+    orderBy?: JurnalOrderByWithRelationInput | JurnalOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: JurnalWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Jurnals from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Jurnals.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Jurnals
+    **/
+    _count?: true | JurnalCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: JurnalAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: JurnalSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: JurnalMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: JurnalMaxAggregateInputType
+  }
+
+  export type GetJurnalAggregateType<T extends JurnalAggregateArgs> = {
+        [P in keyof T & keyof AggregateJurnal]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateJurnal[P]>
+      : GetScalarType<T[P], AggregateJurnal[P]>
+  }
+
+
+
+
+  export type JurnalGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: JurnalWhereInput
+    orderBy?: JurnalOrderByWithAggregationInput | JurnalOrderByWithAggregationInput[]
+    by: JurnalScalarFieldEnum[] | JurnalScalarFieldEnum
+    having?: JurnalScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: JurnalCountAggregateInputType | true
+    _avg?: JurnalAvgAggregateInputType
+    _sum?: JurnalSumAggregateInputType
+    _min?: JurnalMinAggregateInputType
+    _max?: JurnalMaxAggregateInputType
+  }
+
+  export type JurnalGroupByOutputType = {
+    id: string
+    id_akun: string
+    id_pesanan_pembelian: string
+    id_hutang: string
+    nama_jurnal_umum: string
+    debet: number
+    kredit: number
+    created_at: Date
+    _count: JurnalCountAggregateOutputType | null
+    _avg: JurnalAvgAggregateOutputType | null
+    _sum: JurnalSumAggregateOutputType | null
+    _min: JurnalMinAggregateOutputType | null
+    _max: JurnalMaxAggregateOutputType | null
+  }
+
+  type GetJurnalGroupByPayload<T extends JurnalGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<JurnalGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof JurnalGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], JurnalGroupByOutputType[P]>
+            : GetScalarType<T[P], JurnalGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type JurnalSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    id_akun?: boolean
+    id_pesanan_pembelian?: boolean
+    id_hutang?: boolean
+    nama_jurnal_umum?: boolean
+    debet?: boolean
+    kredit?: boolean
+    created_at?: boolean
+    akun?: boolean | AkunDefaultArgs<ExtArgs>
+    pesanan_pembelian?: boolean | PesananPembelianDefaultArgs<ExtArgs>
+    hutang?: boolean | SupplierDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["jurnal"]>
+
+  export type JurnalSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    id_akun?: boolean
+    id_pesanan_pembelian?: boolean
+    id_hutang?: boolean
+    nama_jurnal_umum?: boolean
+    debet?: boolean
+    kredit?: boolean
+    created_at?: boolean
+    akun?: boolean | AkunDefaultArgs<ExtArgs>
+    pesanan_pembelian?: boolean | PesananPembelianDefaultArgs<ExtArgs>
+    hutang?: boolean | SupplierDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["jurnal"]>
+
+  export type JurnalSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    id_akun?: boolean
+    id_pesanan_pembelian?: boolean
+    id_hutang?: boolean
+    nama_jurnal_umum?: boolean
+    debet?: boolean
+    kredit?: boolean
+    created_at?: boolean
+    akun?: boolean | AkunDefaultArgs<ExtArgs>
+    pesanan_pembelian?: boolean | PesananPembelianDefaultArgs<ExtArgs>
+    hutang?: boolean | SupplierDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["jurnal"]>
+
+  export type JurnalSelectScalar = {
+    id?: boolean
+    id_akun?: boolean
+    id_pesanan_pembelian?: boolean
+    id_hutang?: boolean
+    nama_jurnal_umum?: boolean
+    debet?: boolean
+    kredit?: boolean
+    created_at?: boolean
+  }
+
+  export type JurnalOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "id_akun" | "id_pesanan_pembelian" | "id_hutang" | "nama_jurnal_umum" | "debet" | "kredit" | "created_at", ExtArgs["result"]["jurnal"]>
+  export type JurnalInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    akun?: boolean | AkunDefaultArgs<ExtArgs>
+    pesanan_pembelian?: boolean | PesananPembelianDefaultArgs<ExtArgs>
+    hutang?: boolean | SupplierDefaultArgs<ExtArgs>
+  }
+  export type JurnalIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    akun?: boolean | AkunDefaultArgs<ExtArgs>
+    pesanan_pembelian?: boolean | PesananPembelianDefaultArgs<ExtArgs>
+    hutang?: boolean | SupplierDefaultArgs<ExtArgs>
+  }
+  export type JurnalIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    akun?: boolean | AkunDefaultArgs<ExtArgs>
+    pesanan_pembelian?: boolean | PesananPembelianDefaultArgs<ExtArgs>
+    hutang?: boolean | SupplierDefaultArgs<ExtArgs>
+  }
+
+  export type $JurnalPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Jurnal"
+    objects: {
+      akun: Prisma.$AkunPayload<ExtArgs>
+      pesanan_pembelian: Prisma.$PesananPembelianPayload<ExtArgs>
+      hutang: Prisma.$SupplierPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      id_akun: string
+      id_pesanan_pembelian: string
+      id_hutang: string
+      nama_jurnal_umum: string
+      debet: number
+      kredit: number
+      created_at: Date
+    }, ExtArgs["result"]["jurnal"]>
+    composites: {}
+  }
+
+  type JurnalGetPayload<S extends boolean | null | undefined | JurnalDefaultArgs> = $Result.GetResult<Prisma.$JurnalPayload, S>
+
+  type JurnalCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<JurnalFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: JurnalCountAggregateInputType | true
+    }
+
+  export interface JurnalDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Jurnal'], meta: { name: 'Jurnal' } }
+    /**
+     * Find zero or one Jurnal that matches the filter.
+     * @param {JurnalFindUniqueArgs} args - Arguments to find a Jurnal
+     * @example
+     * // Get one Jurnal
+     * const jurnal = await prisma.jurnal.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends JurnalFindUniqueArgs>(args: SelectSubset<T, JurnalFindUniqueArgs<ExtArgs>>): Prisma__JurnalClient<$Result.GetResult<Prisma.$JurnalPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Jurnal that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {JurnalFindUniqueOrThrowArgs} args - Arguments to find a Jurnal
+     * @example
+     * // Get one Jurnal
+     * const jurnal = await prisma.jurnal.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends JurnalFindUniqueOrThrowArgs>(args: SelectSubset<T, JurnalFindUniqueOrThrowArgs<ExtArgs>>): Prisma__JurnalClient<$Result.GetResult<Prisma.$JurnalPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Jurnal that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {JurnalFindFirstArgs} args - Arguments to find a Jurnal
+     * @example
+     * // Get one Jurnal
+     * const jurnal = await prisma.jurnal.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends JurnalFindFirstArgs>(args?: SelectSubset<T, JurnalFindFirstArgs<ExtArgs>>): Prisma__JurnalClient<$Result.GetResult<Prisma.$JurnalPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Jurnal that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {JurnalFindFirstOrThrowArgs} args - Arguments to find a Jurnal
+     * @example
+     * // Get one Jurnal
+     * const jurnal = await prisma.jurnal.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends JurnalFindFirstOrThrowArgs>(args?: SelectSubset<T, JurnalFindFirstOrThrowArgs<ExtArgs>>): Prisma__JurnalClient<$Result.GetResult<Prisma.$JurnalPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Jurnals that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {JurnalFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Jurnals
+     * const jurnals = await prisma.jurnal.findMany()
+     * 
+     * // Get first 10 Jurnals
+     * const jurnals = await prisma.jurnal.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const jurnalWithIdOnly = await prisma.jurnal.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends JurnalFindManyArgs>(args?: SelectSubset<T, JurnalFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$JurnalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Jurnal.
+     * @param {JurnalCreateArgs} args - Arguments to create a Jurnal.
+     * @example
+     * // Create one Jurnal
+     * const Jurnal = await prisma.jurnal.create({
+     *   data: {
+     *     // ... data to create a Jurnal
+     *   }
+     * })
+     * 
+     */
+    create<T extends JurnalCreateArgs>(args: SelectSubset<T, JurnalCreateArgs<ExtArgs>>): Prisma__JurnalClient<$Result.GetResult<Prisma.$JurnalPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Jurnals.
+     * @param {JurnalCreateManyArgs} args - Arguments to create many Jurnals.
+     * @example
+     * // Create many Jurnals
+     * const jurnal = await prisma.jurnal.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends JurnalCreateManyArgs>(args?: SelectSubset<T, JurnalCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Jurnals and returns the data saved in the database.
+     * @param {JurnalCreateManyAndReturnArgs} args - Arguments to create many Jurnals.
+     * @example
+     * // Create many Jurnals
+     * const jurnal = await prisma.jurnal.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Jurnals and only return the `id`
+     * const jurnalWithIdOnly = await prisma.jurnal.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends JurnalCreateManyAndReturnArgs>(args?: SelectSubset<T, JurnalCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$JurnalPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Jurnal.
+     * @param {JurnalDeleteArgs} args - Arguments to delete one Jurnal.
+     * @example
+     * // Delete one Jurnal
+     * const Jurnal = await prisma.jurnal.delete({
+     *   where: {
+     *     // ... filter to delete one Jurnal
+     *   }
+     * })
+     * 
+     */
+    delete<T extends JurnalDeleteArgs>(args: SelectSubset<T, JurnalDeleteArgs<ExtArgs>>): Prisma__JurnalClient<$Result.GetResult<Prisma.$JurnalPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Jurnal.
+     * @param {JurnalUpdateArgs} args - Arguments to update one Jurnal.
+     * @example
+     * // Update one Jurnal
+     * const jurnal = await prisma.jurnal.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends JurnalUpdateArgs>(args: SelectSubset<T, JurnalUpdateArgs<ExtArgs>>): Prisma__JurnalClient<$Result.GetResult<Prisma.$JurnalPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Jurnals.
+     * @param {JurnalDeleteManyArgs} args - Arguments to filter Jurnals to delete.
+     * @example
+     * // Delete a few Jurnals
+     * const { count } = await prisma.jurnal.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends JurnalDeleteManyArgs>(args?: SelectSubset<T, JurnalDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Jurnals.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {JurnalUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Jurnals
+     * const jurnal = await prisma.jurnal.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends JurnalUpdateManyArgs>(args: SelectSubset<T, JurnalUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Jurnals and returns the data updated in the database.
+     * @param {JurnalUpdateManyAndReturnArgs} args - Arguments to update many Jurnals.
+     * @example
+     * // Update many Jurnals
+     * const jurnal = await prisma.jurnal.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Jurnals and only return the `id`
+     * const jurnalWithIdOnly = await prisma.jurnal.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends JurnalUpdateManyAndReturnArgs>(args: SelectSubset<T, JurnalUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$JurnalPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Jurnal.
+     * @param {JurnalUpsertArgs} args - Arguments to update or create a Jurnal.
+     * @example
+     * // Update or create a Jurnal
+     * const jurnal = await prisma.jurnal.upsert({
+     *   create: {
+     *     // ... data to create a Jurnal
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Jurnal we want to update
+     *   }
+     * })
+     */
+    upsert<T extends JurnalUpsertArgs>(args: SelectSubset<T, JurnalUpsertArgs<ExtArgs>>): Prisma__JurnalClient<$Result.GetResult<Prisma.$JurnalPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Jurnals.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {JurnalCountArgs} args - Arguments to filter Jurnals to count.
+     * @example
+     * // Count the number of Jurnals
+     * const count = await prisma.jurnal.count({
+     *   where: {
+     *     // ... the filter for the Jurnals we want to count
+     *   }
+     * })
+    **/
+    count<T extends JurnalCountArgs>(
+      args?: Subset<T, JurnalCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], JurnalCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Jurnal.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {JurnalAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends JurnalAggregateArgs>(args: Subset<T, JurnalAggregateArgs>): Prisma.PrismaPromise<GetJurnalAggregateType<T>>
+
+    /**
+     * Group by Jurnal.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {JurnalGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends JurnalGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: JurnalGroupByArgs['orderBy'] }
+        : { orderBy?: JurnalGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, JurnalGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetJurnalGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Jurnal model
+   */
+  readonly fields: JurnalFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Jurnal.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__JurnalClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    akun<T extends AkunDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AkunDefaultArgs<ExtArgs>>): Prisma__AkunClient<$Result.GetResult<Prisma.$AkunPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    pesanan_pembelian<T extends PesananPembelianDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PesananPembelianDefaultArgs<ExtArgs>>): Prisma__PesananPembelianClient<$Result.GetResult<Prisma.$PesananPembelianPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    hutang<T extends SupplierDefaultArgs<ExtArgs> = {}>(args?: Subset<T, SupplierDefaultArgs<ExtArgs>>): Prisma__SupplierClient<$Result.GetResult<Prisma.$SupplierPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Jurnal model
+   */
+  interface JurnalFieldRefs {
+    readonly id: FieldRef<"Jurnal", 'String'>
+    readonly id_akun: FieldRef<"Jurnal", 'String'>
+    readonly id_pesanan_pembelian: FieldRef<"Jurnal", 'String'>
+    readonly id_hutang: FieldRef<"Jurnal", 'String'>
+    readonly nama_jurnal_umum: FieldRef<"Jurnal", 'String'>
+    readonly debet: FieldRef<"Jurnal", 'Float'>
+    readonly kredit: FieldRef<"Jurnal", 'Float'>
+    readonly created_at: FieldRef<"Jurnal", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Jurnal findUnique
+   */
+  export type JurnalFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Jurnal
+     */
+    select?: JurnalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Jurnal
+     */
+    omit?: JurnalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JurnalInclude<ExtArgs> | null
+    /**
+     * Filter, which Jurnal to fetch.
+     */
+    where: JurnalWhereUniqueInput
+  }
+
+  /**
+   * Jurnal findUniqueOrThrow
+   */
+  export type JurnalFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Jurnal
+     */
+    select?: JurnalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Jurnal
+     */
+    omit?: JurnalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JurnalInclude<ExtArgs> | null
+    /**
+     * Filter, which Jurnal to fetch.
+     */
+    where: JurnalWhereUniqueInput
+  }
+
+  /**
+   * Jurnal findFirst
+   */
+  export type JurnalFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Jurnal
+     */
+    select?: JurnalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Jurnal
+     */
+    omit?: JurnalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JurnalInclude<ExtArgs> | null
+    /**
+     * Filter, which Jurnal to fetch.
+     */
+    where?: JurnalWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Jurnals to fetch.
+     */
+    orderBy?: JurnalOrderByWithRelationInput | JurnalOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Jurnals.
+     */
+    cursor?: JurnalWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Jurnals from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Jurnals.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Jurnals.
+     */
+    distinct?: JurnalScalarFieldEnum | JurnalScalarFieldEnum[]
+  }
+
+  /**
+   * Jurnal findFirstOrThrow
+   */
+  export type JurnalFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Jurnal
+     */
+    select?: JurnalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Jurnal
+     */
+    omit?: JurnalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JurnalInclude<ExtArgs> | null
+    /**
+     * Filter, which Jurnal to fetch.
+     */
+    where?: JurnalWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Jurnals to fetch.
+     */
+    orderBy?: JurnalOrderByWithRelationInput | JurnalOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Jurnals.
+     */
+    cursor?: JurnalWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Jurnals from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Jurnals.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Jurnals.
+     */
+    distinct?: JurnalScalarFieldEnum | JurnalScalarFieldEnum[]
+  }
+
+  /**
+   * Jurnal findMany
+   */
+  export type JurnalFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Jurnal
+     */
+    select?: JurnalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Jurnal
+     */
+    omit?: JurnalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JurnalInclude<ExtArgs> | null
+    /**
+     * Filter, which Jurnals to fetch.
+     */
+    where?: JurnalWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Jurnals to fetch.
+     */
+    orderBy?: JurnalOrderByWithRelationInput | JurnalOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Jurnals.
+     */
+    cursor?: JurnalWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Jurnals from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Jurnals.
+     */
+    skip?: number
+    distinct?: JurnalScalarFieldEnum | JurnalScalarFieldEnum[]
+  }
+
+  /**
+   * Jurnal create
+   */
+  export type JurnalCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Jurnal
+     */
+    select?: JurnalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Jurnal
+     */
+    omit?: JurnalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JurnalInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Jurnal.
+     */
+    data: XOR<JurnalCreateInput, JurnalUncheckedCreateInput>
+  }
+
+  /**
+   * Jurnal createMany
+   */
+  export type JurnalCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Jurnals.
+     */
+    data: JurnalCreateManyInput | JurnalCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Jurnal createManyAndReturn
+   */
+  export type JurnalCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Jurnal
+     */
+    select?: JurnalSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Jurnal
+     */
+    omit?: JurnalOmit<ExtArgs> | null
+    /**
+     * The data used to create many Jurnals.
+     */
+    data: JurnalCreateManyInput | JurnalCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JurnalIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Jurnal update
+   */
+  export type JurnalUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Jurnal
+     */
+    select?: JurnalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Jurnal
+     */
+    omit?: JurnalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JurnalInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Jurnal.
+     */
+    data: XOR<JurnalUpdateInput, JurnalUncheckedUpdateInput>
+    /**
+     * Choose, which Jurnal to update.
+     */
+    where: JurnalWhereUniqueInput
+  }
+
+  /**
+   * Jurnal updateMany
+   */
+  export type JurnalUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Jurnals.
+     */
+    data: XOR<JurnalUpdateManyMutationInput, JurnalUncheckedUpdateManyInput>
+    /**
+     * Filter which Jurnals to update
+     */
+    where?: JurnalWhereInput
+    /**
+     * Limit how many Jurnals to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Jurnal updateManyAndReturn
+   */
+  export type JurnalUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Jurnal
+     */
+    select?: JurnalSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Jurnal
+     */
+    omit?: JurnalOmit<ExtArgs> | null
+    /**
+     * The data used to update Jurnals.
+     */
+    data: XOR<JurnalUpdateManyMutationInput, JurnalUncheckedUpdateManyInput>
+    /**
+     * Filter which Jurnals to update
+     */
+    where?: JurnalWhereInput
+    /**
+     * Limit how many Jurnals to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JurnalIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Jurnal upsert
+   */
+  export type JurnalUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Jurnal
+     */
+    select?: JurnalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Jurnal
+     */
+    omit?: JurnalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JurnalInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Jurnal to update in case it exists.
+     */
+    where: JurnalWhereUniqueInput
+    /**
+     * In case the Jurnal found by the `where` argument doesn't exist, create a new Jurnal with this data.
+     */
+    create: XOR<JurnalCreateInput, JurnalUncheckedCreateInput>
+    /**
+     * In case the Jurnal was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<JurnalUpdateInput, JurnalUncheckedUpdateInput>
+  }
+
+  /**
+   * Jurnal delete
+   */
+  export type JurnalDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Jurnal
+     */
+    select?: JurnalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Jurnal
+     */
+    omit?: JurnalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JurnalInclude<ExtArgs> | null
+    /**
+     * Filter which Jurnal to delete.
+     */
+    where: JurnalWhereUniqueInput
+  }
+
+  /**
+   * Jurnal deleteMany
+   */
+  export type JurnalDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Jurnals to delete
+     */
+    where?: JurnalWhereInput
+    /**
+     * Limit how many Jurnals to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Jurnal without action
+   */
+  export type JurnalDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Jurnal
+     */
+    select?: JurnalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Jurnal
+     */
+    omit?: JurnalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JurnalInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model BukuBesar
+   */
+
+  export type AggregateBukuBesar = {
+    _count: BukuBesarCountAggregateOutputType | null
+    _avg: BukuBesarAvgAggregateOutputType | null
+    _sum: BukuBesarSumAggregateOutputType | null
+    _min: BukuBesarMinAggregateOutputType | null
+    _max: BukuBesarMaxAggregateOutputType | null
+  }
+
+  export type BukuBesarAvgAggregateOutputType = {
+    debet: number | null
+    kredit: number | null
+    saldo: number | null
+  }
+
+  export type BukuBesarSumAggregateOutputType = {
+    debet: number | null
+    kredit: number | null
+    saldo: number | null
+  }
+
+  export type BukuBesarMinAggregateOutputType = {
+    id: string | null
+    id_akun: string | null
+    id_pesanan_pembelian: string | null
+    id_hutang: string | null
+    nama_buku_besar: string | null
+    debet: number | null
+    kredit: number | null
+    saldo: number | null
+    created_at: Date | null
+  }
+
+  export type BukuBesarMaxAggregateOutputType = {
+    id: string | null
+    id_akun: string | null
+    id_pesanan_pembelian: string | null
+    id_hutang: string | null
+    nama_buku_besar: string | null
+    debet: number | null
+    kredit: number | null
+    saldo: number | null
+    created_at: Date | null
+  }
+
+  export type BukuBesarCountAggregateOutputType = {
+    id: number
+    id_akun: number
+    id_pesanan_pembelian: number
+    id_hutang: number
+    nama_buku_besar: number
+    debet: number
+    kredit: number
+    saldo: number
+    created_at: number
+    _all: number
+  }
+
+
+  export type BukuBesarAvgAggregateInputType = {
+    debet?: true
+    kredit?: true
+    saldo?: true
+  }
+
+  export type BukuBesarSumAggregateInputType = {
+    debet?: true
+    kredit?: true
+    saldo?: true
+  }
+
+  export type BukuBesarMinAggregateInputType = {
+    id?: true
+    id_akun?: true
+    id_pesanan_pembelian?: true
+    id_hutang?: true
+    nama_buku_besar?: true
+    debet?: true
+    kredit?: true
+    saldo?: true
+    created_at?: true
+  }
+
+  export type BukuBesarMaxAggregateInputType = {
+    id?: true
+    id_akun?: true
+    id_pesanan_pembelian?: true
+    id_hutang?: true
+    nama_buku_besar?: true
+    debet?: true
+    kredit?: true
+    saldo?: true
+    created_at?: true
+  }
+
+  export type BukuBesarCountAggregateInputType = {
+    id?: true
+    id_akun?: true
+    id_pesanan_pembelian?: true
+    id_hutang?: true
+    nama_buku_besar?: true
+    debet?: true
+    kredit?: true
+    saldo?: true
+    created_at?: true
+    _all?: true
+  }
+
+  export type BukuBesarAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which BukuBesar to aggregate.
+     */
+    where?: BukuBesarWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BukuBesars to fetch.
+     */
+    orderBy?: BukuBesarOrderByWithRelationInput | BukuBesarOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: BukuBesarWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BukuBesars from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BukuBesars.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned BukuBesars
+    **/
+    _count?: true | BukuBesarCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: BukuBesarAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: BukuBesarSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: BukuBesarMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: BukuBesarMaxAggregateInputType
+  }
+
+  export type GetBukuBesarAggregateType<T extends BukuBesarAggregateArgs> = {
+        [P in keyof T & keyof AggregateBukuBesar]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateBukuBesar[P]>
+      : GetScalarType<T[P], AggregateBukuBesar[P]>
+  }
+
+
+
+
+  export type BukuBesarGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: BukuBesarWhereInput
+    orderBy?: BukuBesarOrderByWithAggregationInput | BukuBesarOrderByWithAggregationInput[]
+    by: BukuBesarScalarFieldEnum[] | BukuBesarScalarFieldEnum
+    having?: BukuBesarScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: BukuBesarCountAggregateInputType | true
+    _avg?: BukuBesarAvgAggregateInputType
+    _sum?: BukuBesarSumAggregateInputType
+    _min?: BukuBesarMinAggregateInputType
+    _max?: BukuBesarMaxAggregateInputType
+  }
+
+  export type BukuBesarGroupByOutputType = {
+    id: string
+    id_akun: string
+    id_pesanan_pembelian: string
+    id_hutang: string
+    nama_buku_besar: string
+    debet: number
+    kredit: number
+    saldo: number
+    created_at: Date
+    _count: BukuBesarCountAggregateOutputType | null
+    _avg: BukuBesarAvgAggregateOutputType | null
+    _sum: BukuBesarSumAggregateOutputType | null
+    _min: BukuBesarMinAggregateOutputType | null
+    _max: BukuBesarMaxAggregateOutputType | null
+  }
+
+  type GetBukuBesarGroupByPayload<T extends BukuBesarGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<BukuBesarGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof BukuBesarGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], BukuBesarGroupByOutputType[P]>
+            : GetScalarType<T[P], BukuBesarGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type BukuBesarSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    id_akun?: boolean
+    id_pesanan_pembelian?: boolean
+    id_hutang?: boolean
+    nama_buku_besar?: boolean
+    debet?: boolean
+    kredit?: boolean
+    saldo?: boolean
+    created_at?: boolean
+    akun?: boolean | AkunDefaultArgs<ExtArgs>
+    pesanan_pembelian?: boolean | PesananPembelianDefaultArgs<ExtArgs>
+    hutang?: boolean | SupplierDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["bukuBesar"]>
+
+  export type BukuBesarSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    id_akun?: boolean
+    id_pesanan_pembelian?: boolean
+    id_hutang?: boolean
+    nama_buku_besar?: boolean
+    debet?: boolean
+    kredit?: boolean
+    saldo?: boolean
+    created_at?: boolean
+    akun?: boolean | AkunDefaultArgs<ExtArgs>
+    pesanan_pembelian?: boolean | PesananPembelianDefaultArgs<ExtArgs>
+    hutang?: boolean | SupplierDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["bukuBesar"]>
+
+  export type BukuBesarSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    id_akun?: boolean
+    id_pesanan_pembelian?: boolean
+    id_hutang?: boolean
+    nama_buku_besar?: boolean
+    debet?: boolean
+    kredit?: boolean
+    saldo?: boolean
+    created_at?: boolean
+    akun?: boolean | AkunDefaultArgs<ExtArgs>
+    pesanan_pembelian?: boolean | PesananPembelianDefaultArgs<ExtArgs>
+    hutang?: boolean | SupplierDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["bukuBesar"]>
+
+  export type BukuBesarSelectScalar = {
+    id?: boolean
+    id_akun?: boolean
+    id_pesanan_pembelian?: boolean
+    id_hutang?: boolean
+    nama_buku_besar?: boolean
+    debet?: boolean
+    kredit?: boolean
+    saldo?: boolean
+    created_at?: boolean
+  }
+
+  export type BukuBesarOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "id_akun" | "id_pesanan_pembelian" | "id_hutang" | "nama_buku_besar" | "debet" | "kredit" | "saldo" | "created_at", ExtArgs["result"]["bukuBesar"]>
+  export type BukuBesarInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    akun?: boolean | AkunDefaultArgs<ExtArgs>
+    pesanan_pembelian?: boolean | PesananPembelianDefaultArgs<ExtArgs>
+    hutang?: boolean | SupplierDefaultArgs<ExtArgs>
+  }
+  export type BukuBesarIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    akun?: boolean | AkunDefaultArgs<ExtArgs>
+    pesanan_pembelian?: boolean | PesananPembelianDefaultArgs<ExtArgs>
+    hutang?: boolean | SupplierDefaultArgs<ExtArgs>
+  }
+  export type BukuBesarIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    akun?: boolean | AkunDefaultArgs<ExtArgs>
+    pesanan_pembelian?: boolean | PesananPembelianDefaultArgs<ExtArgs>
+    hutang?: boolean | SupplierDefaultArgs<ExtArgs>
+  }
+
+  export type $BukuBesarPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "BukuBesar"
+    objects: {
+      akun: Prisma.$AkunPayload<ExtArgs>
+      pesanan_pembelian: Prisma.$PesananPembelianPayload<ExtArgs>
+      hutang: Prisma.$SupplierPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      id_akun: string
+      id_pesanan_pembelian: string
+      id_hutang: string
+      nama_buku_besar: string
+      debet: number
+      kredit: number
+      saldo: number
+      created_at: Date
+    }, ExtArgs["result"]["bukuBesar"]>
+    composites: {}
+  }
+
+  type BukuBesarGetPayload<S extends boolean | null | undefined | BukuBesarDefaultArgs> = $Result.GetResult<Prisma.$BukuBesarPayload, S>
+
+  type BukuBesarCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<BukuBesarFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: BukuBesarCountAggregateInputType | true
+    }
+
+  export interface BukuBesarDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['BukuBesar'], meta: { name: 'BukuBesar' } }
+    /**
+     * Find zero or one BukuBesar that matches the filter.
+     * @param {BukuBesarFindUniqueArgs} args - Arguments to find a BukuBesar
+     * @example
+     * // Get one BukuBesar
+     * const bukuBesar = await prisma.bukuBesar.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends BukuBesarFindUniqueArgs>(args: SelectSubset<T, BukuBesarFindUniqueArgs<ExtArgs>>): Prisma__BukuBesarClient<$Result.GetResult<Prisma.$BukuBesarPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one BukuBesar that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {BukuBesarFindUniqueOrThrowArgs} args - Arguments to find a BukuBesar
+     * @example
+     * // Get one BukuBesar
+     * const bukuBesar = await prisma.bukuBesar.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends BukuBesarFindUniqueOrThrowArgs>(args: SelectSubset<T, BukuBesarFindUniqueOrThrowArgs<ExtArgs>>): Prisma__BukuBesarClient<$Result.GetResult<Prisma.$BukuBesarPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first BukuBesar that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BukuBesarFindFirstArgs} args - Arguments to find a BukuBesar
+     * @example
+     * // Get one BukuBesar
+     * const bukuBesar = await prisma.bukuBesar.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends BukuBesarFindFirstArgs>(args?: SelectSubset<T, BukuBesarFindFirstArgs<ExtArgs>>): Prisma__BukuBesarClient<$Result.GetResult<Prisma.$BukuBesarPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first BukuBesar that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BukuBesarFindFirstOrThrowArgs} args - Arguments to find a BukuBesar
+     * @example
+     * // Get one BukuBesar
+     * const bukuBesar = await prisma.bukuBesar.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends BukuBesarFindFirstOrThrowArgs>(args?: SelectSubset<T, BukuBesarFindFirstOrThrowArgs<ExtArgs>>): Prisma__BukuBesarClient<$Result.GetResult<Prisma.$BukuBesarPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more BukuBesars that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BukuBesarFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all BukuBesars
+     * const bukuBesars = await prisma.bukuBesar.findMany()
+     * 
+     * // Get first 10 BukuBesars
+     * const bukuBesars = await prisma.bukuBesar.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const bukuBesarWithIdOnly = await prisma.bukuBesar.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends BukuBesarFindManyArgs>(args?: SelectSubset<T, BukuBesarFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BukuBesarPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a BukuBesar.
+     * @param {BukuBesarCreateArgs} args - Arguments to create a BukuBesar.
+     * @example
+     * // Create one BukuBesar
+     * const BukuBesar = await prisma.bukuBesar.create({
+     *   data: {
+     *     // ... data to create a BukuBesar
+     *   }
+     * })
+     * 
+     */
+    create<T extends BukuBesarCreateArgs>(args: SelectSubset<T, BukuBesarCreateArgs<ExtArgs>>): Prisma__BukuBesarClient<$Result.GetResult<Prisma.$BukuBesarPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many BukuBesars.
+     * @param {BukuBesarCreateManyArgs} args - Arguments to create many BukuBesars.
+     * @example
+     * // Create many BukuBesars
+     * const bukuBesar = await prisma.bukuBesar.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends BukuBesarCreateManyArgs>(args?: SelectSubset<T, BukuBesarCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many BukuBesars and returns the data saved in the database.
+     * @param {BukuBesarCreateManyAndReturnArgs} args - Arguments to create many BukuBesars.
+     * @example
+     * // Create many BukuBesars
+     * const bukuBesar = await prisma.bukuBesar.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many BukuBesars and only return the `id`
+     * const bukuBesarWithIdOnly = await prisma.bukuBesar.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends BukuBesarCreateManyAndReturnArgs>(args?: SelectSubset<T, BukuBesarCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BukuBesarPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a BukuBesar.
+     * @param {BukuBesarDeleteArgs} args - Arguments to delete one BukuBesar.
+     * @example
+     * // Delete one BukuBesar
+     * const BukuBesar = await prisma.bukuBesar.delete({
+     *   where: {
+     *     // ... filter to delete one BukuBesar
+     *   }
+     * })
+     * 
+     */
+    delete<T extends BukuBesarDeleteArgs>(args: SelectSubset<T, BukuBesarDeleteArgs<ExtArgs>>): Prisma__BukuBesarClient<$Result.GetResult<Prisma.$BukuBesarPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one BukuBesar.
+     * @param {BukuBesarUpdateArgs} args - Arguments to update one BukuBesar.
+     * @example
+     * // Update one BukuBesar
+     * const bukuBesar = await prisma.bukuBesar.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends BukuBesarUpdateArgs>(args: SelectSubset<T, BukuBesarUpdateArgs<ExtArgs>>): Prisma__BukuBesarClient<$Result.GetResult<Prisma.$BukuBesarPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more BukuBesars.
+     * @param {BukuBesarDeleteManyArgs} args - Arguments to filter BukuBesars to delete.
+     * @example
+     * // Delete a few BukuBesars
+     * const { count } = await prisma.bukuBesar.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends BukuBesarDeleteManyArgs>(args?: SelectSubset<T, BukuBesarDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more BukuBesars.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BukuBesarUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many BukuBesars
+     * const bukuBesar = await prisma.bukuBesar.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends BukuBesarUpdateManyArgs>(args: SelectSubset<T, BukuBesarUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more BukuBesars and returns the data updated in the database.
+     * @param {BukuBesarUpdateManyAndReturnArgs} args - Arguments to update many BukuBesars.
+     * @example
+     * // Update many BukuBesars
+     * const bukuBesar = await prisma.bukuBesar.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more BukuBesars and only return the `id`
+     * const bukuBesarWithIdOnly = await prisma.bukuBesar.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends BukuBesarUpdateManyAndReturnArgs>(args: SelectSubset<T, BukuBesarUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BukuBesarPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one BukuBesar.
+     * @param {BukuBesarUpsertArgs} args - Arguments to update or create a BukuBesar.
+     * @example
+     * // Update or create a BukuBesar
+     * const bukuBesar = await prisma.bukuBesar.upsert({
+     *   create: {
+     *     // ... data to create a BukuBesar
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the BukuBesar we want to update
+     *   }
+     * })
+     */
+    upsert<T extends BukuBesarUpsertArgs>(args: SelectSubset<T, BukuBesarUpsertArgs<ExtArgs>>): Prisma__BukuBesarClient<$Result.GetResult<Prisma.$BukuBesarPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of BukuBesars.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BukuBesarCountArgs} args - Arguments to filter BukuBesars to count.
+     * @example
+     * // Count the number of BukuBesars
+     * const count = await prisma.bukuBesar.count({
+     *   where: {
+     *     // ... the filter for the BukuBesars we want to count
+     *   }
+     * })
+    **/
+    count<T extends BukuBesarCountArgs>(
+      args?: Subset<T, BukuBesarCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], BukuBesarCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a BukuBesar.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BukuBesarAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends BukuBesarAggregateArgs>(args: Subset<T, BukuBesarAggregateArgs>): Prisma.PrismaPromise<GetBukuBesarAggregateType<T>>
+
+    /**
+     * Group by BukuBesar.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BukuBesarGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends BukuBesarGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: BukuBesarGroupByArgs['orderBy'] }
+        : { orderBy?: BukuBesarGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, BukuBesarGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetBukuBesarGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the BukuBesar model
+   */
+  readonly fields: BukuBesarFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for BukuBesar.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__BukuBesarClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    akun<T extends AkunDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AkunDefaultArgs<ExtArgs>>): Prisma__AkunClient<$Result.GetResult<Prisma.$AkunPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    pesanan_pembelian<T extends PesananPembelianDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PesananPembelianDefaultArgs<ExtArgs>>): Prisma__PesananPembelianClient<$Result.GetResult<Prisma.$PesananPembelianPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    hutang<T extends SupplierDefaultArgs<ExtArgs> = {}>(args?: Subset<T, SupplierDefaultArgs<ExtArgs>>): Prisma__SupplierClient<$Result.GetResult<Prisma.$SupplierPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the BukuBesar model
+   */
+  interface BukuBesarFieldRefs {
+    readonly id: FieldRef<"BukuBesar", 'String'>
+    readonly id_akun: FieldRef<"BukuBesar", 'String'>
+    readonly id_pesanan_pembelian: FieldRef<"BukuBesar", 'String'>
+    readonly id_hutang: FieldRef<"BukuBesar", 'String'>
+    readonly nama_buku_besar: FieldRef<"BukuBesar", 'String'>
+    readonly debet: FieldRef<"BukuBesar", 'Float'>
+    readonly kredit: FieldRef<"BukuBesar", 'Float'>
+    readonly saldo: FieldRef<"BukuBesar", 'Float'>
+    readonly created_at: FieldRef<"BukuBesar", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * BukuBesar findUnique
+   */
+  export type BukuBesarFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BukuBesar
+     */
+    select?: BukuBesarSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BukuBesar
+     */
+    omit?: BukuBesarOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BukuBesarInclude<ExtArgs> | null
+    /**
+     * Filter, which BukuBesar to fetch.
+     */
+    where: BukuBesarWhereUniqueInput
+  }
+
+  /**
+   * BukuBesar findUniqueOrThrow
+   */
+  export type BukuBesarFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BukuBesar
+     */
+    select?: BukuBesarSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BukuBesar
+     */
+    omit?: BukuBesarOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BukuBesarInclude<ExtArgs> | null
+    /**
+     * Filter, which BukuBesar to fetch.
+     */
+    where: BukuBesarWhereUniqueInput
+  }
+
+  /**
+   * BukuBesar findFirst
+   */
+  export type BukuBesarFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BukuBesar
+     */
+    select?: BukuBesarSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BukuBesar
+     */
+    omit?: BukuBesarOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BukuBesarInclude<ExtArgs> | null
+    /**
+     * Filter, which BukuBesar to fetch.
+     */
+    where?: BukuBesarWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BukuBesars to fetch.
+     */
+    orderBy?: BukuBesarOrderByWithRelationInput | BukuBesarOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for BukuBesars.
+     */
+    cursor?: BukuBesarWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BukuBesars from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BukuBesars.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of BukuBesars.
+     */
+    distinct?: BukuBesarScalarFieldEnum | BukuBesarScalarFieldEnum[]
+  }
+
+  /**
+   * BukuBesar findFirstOrThrow
+   */
+  export type BukuBesarFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BukuBesar
+     */
+    select?: BukuBesarSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BukuBesar
+     */
+    omit?: BukuBesarOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BukuBesarInclude<ExtArgs> | null
+    /**
+     * Filter, which BukuBesar to fetch.
+     */
+    where?: BukuBesarWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BukuBesars to fetch.
+     */
+    orderBy?: BukuBesarOrderByWithRelationInput | BukuBesarOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for BukuBesars.
+     */
+    cursor?: BukuBesarWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BukuBesars from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BukuBesars.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of BukuBesars.
+     */
+    distinct?: BukuBesarScalarFieldEnum | BukuBesarScalarFieldEnum[]
+  }
+
+  /**
+   * BukuBesar findMany
+   */
+  export type BukuBesarFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BukuBesar
+     */
+    select?: BukuBesarSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BukuBesar
+     */
+    omit?: BukuBesarOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BukuBesarInclude<ExtArgs> | null
+    /**
+     * Filter, which BukuBesars to fetch.
+     */
+    where?: BukuBesarWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BukuBesars to fetch.
+     */
+    orderBy?: BukuBesarOrderByWithRelationInput | BukuBesarOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing BukuBesars.
+     */
+    cursor?: BukuBesarWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BukuBesars from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BukuBesars.
+     */
+    skip?: number
+    distinct?: BukuBesarScalarFieldEnum | BukuBesarScalarFieldEnum[]
+  }
+
+  /**
+   * BukuBesar create
+   */
+  export type BukuBesarCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BukuBesar
+     */
+    select?: BukuBesarSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BukuBesar
+     */
+    omit?: BukuBesarOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BukuBesarInclude<ExtArgs> | null
+    /**
+     * The data needed to create a BukuBesar.
+     */
+    data: XOR<BukuBesarCreateInput, BukuBesarUncheckedCreateInput>
+  }
+
+  /**
+   * BukuBesar createMany
+   */
+  export type BukuBesarCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many BukuBesars.
+     */
+    data: BukuBesarCreateManyInput | BukuBesarCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * BukuBesar createManyAndReturn
+   */
+  export type BukuBesarCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BukuBesar
+     */
+    select?: BukuBesarSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the BukuBesar
+     */
+    omit?: BukuBesarOmit<ExtArgs> | null
+    /**
+     * The data used to create many BukuBesars.
+     */
+    data: BukuBesarCreateManyInput | BukuBesarCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BukuBesarIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * BukuBesar update
+   */
+  export type BukuBesarUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BukuBesar
+     */
+    select?: BukuBesarSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BukuBesar
+     */
+    omit?: BukuBesarOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BukuBesarInclude<ExtArgs> | null
+    /**
+     * The data needed to update a BukuBesar.
+     */
+    data: XOR<BukuBesarUpdateInput, BukuBesarUncheckedUpdateInput>
+    /**
+     * Choose, which BukuBesar to update.
+     */
+    where: BukuBesarWhereUniqueInput
+  }
+
+  /**
+   * BukuBesar updateMany
+   */
+  export type BukuBesarUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update BukuBesars.
+     */
+    data: XOR<BukuBesarUpdateManyMutationInput, BukuBesarUncheckedUpdateManyInput>
+    /**
+     * Filter which BukuBesars to update
+     */
+    where?: BukuBesarWhereInput
+    /**
+     * Limit how many BukuBesars to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * BukuBesar updateManyAndReturn
+   */
+  export type BukuBesarUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BukuBesar
+     */
+    select?: BukuBesarSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the BukuBesar
+     */
+    omit?: BukuBesarOmit<ExtArgs> | null
+    /**
+     * The data used to update BukuBesars.
+     */
+    data: XOR<BukuBesarUpdateManyMutationInput, BukuBesarUncheckedUpdateManyInput>
+    /**
+     * Filter which BukuBesars to update
+     */
+    where?: BukuBesarWhereInput
+    /**
+     * Limit how many BukuBesars to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BukuBesarIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * BukuBesar upsert
+   */
+  export type BukuBesarUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BukuBesar
+     */
+    select?: BukuBesarSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BukuBesar
+     */
+    omit?: BukuBesarOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BukuBesarInclude<ExtArgs> | null
+    /**
+     * The filter to search for the BukuBesar to update in case it exists.
+     */
+    where: BukuBesarWhereUniqueInput
+    /**
+     * In case the BukuBesar found by the `where` argument doesn't exist, create a new BukuBesar with this data.
+     */
+    create: XOR<BukuBesarCreateInput, BukuBesarUncheckedCreateInput>
+    /**
+     * In case the BukuBesar was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<BukuBesarUpdateInput, BukuBesarUncheckedUpdateInput>
+  }
+
+  /**
+   * BukuBesar delete
+   */
+  export type BukuBesarDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BukuBesar
+     */
+    select?: BukuBesarSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BukuBesar
+     */
+    omit?: BukuBesarOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BukuBesarInclude<ExtArgs> | null
+    /**
+     * Filter which BukuBesar to delete.
+     */
+    where: BukuBesarWhereUniqueInput
+  }
+
+  /**
+   * BukuBesar deleteMany
+   */
+  export type BukuBesarDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which BukuBesars to delete
+     */
+    where?: BukuBesarWhereInput
+    /**
+     * Limit how many BukuBesars to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * BukuBesar without action
+   */
+  export type BukuBesarDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BukuBesar
+     */
+    select?: BukuBesarSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BukuBesar
+     */
+    omit?: BukuBesarOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BukuBesarInclude<ExtArgs> | null
   }
 
 
@@ -7419,70 +13356,132 @@ export namespace Prisma {
   export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
 
 
+  export const RoleScalarFieldEnum: {
+    id: 'id',
+    name: 'name',
+    created_at: 'created_at'
+  };
+
+  export type RoleScalarFieldEnum = (typeof RoleScalarFieldEnum)[keyof typeof RoleScalarFieldEnum]
+
+
   export const UserScalarFieldEnum: {
     id: 'id',
     name: 'name',
     email: 'email',
     password: 'password',
-    role: 'role',
-    createdAt: 'createdAt'
+    id_role: 'id_role',
+    created_at: 'created_at'
   };
 
   export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
 
 
-  export const PurchaseRequestScalarFieldEnum: {
+  export const AkunScalarFieldEnum: {
     id: 'id',
-    item: 'item',
-    quantity: 'quantity',
-    status: 'status',
-    createdAt: 'createdAt'
+    kode: 'kode',
+    nama: 'nama',
+    total: 'total',
+    created_at: 'created_at',
+    deleted_at: 'deleted_at'
   };
 
-  export type PurchaseRequestScalarFieldEnum = (typeof PurchaseRequestScalarFieldEnum)[keyof typeof PurchaseRequestScalarFieldEnum]
+  export type AkunScalarFieldEnum = (typeof AkunScalarFieldEnum)[keyof typeof AkunScalarFieldEnum]
 
 
-  export const PurchaseOrderScalarFieldEnum: {
+  export const PermintaanPembelianScalarFieldEnum: {
     id: 'id',
-    prId: 'prId',
-    vendor: 'vendor',
-    amount: 'amount',
-    createdAt: 'createdAt'
+    nama_produk: 'nama_produk',
+    harga: 'harga',
+    created_at: 'created_at',
+    deleted_at: 'deleted_at'
   };
 
-  export type PurchaseOrderScalarFieldEnum = (typeof PurchaseOrderScalarFieldEnum)[keyof typeof PurchaseOrderScalarFieldEnum]
+  export type PermintaanPembelianScalarFieldEnum = (typeof PermintaanPembelianScalarFieldEnum)[keyof typeof PermintaanPembelianScalarFieldEnum]
 
 
-  export const GoodsReceiptScalarFieldEnum: {
+  export const SupplierScalarFieldEnum: {
     id: 'id',
-    poId: 'poId',
-    received: 'received',
-    createdAt: 'createdAt'
+    nama: 'nama',
+    telp: 'telp',
+    saldo_hutang: 'saldo_hutang',
+    created_at: 'created_at',
+    deleted_at: 'deleted_at'
   };
 
-  export type GoodsReceiptScalarFieldEnum = (typeof GoodsReceiptScalarFieldEnum)[keyof typeof GoodsReceiptScalarFieldEnum]
+  export type SupplierScalarFieldEnum = (typeof SupplierScalarFieldEnum)[keyof typeof SupplierScalarFieldEnum]
 
 
-  export const InvoiceScalarFieldEnum: {
+  export const PesananPembelianScalarFieldEnum: {
     id: 'id',
-    grId: 'grId',
-    invoiceNo: 'invoiceNo',
-    amount: 'amount',
-    createdAt: 'createdAt'
+    id_akun: 'id_akun',
+    id_supplier: 'id_supplier',
+    id_permintaan_pembelian: 'id_permintaan_pembelian',
+    invoice: 'invoice',
+    nama_pesanan: 'nama_pesanan',
+    total: 'total',
+    tipe_pembayaran: 'tipe_pembayaran',
+    nominal_pembayaran: 'nominal_pembayaran',
+    tanggal_jatuh_tempo: 'tanggal_jatuh_tempo',
+    created_at: 'created_at'
   };
 
-  export type InvoiceScalarFieldEnum = (typeof InvoiceScalarFieldEnum)[keyof typeof InvoiceScalarFieldEnum]
+  export type PesananPembelianScalarFieldEnum = (typeof PesananPembelianScalarFieldEnum)[keyof typeof PesananPembelianScalarFieldEnum]
 
 
-  export const PaymentScalarFieldEnum: {
+  export const PenerimaanBarangScalarFieldEnum: {
     id: 'id',
-    invoiceId: 'invoiceId',
-    paid: 'paid',
-    paidDate: 'paidDate',
-    createdAt: 'createdAt'
+    id_pesanan_pembelian: 'id_pesanan_pembelian',
+    tanggal_penerimaan: 'tanggal_penerimaan',
+    invoice_no: 'invoice_no',
+    nama_produk: 'nama_produk',
+    kuantitas: 'kuantitas',
+    status_pembayaran: 'status_pembayaran',
+    created_at: 'created_at'
   };
 
-  export type PaymentScalarFieldEnum = (typeof PaymentScalarFieldEnum)[keyof typeof PaymentScalarFieldEnum]
+  export type PenerimaanBarangScalarFieldEnum = (typeof PenerimaanBarangScalarFieldEnum)[keyof typeof PenerimaanBarangScalarFieldEnum]
+
+
+  export const PembayaranScalarFieldEnum: {
+    id: 'id',
+    id_pesanan_pembelian: 'id_pesanan_pembelian',
+    invoice_pembayaran_hutang: 'invoice_pembayaran_hutang',
+    nama_pembayaran_hutang: 'nama_pembayaran_hutang',
+    nominal_pembayaran_hutang: 'nominal_pembayaran_hutang',
+    created_at: 'created_at'
+  };
+
+  export type PembayaranScalarFieldEnum = (typeof PembayaranScalarFieldEnum)[keyof typeof PembayaranScalarFieldEnum]
+
+
+  export const JurnalScalarFieldEnum: {
+    id: 'id',
+    id_akun: 'id_akun',
+    id_pesanan_pembelian: 'id_pesanan_pembelian',
+    id_hutang: 'id_hutang',
+    nama_jurnal_umum: 'nama_jurnal_umum',
+    debet: 'debet',
+    kredit: 'kredit',
+    created_at: 'created_at'
+  };
+
+  export type JurnalScalarFieldEnum = (typeof JurnalScalarFieldEnum)[keyof typeof JurnalScalarFieldEnum]
+
+
+  export const BukuBesarScalarFieldEnum: {
+    id: 'id',
+    id_akun: 'id_akun',
+    id_pesanan_pembelian: 'id_pesanan_pembelian',
+    id_hutang: 'id_hutang',
+    nama_buku_besar: 'nama_buku_besar',
+    debet: 'debet',
+    kredit: 'kredit',
+    saldo: 'saldo',
+    created_at: 'created_at'
+  };
+
+  export type BukuBesarScalarFieldEnum = (typeof BukuBesarScalarFieldEnum)[keyof typeof BukuBesarScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -7529,20 +13528,6 @@ export namespace Prisma {
 
 
   /**
-   * Reference to a field of type 'Role'
-   */
-  export type EnumRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Role'>
-    
-
-
-  /**
-   * Reference to a field of type 'Role[]'
-   */
-  export type ListEnumRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Role[]'>
-    
-
-
-  /**
    * Reference to a field of type 'DateTime'
    */
   export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
@@ -7553,20 +13538,6 @@ export namespace Prisma {
    * Reference to a field of type 'DateTime[]'
    */
   export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
-    
-
-
-  /**
-   * Reference to a field of type 'Int'
-   */
-  export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
-    
-
-
-  /**
-   * Reference to a field of type 'Int[]'
-   */
-  export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
     
 
 
@@ -7585,14 +13556,80 @@ export namespace Prisma {
 
 
   /**
-   * Reference to a field of type 'Boolean'
+   * Reference to a field of type 'Int'
    */
-  export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
+  export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
+    
+
+
+  /**
+   * Reference to a field of type 'Int[]'
+   */
+  export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'TipePembayaran'
+   */
+  export type EnumTipePembayaranFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TipePembayaran'>
+    
+
+
+  /**
+   * Reference to a field of type 'TipePembayaran[]'
+   */
+  export type ListEnumTipePembayaranFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TipePembayaran[]'>
     
   /**
    * Deep Input Types
    */
 
+
+  export type RoleWhereInput = {
+    AND?: RoleWhereInput | RoleWhereInput[]
+    OR?: RoleWhereInput[]
+    NOT?: RoleWhereInput | RoleWhereInput[]
+    id?: StringFilter<"Role"> | string
+    name?: StringFilter<"Role"> | string
+    created_at?: DateTimeFilter<"Role"> | Date | string
+    users?: UserListRelationFilter
+  }
+
+  export type RoleOrderByWithRelationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    created_at?: SortOrder
+    users?: UserOrderByRelationAggregateInput
+  }
+
+  export type RoleWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: RoleWhereInput | RoleWhereInput[]
+    OR?: RoleWhereInput[]
+    NOT?: RoleWhereInput | RoleWhereInput[]
+    name?: StringFilter<"Role"> | string
+    created_at?: DateTimeFilter<"Role"> | Date | string
+    users?: UserListRelationFilter
+  }, "id">
+
+  export type RoleOrderByWithAggregationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    created_at?: SortOrder
+    _count?: RoleCountOrderByAggregateInput
+    _max?: RoleMaxOrderByAggregateInput
+    _min?: RoleMinOrderByAggregateInput
+  }
+
+  export type RoleScalarWhereWithAggregatesInput = {
+    AND?: RoleScalarWhereWithAggregatesInput | RoleScalarWhereWithAggregatesInput[]
+    OR?: RoleScalarWhereWithAggregatesInput[]
+    NOT?: RoleScalarWhereWithAggregatesInput | RoleScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Role"> | string
+    name?: StringWithAggregatesFilter<"Role"> | string
+    created_at?: DateTimeWithAggregatesFilter<"Role"> | Date | string
+  }
 
   export type UserWhereInput = {
     AND?: UserWhereInput | UserWhereInput[]
@@ -7602,8 +13639,9 @@ export namespace Prisma {
     name?: StringFilter<"User"> | string
     email?: StringFilter<"User"> | string
     password?: StringFilter<"User"> | string
-    role?: EnumRoleFilter<"User"> | $Enums.Role
-    createdAt?: DateTimeFilter<"User"> | Date | string
+    id_role?: StringFilter<"User"> | string
+    created_at?: DateTimeFilter<"User"> | Date | string
+    role?: XOR<RoleScalarRelationFilter, RoleWhereInput>
   }
 
   export type UserOrderByWithRelationInput = {
@@ -7611,8 +13649,9 @@ export namespace Prisma {
     name?: SortOrder
     email?: SortOrder
     password?: SortOrder
-    role?: SortOrder
-    createdAt?: SortOrder
+    id_role?: SortOrder
+    created_at?: SortOrder
+    role?: RoleOrderByWithRelationInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -7623,8 +13662,9 @@ export namespace Prisma {
     NOT?: UserWhereInput | UserWhereInput[]
     name?: StringFilter<"User"> | string
     password?: StringFilter<"User"> | string
-    role?: EnumRoleFilter<"User"> | $Enums.Role
-    createdAt?: DateTimeFilter<"User"> | Date | string
+    id_role?: StringFilter<"User"> | string
+    created_at?: DateTimeFilter<"User"> | Date | string
+    role?: XOR<RoleScalarRelationFilter, RoleWhereInput>
   }, "id" | "email">
 
   export type UserOrderByWithAggregationInput = {
@@ -7632,8 +13672,8 @@ export namespace Prisma {
     name?: SortOrder
     email?: SortOrder
     password?: SortOrder
-    role?: SortOrder
-    createdAt?: SortOrder
+    id_role?: SortOrder
+    created_at?: SortOrder
     _count?: UserCountOrderByAggregateInput
     _max?: UserMaxOrderByAggregateInput
     _min?: UserMinOrderByAggregateInput
@@ -7647,269 +13687,647 @@ export namespace Prisma {
     name?: StringWithAggregatesFilter<"User"> | string
     email?: StringWithAggregatesFilter<"User"> | string
     password?: StringWithAggregatesFilter<"User"> | string
-    role?: EnumRoleWithAggregatesFilter<"User"> | $Enums.Role
-    createdAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
+    id_role?: StringWithAggregatesFilter<"User"> | string
+    created_at?: DateTimeWithAggregatesFilter<"User"> | Date | string
   }
 
-  export type PurchaseRequestWhereInput = {
-    AND?: PurchaseRequestWhereInput | PurchaseRequestWhereInput[]
-    OR?: PurchaseRequestWhereInput[]
-    NOT?: PurchaseRequestWhereInput | PurchaseRequestWhereInput[]
-    id?: StringFilter<"PurchaseRequest"> | string
-    item?: StringFilter<"PurchaseRequest"> | string
-    quantity?: IntFilter<"PurchaseRequest"> | number
-    status?: StringFilter<"PurchaseRequest"> | string
-    createdAt?: DateTimeFilter<"PurchaseRequest"> | Date | string
+  export type AkunWhereInput = {
+    AND?: AkunWhereInput | AkunWhereInput[]
+    OR?: AkunWhereInput[]
+    NOT?: AkunWhereInput | AkunWhereInput[]
+    id?: StringFilter<"Akun"> | string
+    kode?: StringFilter<"Akun"> | string
+    nama?: StringFilter<"Akun"> | string
+    total?: FloatFilter<"Akun"> | number
+    created_at?: DateTimeFilter<"Akun"> | Date | string
+    deleted_at?: DateTimeNullableFilter<"Akun"> | Date | string | null
+    pesanan_pembelian?: PesananPembelianListRelationFilter
+    jurnal?: JurnalListRelationFilter
+    buku_besar?: BukuBesarListRelationFilter
   }
 
-  export type PurchaseRequestOrderByWithRelationInput = {
+  export type AkunOrderByWithRelationInput = {
     id?: SortOrder
-    item?: SortOrder
-    quantity?: SortOrder
-    status?: SortOrder
-    createdAt?: SortOrder
+    kode?: SortOrder
+    nama?: SortOrder
+    total?: SortOrder
+    created_at?: SortOrder
+    deleted_at?: SortOrderInput | SortOrder
+    pesanan_pembelian?: PesananPembelianOrderByRelationAggregateInput
+    jurnal?: JurnalOrderByRelationAggregateInput
+    buku_besar?: BukuBesarOrderByRelationAggregateInput
   }
 
-  export type PurchaseRequestWhereUniqueInput = Prisma.AtLeast<{
+  export type AkunWhereUniqueInput = Prisma.AtLeast<{
     id?: string
-    AND?: PurchaseRequestWhereInput | PurchaseRequestWhereInput[]
-    OR?: PurchaseRequestWhereInput[]
-    NOT?: PurchaseRequestWhereInput | PurchaseRequestWhereInput[]
-    item?: StringFilter<"PurchaseRequest"> | string
-    quantity?: IntFilter<"PurchaseRequest"> | number
-    status?: StringFilter<"PurchaseRequest"> | string
-    createdAt?: DateTimeFilter<"PurchaseRequest"> | Date | string
+    kode?: string
+    AND?: AkunWhereInput | AkunWhereInput[]
+    OR?: AkunWhereInput[]
+    NOT?: AkunWhereInput | AkunWhereInput[]
+    nama?: StringFilter<"Akun"> | string
+    total?: FloatFilter<"Akun"> | number
+    created_at?: DateTimeFilter<"Akun"> | Date | string
+    deleted_at?: DateTimeNullableFilter<"Akun"> | Date | string | null
+    pesanan_pembelian?: PesananPembelianListRelationFilter
+    jurnal?: JurnalListRelationFilter
+    buku_besar?: BukuBesarListRelationFilter
+  }, "id" | "kode">
+
+  export type AkunOrderByWithAggregationInput = {
+    id?: SortOrder
+    kode?: SortOrder
+    nama?: SortOrder
+    total?: SortOrder
+    created_at?: SortOrder
+    deleted_at?: SortOrderInput | SortOrder
+    _count?: AkunCountOrderByAggregateInput
+    _avg?: AkunAvgOrderByAggregateInput
+    _max?: AkunMaxOrderByAggregateInput
+    _min?: AkunMinOrderByAggregateInput
+    _sum?: AkunSumOrderByAggregateInput
+  }
+
+  export type AkunScalarWhereWithAggregatesInput = {
+    AND?: AkunScalarWhereWithAggregatesInput | AkunScalarWhereWithAggregatesInput[]
+    OR?: AkunScalarWhereWithAggregatesInput[]
+    NOT?: AkunScalarWhereWithAggregatesInput | AkunScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Akun"> | string
+    kode?: StringWithAggregatesFilter<"Akun"> | string
+    nama?: StringWithAggregatesFilter<"Akun"> | string
+    total?: FloatWithAggregatesFilter<"Akun"> | number
+    created_at?: DateTimeWithAggregatesFilter<"Akun"> | Date | string
+    deleted_at?: DateTimeNullableWithAggregatesFilter<"Akun"> | Date | string | null
+  }
+
+  export type PermintaanPembelianWhereInput = {
+    AND?: PermintaanPembelianWhereInput | PermintaanPembelianWhereInput[]
+    OR?: PermintaanPembelianWhereInput[]
+    NOT?: PermintaanPembelianWhereInput | PermintaanPembelianWhereInput[]
+    id?: StringFilter<"PermintaanPembelian"> | string
+    nama_produk?: StringFilter<"PermintaanPembelian"> | string
+    harga?: IntFilter<"PermintaanPembelian"> | number
+    created_at?: DateTimeFilter<"PermintaanPembelian"> | Date | string
+    deleted_at?: DateTimeNullableFilter<"PermintaanPembelian"> | Date | string | null
+    pesanan_pembelian?: PesananPembelianListRelationFilter
+  }
+
+  export type PermintaanPembelianOrderByWithRelationInput = {
+    id?: SortOrder
+    nama_produk?: SortOrder
+    harga?: SortOrder
+    created_at?: SortOrder
+    deleted_at?: SortOrderInput | SortOrder
+    pesanan_pembelian?: PesananPembelianOrderByRelationAggregateInput
+  }
+
+  export type PermintaanPembelianWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: PermintaanPembelianWhereInput | PermintaanPembelianWhereInput[]
+    OR?: PermintaanPembelianWhereInput[]
+    NOT?: PermintaanPembelianWhereInput | PermintaanPembelianWhereInput[]
+    nama_produk?: StringFilter<"PermintaanPembelian"> | string
+    harga?: IntFilter<"PermintaanPembelian"> | number
+    created_at?: DateTimeFilter<"PermintaanPembelian"> | Date | string
+    deleted_at?: DateTimeNullableFilter<"PermintaanPembelian"> | Date | string | null
+    pesanan_pembelian?: PesananPembelianListRelationFilter
   }, "id">
 
-  export type PurchaseRequestOrderByWithAggregationInput = {
+  export type PermintaanPembelianOrderByWithAggregationInput = {
     id?: SortOrder
-    item?: SortOrder
-    quantity?: SortOrder
-    status?: SortOrder
-    createdAt?: SortOrder
-    _count?: PurchaseRequestCountOrderByAggregateInput
-    _avg?: PurchaseRequestAvgOrderByAggregateInput
-    _max?: PurchaseRequestMaxOrderByAggregateInput
-    _min?: PurchaseRequestMinOrderByAggregateInput
-    _sum?: PurchaseRequestSumOrderByAggregateInput
+    nama_produk?: SortOrder
+    harga?: SortOrder
+    created_at?: SortOrder
+    deleted_at?: SortOrderInput | SortOrder
+    _count?: PermintaanPembelianCountOrderByAggregateInput
+    _avg?: PermintaanPembelianAvgOrderByAggregateInput
+    _max?: PermintaanPembelianMaxOrderByAggregateInput
+    _min?: PermintaanPembelianMinOrderByAggregateInput
+    _sum?: PermintaanPembelianSumOrderByAggregateInput
   }
 
-  export type PurchaseRequestScalarWhereWithAggregatesInput = {
-    AND?: PurchaseRequestScalarWhereWithAggregatesInput | PurchaseRequestScalarWhereWithAggregatesInput[]
-    OR?: PurchaseRequestScalarWhereWithAggregatesInput[]
-    NOT?: PurchaseRequestScalarWhereWithAggregatesInput | PurchaseRequestScalarWhereWithAggregatesInput[]
-    id?: StringWithAggregatesFilter<"PurchaseRequest"> | string
-    item?: StringWithAggregatesFilter<"PurchaseRequest"> | string
-    quantity?: IntWithAggregatesFilter<"PurchaseRequest"> | number
-    status?: StringWithAggregatesFilter<"PurchaseRequest"> | string
-    createdAt?: DateTimeWithAggregatesFilter<"PurchaseRequest"> | Date | string
+  export type PermintaanPembelianScalarWhereWithAggregatesInput = {
+    AND?: PermintaanPembelianScalarWhereWithAggregatesInput | PermintaanPembelianScalarWhereWithAggregatesInput[]
+    OR?: PermintaanPembelianScalarWhereWithAggregatesInput[]
+    NOT?: PermintaanPembelianScalarWhereWithAggregatesInput | PermintaanPembelianScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"PermintaanPembelian"> | string
+    nama_produk?: StringWithAggregatesFilter<"PermintaanPembelian"> | string
+    harga?: IntWithAggregatesFilter<"PermintaanPembelian"> | number
+    created_at?: DateTimeWithAggregatesFilter<"PermintaanPembelian"> | Date | string
+    deleted_at?: DateTimeNullableWithAggregatesFilter<"PermintaanPembelian"> | Date | string | null
   }
 
-  export type PurchaseOrderWhereInput = {
-    AND?: PurchaseOrderWhereInput | PurchaseOrderWhereInput[]
-    OR?: PurchaseOrderWhereInput[]
-    NOT?: PurchaseOrderWhereInput | PurchaseOrderWhereInput[]
-    id?: StringFilter<"PurchaseOrder"> | string
-    prId?: StringFilter<"PurchaseOrder"> | string
-    vendor?: StringFilter<"PurchaseOrder"> | string
-    amount?: FloatFilter<"PurchaseOrder"> | number
-    createdAt?: DateTimeFilter<"PurchaseOrder"> | Date | string
+  export type SupplierWhereInput = {
+    AND?: SupplierWhereInput | SupplierWhereInput[]
+    OR?: SupplierWhereInput[]
+    NOT?: SupplierWhereInput | SupplierWhereInput[]
+    id?: StringFilter<"Supplier"> | string
+    nama?: StringFilter<"Supplier"> | string
+    telp?: IntFilter<"Supplier"> | number
+    saldo_hutang?: FloatFilter<"Supplier"> | number
+    created_at?: DateTimeFilter<"Supplier"> | Date | string
+    deleted_at?: DateTimeNullableFilter<"Supplier"> | Date | string | null
+    pesanan_pembelian?: PesananPembelianListRelationFilter
+    jurnal?: JurnalListRelationFilter
+    buku_besar?: BukuBesarListRelationFilter
   }
 
-  export type PurchaseOrderOrderByWithRelationInput = {
+  export type SupplierOrderByWithRelationInput = {
     id?: SortOrder
-    prId?: SortOrder
-    vendor?: SortOrder
-    amount?: SortOrder
-    createdAt?: SortOrder
+    nama?: SortOrder
+    telp?: SortOrder
+    saldo_hutang?: SortOrder
+    created_at?: SortOrder
+    deleted_at?: SortOrderInput | SortOrder
+    pesanan_pembelian?: PesananPembelianOrderByRelationAggregateInput
+    jurnal?: JurnalOrderByRelationAggregateInput
+    buku_besar?: BukuBesarOrderByRelationAggregateInput
   }
 
-  export type PurchaseOrderWhereUniqueInput = Prisma.AtLeast<{
+  export type SupplierWhereUniqueInput = Prisma.AtLeast<{
     id?: string
-    AND?: PurchaseOrderWhereInput | PurchaseOrderWhereInput[]
-    OR?: PurchaseOrderWhereInput[]
-    NOT?: PurchaseOrderWhereInput | PurchaseOrderWhereInput[]
-    prId?: StringFilter<"PurchaseOrder"> | string
-    vendor?: StringFilter<"PurchaseOrder"> | string
-    amount?: FloatFilter<"PurchaseOrder"> | number
-    createdAt?: DateTimeFilter<"PurchaseOrder"> | Date | string
+    AND?: SupplierWhereInput | SupplierWhereInput[]
+    OR?: SupplierWhereInput[]
+    NOT?: SupplierWhereInput | SupplierWhereInput[]
+    nama?: StringFilter<"Supplier"> | string
+    telp?: IntFilter<"Supplier"> | number
+    saldo_hutang?: FloatFilter<"Supplier"> | number
+    created_at?: DateTimeFilter<"Supplier"> | Date | string
+    deleted_at?: DateTimeNullableFilter<"Supplier"> | Date | string | null
+    pesanan_pembelian?: PesananPembelianListRelationFilter
+    jurnal?: JurnalListRelationFilter
+    buku_besar?: BukuBesarListRelationFilter
   }, "id">
 
-  export type PurchaseOrderOrderByWithAggregationInput = {
+  export type SupplierOrderByWithAggregationInput = {
     id?: SortOrder
-    prId?: SortOrder
-    vendor?: SortOrder
-    amount?: SortOrder
-    createdAt?: SortOrder
-    _count?: PurchaseOrderCountOrderByAggregateInput
-    _avg?: PurchaseOrderAvgOrderByAggregateInput
-    _max?: PurchaseOrderMaxOrderByAggregateInput
-    _min?: PurchaseOrderMinOrderByAggregateInput
-    _sum?: PurchaseOrderSumOrderByAggregateInput
+    nama?: SortOrder
+    telp?: SortOrder
+    saldo_hutang?: SortOrder
+    created_at?: SortOrder
+    deleted_at?: SortOrderInput | SortOrder
+    _count?: SupplierCountOrderByAggregateInput
+    _avg?: SupplierAvgOrderByAggregateInput
+    _max?: SupplierMaxOrderByAggregateInput
+    _min?: SupplierMinOrderByAggregateInput
+    _sum?: SupplierSumOrderByAggregateInput
   }
 
-  export type PurchaseOrderScalarWhereWithAggregatesInput = {
-    AND?: PurchaseOrderScalarWhereWithAggregatesInput | PurchaseOrderScalarWhereWithAggregatesInput[]
-    OR?: PurchaseOrderScalarWhereWithAggregatesInput[]
-    NOT?: PurchaseOrderScalarWhereWithAggregatesInput | PurchaseOrderScalarWhereWithAggregatesInput[]
-    id?: StringWithAggregatesFilter<"PurchaseOrder"> | string
-    prId?: StringWithAggregatesFilter<"PurchaseOrder"> | string
-    vendor?: StringWithAggregatesFilter<"PurchaseOrder"> | string
-    amount?: FloatWithAggregatesFilter<"PurchaseOrder"> | number
-    createdAt?: DateTimeWithAggregatesFilter<"PurchaseOrder"> | Date | string
+  export type SupplierScalarWhereWithAggregatesInput = {
+    AND?: SupplierScalarWhereWithAggregatesInput | SupplierScalarWhereWithAggregatesInput[]
+    OR?: SupplierScalarWhereWithAggregatesInput[]
+    NOT?: SupplierScalarWhereWithAggregatesInput | SupplierScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Supplier"> | string
+    nama?: StringWithAggregatesFilter<"Supplier"> | string
+    telp?: IntWithAggregatesFilter<"Supplier"> | number
+    saldo_hutang?: FloatWithAggregatesFilter<"Supplier"> | number
+    created_at?: DateTimeWithAggregatesFilter<"Supplier"> | Date | string
+    deleted_at?: DateTimeNullableWithAggregatesFilter<"Supplier"> | Date | string | null
   }
 
-  export type GoodsReceiptWhereInput = {
-    AND?: GoodsReceiptWhereInput | GoodsReceiptWhereInput[]
-    OR?: GoodsReceiptWhereInput[]
-    NOT?: GoodsReceiptWhereInput | GoodsReceiptWhereInput[]
-    id?: StringFilter<"GoodsReceipt"> | string
-    poId?: StringFilter<"GoodsReceipt"> | string
-    received?: BoolFilter<"GoodsReceipt"> | boolean
-    createdAt?: DateTimeFilter<"GoodsReceipt"> | Date | string
+  export type PesananPembelianWhereInput = {
+    AND?: PesananPembelianWhereInput | PesananPembelianWhereInput[]
+    OR?: PesananPembelianWhereInput[]
+    NOT?: PesananPembelianWhereInput | PesananPembelianWhereInput[]
+    id?: StringFilter<"PesananPembelian"> | string
+    id_akun?: StringFilter<"PesananPembelian"> | string
+    id_supplier?: StringFilter<"PesananPembelian"> | string
+    id_permintaan_pembelian?: StringFilter<"PesananPembelian"> | string
+    invoice?: StringFilter<"PesananPembelian"> | string
+    nama_pesanan?: StringFilter<"PesananPembelian"> | string
+    total?: IntFilter<"PesananPembelian"> | number
+    tipe_pembayaran?: EnumTipePembayaranFilter<"PesananPembelian"> | $Enums.TipePembayaran
+    nominal_pembayaran?: IntFilter<"PesananPembelian"> | number
+    tanggal_jatuh_tempo?: DateTimeFilter<"PesananPembelian"> | Date | string
+    created_at?: DateTimeFilter<"PesananPembelian"> | Date | string
+    akun?: XOR<AkunScalarRelationFilter, AkunWhereInput>
+    supplier?: XOR<SupplierScalarRelationFilter, SupplierWhereInput>
+    permintaan_pembelian?: XOR<PermintaanPembelianScalarRelationFilter, PermintaanPembelianWhereInput>
+    penerimaan_barang?: PenerimaanBarangListRelationFilter
+    pembayaran?: PembayaranListRelationFilter
+    jurnal?: JurnalListRelationFilter
+    buku_besar?: BukuBesarListRelationFilter
   }
 
-  export type GoodsReceiptOrderByWithRelationInput = {
+  export type PesananPembelianOrderByWithRelationInput = {
     id?: SortOrder
-    poId?: SortOrder
-    received?: SortOrder
-    createdAt?: SortOrder
+    id_akun?: SortOrder
+    id_supplier?: SortOrder
+    id_permintaan_pembelian?: SortOrder
+    invoice?: SortOrder
+    nama_pesanan?: SortOrder
+    total?: SortOrder
+    tipe_pembayaran?: SortOrder
+    nominal_pembayaran?: SortOrder
+    tanggal_jatuh_tempo?: SortOrder
+    created_at?: SortOrder
+    akun?: AkunOrderByWithRelationInput
+    supplier?: SupplierOrderByWithRelationInput
+    permintaan_pembelian?: PermintaanPembelianOrderByWithRelationInput
+    penerimaan_barang?: PenerimaanBarangOrderByRelationAggregateInput
+    pembayaran?: PembayaranOrderByRelationAggregateInput
+    jurnal?: JurnalOrderByRelationAggregateInput
+    buku_besar?: BukuBesarOrderByRelationAggregateInput
   }
 
-  export type GoodsReceiptWhereUniqueInput = Prisma.AtLeast<{
+  export type PesananPembelianWhereUniqueInput = Prisma.AtLeast<{
     id?: string
-    AND?: GoodsReceiptWhereInput | GoodsReceiptWhereInput[]
-    OR?: GoodsReceiptWhereInput[]
-    NOT?: GoodsReceiptWhereInput | GoodsReceiptWhereInput[]
-    poId?: StringFilter<"GoodsReceipt"> | string
-    received?: BoolFilter<"GoodsReceipt"> | boolean
-    createdAt?: DateTimeFilter<"GoodsReceipt"> | Date | string
+    AND?: PesananPembelianWhereInput | PesananPembelianWhereInput[]
+    OR?: PesananPembelianWhereInput[]
+    NOT?: PesananPembelianWhereInput | PesananPembelianWhereInput[]
+    id_akun?: StringFilter<"PesananPembelian"> | string
+    id_supplier?: StringFilter<"PesananPembelian"> | string
+    id_permintaan_pembelian?: StringFilter<"PesananPembelian"> | string
+    invoice?: StringFilter<"PesananPembelian"> | string
+    nama_pesanan?: StringFilter<"PesananPembelian"> | string
+    total?: IntFilter<"PesananPembelian"> | number
+    tipe_pembayaran?: EnumTipePembayaranFilter<"PesananPembelian"> | $Enums.TipePembayaran
+    nominal_pembayaran?: IntFilter<"PesananPembelian"> | number
+    tanggal_jatuh_tempo?: DateTimeFilter<"PesananPembelian"> | Date | string
+    created_at?: DateTimeFilter<"PesananPembelian"> | Date | string
+    akun?: XOR<AkunScalarRelationFilter, AkunWhereInput>
+    supplier?: XOR<SupplierScalarRelationFilter, SupplierWhereInput>
+    permintaan_pembelian?: XOR<PermintaanPembelianScalarRelationFilter, PermintaanPembelianWhereInput>
+    penerimaan_barang?: PenerimaanBarangListRelationFilter
+    pembayaran?: PembayaranListRelationFilter
+    jurnal?: JurnalListRelationFilter
+    buku_besar?: BukuBesarListRelationFilter
   }, "id">
 
-  export type GoodsReceiptOrderByWithAggregationInput = {
+  export type PesananPembelianOrderByWithAggregationInput = {
     id?: SortOrder
-    poId?: SortOrder
-    received?: SortOrder
-    createdAt?: SortOrder
-    _count?: GoodsReceiptCountOrderByAggregateInput
-    _max?: GoodsReceiptMaxOrderByAggregateInput
-    _min?: GoodsReceiptMinOrderByAggregateInput
+    id_akun?: SortOrder
+    id_supplier?: SortOrder
+    id_permintaan_pembelian?: SortOrder
+    invoice?: SortOrder
+    nama_pesanan?: SortOrder
+    total?: SortOrder
+    tipe_pembayaran?: SortOrder
+    nominal_pembayaran?: SortOrder
+    tanggal_jatuh_tempo?: SortOrder
+    created_at?: SortOrder
+    _count?: PesananPembelianCountOrderByAggregateInput
+    _avg?: PesananPembelianAvgOrderByAggregateInput
+    _max?: PesananPembelianMaxOrderByAggregateInput
+    _min?: PesananPembelianMinOrderByAggregateInput
+    _sum?: PesananPembelianSumOrderByAggregateInput
   }
 
-  export type GoodsReceiptScalarWhereWithAggregatesInput = {
-    AND?: GoodsReceiptScalarWhereWithAggregatesInput | GoodsReceiptScalarWhereWithAggregatesInput[]
-    OR?: GoodsReceiptScalarWhereWithAggregatesInput[]
-    NOT?: GoodsReceiptScalarWhereWithAggregatesInput | GoodsReceiptScalarWhereWithAggregatesInput[]
-    id?: StringWithAggregatesFilter<"GoodsReceipt"> | string
-    poId?: StringWithAggregatesFilter<"GoodsReceipt"> | string
-    received?: BoolWithAggregatesFilter<"GoodsReceipt"> | boolean
-    createdAt?: DateTimeWithAggregatesFilter<"GoodsReceipt"> | Date | string
+  export type PesananPembelianScalarWhereWithAggregatesInput = {
+    AND?: PesananPembelianScalarWhereWithAggregatesInput | PesananPembelianScalarWhereWithAggregatesInput[]
+    OR?: PesananPembelianScalarWhereWithAggregatesInput[]
+    NOT?: PesananPembelianScalarWhereWithAggregatesInput | PesananPembelianScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"PesananPembelian"> | string
+    id_akun?: StringWithAggregatesFilter<"PesananPembelian"> | string
+    id_supplier?: StringWithAggregatesFilter<"PesananPembelian"> | string
+    id_permintaan_pembelian?: StringWithAggregatesFilter<"PesananPembelian"> | string
+    invoice?: StringWithAggregatesFilter<"PesananPembelian"> | string
+    nama_pesanan?: StringWithAggregatesFilter<"PesananPembelian"> | string
+    total?: IntWithAggregatesFilter<"PesananPembelian"> | number
+    tipe_pembayaran?: EnumTipePembayaranWithAggregatesFilter<"PesananPembelian"> | $Enums.TipePembayaran
+    nominal_pembayaran?: IntWithAggregatesFilter<"PesananPembelian"> | number
+    tanggal_jatuh_tempo?: DateTimeWithAggregatesFilter<"PesananPembelian"> | Date | string
+    created_at?: DateTimeWithAggregatesFilter<"PesananPembelian"> | Date | string
   }
 
-  export type InvoiceWhereInput = {
-    AND?: InvoiceWhereInput | InvoiceWhereInput[]
-    OR?: InvoiceWhereInput[]
-    NOT?: InvoiceWhereInput | InvoiceWhereInput[]
-    id?: StringFilter<"Invoice"> | string
-    grId?: StringFilter<"Invoice"> | string
-    invoiceNo?: StringFilter<"Invoice"> | string
-    amount?: FloatFilter<"Invoice"> | number
-    createdAt?: DateTimeFilter<"Invoice"> | Date | string
+  export type PenerimaanBarangWhereInput = {
+    AND?: PenerimaanBarangWhereInput | PenerimaanBarangWhereInput[]
+    OR?: PenerimaanBarangWhereInput[]
+    NOT?: PenerimaanBarangWhereInput | PenerimaanBarangWhereInput[]
+    id?: StringFilter<"PenerimaanBarang"> | string
+    id_pesanan_pembelian?: StringFilter<"PenerimaanBarang"> | string
+    tanggal_penerimaan?: DateTimeFilter<"PenerimaanBarang"> | Date | string
+    invoice_no?: StringFilter<"PenerimaanBarang"> | string
+    nama_produk?: StringFilter<"PenerimaanBarang"> | string
+    kuantitas?: IntFilter<"PenerimaanBarang"> | number
+    status_pembayaran?: EnumTipePembayaranFilter<"PenerimaanBarang"> | $Enums.TipePembayaran
+    created_at?: DateTimeFilter<"PenerimaanBarang"> | Date | string
+    pesanan_pembelian?: XOR<PesananPembelianScalarRelationFilter, PesananPembelianWhereInput>
   }
 
-  export type InvoiceOrderByWithRelationInput = {
+  export type PenerimaanBarangOrderByWithRelationInput = {
     id?: SortOrder
-    grId?: SortOrder
-    invoiceNo?: SortOrder
-    amount?: SortOrder
-    createdAt?: SortOrder
+    id_pesanan_pembelian?: SortOrder
+    tanggal_penerimaan?: SortOrder
+    invoice_no?: SortOrder
+    nama_produk?: SortOrder
+    kuantitas?: SortOrder
+    status_pembayaran?: SortOrder
+    created_at?: SortOrder
+    pesanan_pembelian?: PesananPembelianOrderByWithRelationInput
   }
 
-  export type InvoiceWhereUniqueInput = Prisma.AtLeast<{
+  export type PenerimaanBarangWhereUniqueInput = Prisma.AtLeast<{
     id?: string
-    AND?: InvoiceWhereInput | InvoiceWhereInput[]
-    OR?: InvoiceWhereInput[]
-    NOT?: InvoiceWhereInput | InvoiceWhereInput[]
-    grId?: StringFilter<"Invoice"> | string
-    invoiceNo?: StringFilter<"Invoice"> | string
-    amount?: FloatFilter<"Invoice"> | number
-    createdAt?: DateTimeFilter<"Invoice"> | Date | string
+    AND?: PenerimaanBarangWhereInput | PenerimaanBarangWhereInput[]
+    OR?: PenerimaanBarangWhereInput[]
+    NOT?: PenerimaanBarangWhereInput | PenerimaanBarangWhereInput[]
+    id_pesanan_pembelian?: StringFilter<"PenerimaanBarang"> | string
+    tanggal_penerimaan?: DateTimeFilter<"PenerimaanBarang"> | Date | string
+    invoice_no?: StringFilter<"PenerimaanBarang"> | string
+    nama_produk?: StringFilter<"PenerimaanBarang"> | string
+    kuantitas?: IntFilter<"PenerimaanBarang"> | number
+    status_pembayaran?: EnumTipePembayaranFilter<"PenerimaanBarang"> | $Enums.TipePembayaran
+    created_at?: DateTimeFilter<"PenerimaanBarang"> | Date | string
+    pesanan_pembelian?: XOR<PesananPembelianScalarRelationFilter, PesananPembelianWhereInput>
   }, "id">
 
-  export type InvoiceOrderByWithAggregationInput = {
+  export type PenerimaanBarangOrderByWithAggregationInput = {
     id?: SortOrder
-    grId?: SortOrder
-    invoiceNo?: SortOrder
-    amount?: SortOrder
-    createdAt?: SortOrder
-    _count?: InvoiceCountOrderByAggregateInput
-    _avg?: InvoiceAvgOrderByAggregateInput
-    _max?: InvoiceMaxOrderByAggregateInput
-    _min?: InvoiceMinOrderByAggregateInput
-    _sum?: InvoiceSumOrderByAggregateInput
+    id_pesanan_pembelian?: SortOrder
+    tanggal_penerimaan?: SortOrder
+    invoice_no?: SortOrder
+    nama_produk?: SortOrder
+    kuantitas?: SortOrder
+    status_pembayaran?: SortOrder
+    created_at?: SortOrder
+    _count?: PenerimaanBarangCountOrderByAggregateInput
+    _avg?: PenerimaanBarangAvgOrderByAggregateInput
+    _max?: PenerimaanBarangMaxOrderByAggregateInput
+    _min?: PenerimaanBarangMinOrderByAggregateInput
+    _sum?: PenerimaanBarangSumOrderByAggregateInput
   }
 
-  export type InvoiceScalarWhereWithAggregatesInput = {
-    AND?: InvoiceScalarWhereWithAggregatesInput | InvoiceScalarWhereWithAggregatesInput[]
-    OR?: InvoiceScalarWhereWithAggregatesInput[]
-    NOT?: InvoiceScalarWhereWithAggregatesInput | InvoiceScalarWhereWithAggregatesInput[]
-    id?: StringWithAggregatesFilter<"Invoice"> | string
-    grId?: StringWithAggregatesFilter<"Invoice"> | string
-    invoiceNo?: StringWithAggregatesFilter<"Invoice"> | string
-    amount?: FloatWithAggregatesFilter<"Invoice"> | number
-    createdAt?: DateTimeWithAggregatesFilter<"Invoice"> | Date | string
+  export type PenerimaanBarangScalarWhereWithAggregatesInput = {
+    AND?: PenerimaanBarangScalarWhereWithAggregatesInput | PenerimaanBarangScalarWhereWithAggregatesInput[]
+    OR?: PenerimaanBarangScalarWhereWithAggregatesInput[]
+    NOT?: PenerimaanBarangScalarWhereWithAggregatesInput | PenerimaanBarangScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"PenerimaanBarang"> | string
+    id_pesanan_pembelian?: StringWithAggregatesFilter<"PenerimaanBarang"> | string
+    tanggal_penerimaan?: DateTimeWithAggregatesFilter<"PenerimaanBarang"> | Date | string
+    invoice_no?: StringWithAggregatesFilter<"PenerimaanBarang"> | string
+    nama_produk?: StringWithAggregatesFilter<"PenerimaanBarang"> | string
+    kuantitas?: IntWithAggregatesFilter<"PenerimaanBarang"> | number
+    status_pembayaran?: EnumTipePembayaranWithAggregatesFilter<"PenerimaanBarang"> | $Enums.TipePembayaran
+    created_at?: DateTimeWithAggregatesFilter<"PenerimaanBarang"> | Date | string
   }
 
-  export type PaymentWhereInput = {
-    AND?: PaymentWhereInput | PaymentWhereInput[]
-    OR?: PaymentWhereInput[]
-    NOT?: PaymentWhereInput | PaymentWhereInput[]
-    id?: StringFilter<"Payment"> | string
-    invoiceId?: StringFilter<"Payment"> | string
-    paid?: BoolFilter<"Payment"> | boolean
-    paidDate?: DateTimeNullableFilter<"Payment"> | Date | string | null
-    createdAt?: DateTimeFilter<"Payment"> | Date | string
+  export type PembayaranWhereInput = {
+    AND?: PembayaranWhereInput | PembayaranWhereInput[]
+    OR?: PembayaranWhereInput[]
+    NOT?: PembayaranWhereInput | PembayaranWhereInput[]
+    id?: StringFilter<"Pembayaran"> | string
+    id_pesanan_pembelian?: StringFilter<"Pembayaran"> | string
+    invoice_pembayaran_hutang?: StringFilter<"Pembayaran"> | string
+    nama_pembayaran_hutang?: StringFilter<"Pembayaran"> | string
+    nominal_pembayaran_hutang?: FloatFilter<"Pembayaran"> | number
+    created_at?: DateTimeFilter<"Pembayaran"> | Date | string
+    pesanan_pembelian?: XOR<PesananPembelianScalarRelationFilter, PesananPembelianWhereInput>
   }
 
-  export type PaymentOrderByWithRelationInput = {
+  export type PembayaranOrderByWithRelationInput = {
     id?: SortOrder
-    invoiceId?: SortOrder
-    paid?: SortOrder
-    paidDate?: SortOrderInput | SortOrder
-    createdAt?: SortOrder
+    id_pesanan_pembelian?: SortOrder
+    invoice_pembayaran_hutang?: SortOrder
+    nama_pembayaran_hutang?: SortOrder
+    nominal_pembayaran_hutang?: SortOrder
+    created_at?: SortOrder
+    pesanan_pembelian?: PesananPembelianOrderByWithRelationInput
   }
 
-  export type PaymentWhereUniqueInput = Prisma.AtLeast<{
+  export type PembayaranWhereUniqueInput = Prisma.AtLeast<{
     id?: string
-    AND?: PaymentWhereInput | PaymentWhereInput[]
-    OR?: PaymentWhereInput[]
-    NOT?: PaymentWhereInput | PaymentWhereInput[]
-    invoiceId?: StringFilter<"Payment"> | string
-    paid?: BoolFilter<"Payment"> | boolean
-    paidDate?: DateTimeNullableFilter<"Payment"> | Date | string | null
-    createdAt?: DateTimeFilter<"Payment"> | Date | string
+    AND?: PembayaranWhereInput | PembayaranWhereInput[]
+    OR?: PembayaranWhereInput[]
+    NOT?: PembayaranWhereInput | PembayaranWhereInput[]
+    id_pesanan_pembelian?: StringFilter<"Pembayaran"> | string
+    invoice_pembayaran_hutang?: StringFilter<"Pembayaran"> | string
+    nama_pembayaran_hutang?: StringFilter<"Pembayaran"> | string
+    nominal_pembayaran_hutang?: FloatFilter<"Pembayaran"> | number
+    created_at?: DateTimeFilter<"Pembayaran"> | Date | string
+    pesanan_pembelian?: XOR<PesananPembelianScalarRelationFilter, PesananPembelianWhereInput>
   }, "id">
 
-  export type PaymentOrderByWithAggregationInput = {
+  export type PembayaranOrderByWithAggregationInput = {
     id?: SortOrder
-    invoiceId?: SortOrder
-    paid?: SortOrder
-    paidDate?: SortOrderInput | SortOrder
-    createdAt?: SortOrder
-    _count?: PaymentCountOrderByAggregateInput
-    _max?: PaymentMaxOrderByAggregateInput
-    _min?: PaymentMinOrderByAggregateInput
+    id_pesanan_pembelian?: SortOrder
+    invoice_pembayaran_hutang?: SortOrder
+    nama_pembayaran_hutang?: SortOrder
+    nominal_pembayaran_hutang?: SortOrder
+    created_at?: SortOrder
+    _count?: PembayaranCountOrderByAggregateInput
+    _avg?: PembayaranAvgOrderByAggregateInput
+    _max?: PembayaranMaxOrderByAggregateInput
+    _min?: PembayaranMinOrderByAggregateInput
+    _sum?: PembayaranSumOrderByAggregateInput
   }
 
-  export type PaymentScalarWhereWithAggregatesInput = {
-    AND?: PaymentScalarWhereWithAggregatesInput | PaymentScalarWhereWithAggregatesInput[]
-    OR?: PaymentScalarWhereWithAggregatesInput[]
-    NOT?: PaymentScalarWhereWithAggregatesInput | PaymentScalarWhereWithAggregatesInput[]
-    id?: StringWithAggregatesFilter<"Payment"> | string
-    invoiceId?: StringWithAggregatesFilter<"Payment"> | string
-    paid?: BoolWithAggregatesFilter<"Payment"> | boolean
-    paidDate?: DateTimeNullableWithAggregatesFilter<"Payment"> | Date | string | null
-    createdAt?: DateTimeWithAggregatesFilter<"Payment"> | Date | string
+  export type PembayaranScalarWhereWithAggregatesInput = {
+    AND?: PembayaranScalarWhereWithAggregatesInput | PembayaranScalarWhereWithAggregatesInput[]
+    OR?: PembayaranScalarWhereWithAggregatesInput[]
+    NOT?: PembayaranScalarWhereWithAggregatesInput | PembayaranScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Pembayaran"> | string
+    id_pesanan_pembelian?: StringWithAggregatesFilter<"Pembayaran"> | string
+    invoice_pembayaran_hutang?: StringWithAggregatesFilter<"Pembayaran"> | string
+    nama_pembayaran_hutang?: StringWithAggregatesFilter<"Pembayaran"> | string
+    nominal_pembayaran_hutang?: FloatWithAggregatesFilter<"Pembayaran"> | number
+    created_at?: DateTimeWithAggregatesFilter<"Pembayaran"> | Date | string
+  }
+
+  export type JurnalWhereInput = {
+    AND?: JurnalWhereInput | JurnalWhereInput[]
+    OR?: JurnalWhereInput[]
+    NOT?: JurnalWhereInput | JurnalWhereInput[]
+    id?: StringFilter<"Jurnal"> | string
+    id_akun?: StringFilter<"Jurnal"> | string
+    id_pesanan_pembelian?: StringFilter<"Jurnal"> | string
+    id_hutang?: StringFilter<"Jurnal"> | string
+    nama_jurnal_umum?: StringFilter<"Jurnal"> | string
+    debet?: FloatFilter<"Jurnal"> | number
+    kredit?: FloatFilter<"Jurnal"> | number
+    created_at?: DateTimeFilter<"Jurnal"> | Date | string
+    akun?: XOR<AkunScalarRelationFilter, AkunWhereInput>
+    pesanan_pembelian?: XOR<PesananPembelianScalarRelationFilter, PesananPembelianWhereInput>
+    hutang?: XOR<SupplierScalarRelationFilter, SupplierWhereInput>
+  }
+
+  export type JurnalOrderByWithRelationInput = {
+    id?: SortOrder
+    id_akun?: SortOrder
+    id_pesanan_pembelian?: SortOrder
+    id_hutang?: SortOrder
+    nama_jurnal_umum?: SortOrder
+    debet?: SortOrder
+    kredit?: SortOrder
+    created_at?: SortOrder
+    akun?: AkunOrderByWithRelationInput
+    pesanan_pembelian?: PesananPembelianOrderByWithRelationInput
+    hutang?: SupplierOrderByWithRelationInput
+  }
+
+  export type JurnalWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: JurnalWhereInput | JurnalWhereInput[]
+    OR?: JurnalWhereInput[]
+    NOT?: JurnalWhereInput | JurnalWhereInput[]
+    id_akun?: StringFilter<"Jurnal"> | string
+    id_pesanan_pembelian?: StringFilter<"Jurnal"> | string
+    id_hutang?: StringFilter<"Jurnal"> | string
+    nama_jurnal_umum?: StringFilter<"Jurnal"> | string
+    debet?: FloatFilter<"Jurnal"> | number
+    kredit?: FloatFilter<"Jurnal"> | number
+    created_at?: DateTimeFilter<"Jurnal"> | Date | string
+    akun?: XOR<AkunScalarRelationFilter, AkunWhereInput>
+    pesanan_pembelian?: XOR<PesananPembelianScalarRelationFilter, PesananPembelianWhereInput>
+    hutang?: XOR<SupplierScalarRelationFilter, SupplierWhereInput>
+  }, "id">
+
+  export type JurnalOrderByWithAggregationInput = {
+    id?: SortOrder
+    id_akun?: SortOrder
+    id_pesanan_pembelian?: SortOrder
+    id_hutang?: SortOrder
+    nama_jurnal_umum?: SortOrder
+    debet?: SortOrder
+    kredit?: SortOrder
+    created_at?: SortOrder
+    _count?: JurnalCountOrderByAggregateInput
+    _avg?: JurnalAvgOrderByAggregateInput
+    _max?: JurnalMaxOrderByAggregateInput
+    _min?: JurnalMinOrderByAggregateInput
+    _sum?: JurnalSumOrderByAggregateInput
+  }
+
+  export type JurnalScalarWhereWithAggregatesInput = {
+    AND?: JurnalScalarWhereWithAggregatesInput | JurnalScalarWhereWithAggregatesInput[]
+    OR?: JurnalScalarWhereWithAggregatesInput[]
+    NOT?: JurnalScalarWhereWithAggregatesInput | JurnalScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Jurnal"> | string
+    id_akun?: StringWithAggregatesFilter<"Jurnal"> | string
+    id_pesanan_pembelian?: StringWithAggregatesFilter<"Jurnal"> | string
+    id_hutang?: StringWithAggregatesFilter<"Jurnal"> | string
+    nama_jurnal_umum?: StringWithAggregatesFilter<"Jurnal"> | string
+    debet?: FloatWithAggregatesFilter<"Jurnal"> | number
+    kredit?: FloatWithAggregatesFilter<"Jurnal"> | number
+    created_at?: DateTimeWithAggregatesFilter<"Jurnal"> | Date | string
+  }
+
+  export type BukuBesarWhereInput = {
+    AND?: BukuBesarWhereInput | BukuBesarWhereInput[]
+    OR?: BukuBesarWhereInput[]
+    NOT?: BukuBesarWhereInput | BukuBesarWhereInput[]
+    id?: StringFilter<"BukuBesar"> | string
+    id_akun?: StringFilter<"BukuBesar"> | string
+    id_pesanan_pembelian?: StringFilter<"BukuBesar"> | string
+    id_hutang?: StringFilter<"BukuBesar"> | string
+    nama_buku_besar?: StringFilter<"BukuBesar"> | string
+    debet?: FloatFilter<"BukuBesar"> | number
+    kredit?: FloatFilter<"BukuBesar"> | number
+    saldo?: FloatFilter<"BukuBesar"> | number
+    created_at?: DateTimeFilter<"BukuBesar"> | Date | string
+    akun?: XOR<AkunScalarRelationFilter, AkunWhereInput>
+    pesanan_pembelian?: XOR<PesananPembelianScalarRelationFilter, PesananPembelianWhereInput>
+    hutang?: XOR<SupplierScalarRelationFilter, SupplierWhereInput>
+  }
+
+  export type BukuBesarOrderByWithRelationInput = {
+    id?: SortOrder
+    id_akun?: SortOrder
+    id_pesanan_pembelian?: SortOrder
+    id_hutang?: SortOrder
+    nama_buku_besar?: SortOrder
+    debet?: SortOrder
+    kredit?: SortOrder
+    saldo?: SortOrder
+    created_at?: SortOrder
+    akun?: AkunOrderByWithRelationInput
+    pesanan_pembelian?: PesananPembelianOrderByWithRelationInput
+    hutang?: SupplierOrderByWithRelationInput
+  }
+
+  export type BukuBesarWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: BukuBesarWhereInput | BukuBesarWhereInput[]
+    OR?: BukuBesarWhereInput[]
+    NOT?: BukuBesarWhereInput | BukuBesarWhereInput[]
+    id_akun?: StringFilter<"BukuBesar"> | string
+    id_pesanan_pembelian?: StringFilter<"BukuBesar"> | string
+    id_hutang?: StringFilter<"BukuBesar"> | string
+    nama_buku_besar?: StringFilter<"BukuBesar"> | string
+    debet?: FloatFilter<"BukuBesar"> | number
+    kredit?: FloatFilter<"BukuBesar"> | number
+    saldo?: FloatFilter<"BukuBesar"> | number
+    created_at?: DateTimeFilter<"BukuBesar"> | Date | string
+    akun?: XOR<AkunScalarRelationFilter, AkunWhereInput>
+    pesanan_pembelian?: XOR<PesananPembelianScalarRelationFilter, PesananPembelianWhereInput>
+    hutang?: XOR<SupplierScalarRelationFilter, SupplierWhereInput>
+  }, "id">
+
+  export type BukuBesarOrderByWithAggregationInput = {
+    id?: SortOrder
+    id_akun?: SortOrder
+    id_pesanan_pembelian?: SortOrder
+    id_hutang?: SortOrder
+    nama_buku_besar?: SortOrder
+    debet?: SortOrder
+    kredit?: SortOrder
+    saldo?: SortOrder
+    created_at?: SortOrder
+    _count?: BukuBesarCountOrderByAggregateInput
+    _avg?: BukuBesarAvgOrderByAggregateInput
+    _max?: BukuBesarMaxOrderByAggregateInput
+    _min?: BukuBesarMinOrderByAggregateInput
+    _sum?: BukuBesarSumOrderByAggregateInput
+  }
+
+  export type BukuBesarScalarWhereWithAggregatesInput = {
+    AND?: BukuBesarScalarWhereWithAggregatesInput | BukuBesarScalarWhereWithAggregatesInput[]
+    OR?: BukuBesarScalarWhereWithAggregatesInput[]
+    NOT?: BukuBesarScalarWhereWithAggregatesInput | BukuBesarScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"BukuBesar"> | string
+    id_akun?: StringWithAggregatesFilter<"BukuBesar"> | string
+    id_pesanan_pembelian?: StringWithAggregatesFilter<"BukuBesar"> | string
+    id_hutang?: StringWithAggregatesFilter<"BukuBesar"> | string
+    nama_buku_besar?: StringWithAggregatesFilter<"BukuBesar"> | string
+    debet?: FloatWithAggregatesFilter<"BukuBesar"> | number
+    kredit?: FloatWithAggregatesFilter<"BukuBesar"> | number
+    saldo?: FloatWithAggregatesFilter<"BukuBesar"> | number
+    created_at?: DateTimeWithAggregatesFilter<"BukuBesar"> | Date | string
+  }
+
+  export type RoleCreateInput = {
+    id?: string
+    name: string
+    created_at?: Date | string
+    users?: UserCreateNestedManyWithoutRoleInput
+  }
+
+  export type RoleUncheckedCreateInput = {
+    id?: string
+    name: string
+    created_at?: Date | string
+    users?: UserUncheckedCreateNestedManyWithoutRoleInput
+  }
+
+  export type RoleUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    users?: UserUpdateManyWithoutRoleNestedInput
+  }
+
+  export type RoleUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    users?: UserUncheckedUpdateManyWithoutRoleNestedInput
+  }
+
+  export type RoleCreateManyInput = {
+    id?: string
+    name: string
+    created_at?: Date | string
+  }
+
+  export type RoleUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RoleUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type UserCreateInput = {
@@ -7917,8 +14335,8 @@ export namespace Prisma {
     name: string
     email: string
     password: string
-    role: $Enums.Role
-    createdAt?: Date | string
+    created_at?: Date | string
+    role: RoleCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -7926,8 +14344,8 @@ export namespace Prisma {
     name: string
     email: string
     password: string
-    role: $Enums.Role
-    createdAt?: Date | string
+    id_role: string
+    created_at?: Date | string
   }
 
   export type UserUpdateInput = {
@@ -7935,8 +14353,8 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
-    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    role?: RoleUpdateOneRequiredWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -7944,8 +14362,8 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
-    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    id_role?: StringFieldUpdateOperationsInput | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type UserCreateManyInput = {
@@ -7953,8 +14371,8 @@ export namespace Prisma {
     name: string
     email: string
     password: string
-    role: $Enums.Role
-    createdAt?: Date | string
+    id_role: string
+    created_at?: Date | string
   }
 
   export type UserUpdateManyMutationInput = {
@@ -7962,8 +14380,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
-    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type UserUncheckedUpdateManyInput = {
@@ -7971,281 +14388,622 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
-    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    id_role?: StringFieldUpdateOperationsInput | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type PurchaseRequestCreateInput = {
+  export type AkunCreateInput = {
     id?: string
-    item: string
-    quantity: number
-    status: string
-    createdAt?: Date | string
+    kode: string
+    nama: string
+    total: number
+    created_at?: Date | string
+    deleted_at?: Date | string | null
+    pesanan_pembelian?: PesananPembelianCreateNestedManyWithoutAkunInput
+    jurnal?: JurnalCreateNestedManyWithoutAkunInput
+    buku_besar?: BukuBesarCreateNestedManyWithoutAkunInput
   }
 
-  export type PurchaseRequestUncheckedCreateInput = {
+  export type AkunUncheckedCreateInput = {
     id?: string
-    item: string
-    quantity: number
-    status: string
-    createdAt?: Date | string
+    kode: string
+    nama: string
+    total: number
+    created_at?: Date | string
+    deleted_at?: Date | string | null
+    pesanan_pembelian?: PesananPembelianUncheckedCreateNestedManyWithoutAkunInput
+    jurnal?: JurnalUncheckedCreateNestedManyWithoutAkunInput
+    buku_besar?: BukuBesarUncheckedCreateNestedManyWithoutAkunInput
   }
 
-  export type PurchaseRequestUpdateInput = {
+  export type AkunUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    item?: StringFieldUpdateOperationsInput | string
-    quantity?: IntFieldUpdateOperationsInput | number
-    status?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    kode?: StringFieldUpdateOperationsInput | string
+    nama?: StringFieldUpdateOperationsInput | string
+    total?: FloatFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pesanan_pembelian?: PesananPembelianUpdateManyWithoutAkunNestedInput
+    jurnal?: JurnalUpdateManyWithoutAkunNestedInput
+    buku_besar?: BukuBesarUpdateManyWithoutAkunNestedInput
   }
 
-  export type PurchaseRequestUncheckedUpdateInput = {
+  export type AkunUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    item?: StringFieldUpdateOperationsInput | string
-    quantity?: IntFieldUpdateOperationsInput | number
-    status?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    kode?: StringFieldUpdateOperationsInput | string
+    nama?: StringFieldUpdateOperationsInput | string
+    total?: FloatFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pesanan_pembelian?: PesananPembelianUncheckedUpdateManyWithoutAkunNestedInput
+    jurnal?: JurnalUncheckedUpdateManyWithoutAkunNestedInput
+    buku_besar?: BukuBesarUncheckedUpdateManyWithoutAkunNestedInput
   }
 
-  export type PurchaseRequestCreateManyInput = {
+  export type AkunCreateManyInput = {
     id?: string
-    item: string
-    quantity: number
-    status: string
-    createdAt?: Date | string
+    kode: string
+    nama: string
+    total: number
+    created_at?: Date | string
+    deleted_at?: Date | string | null
   }
 
-  export type PurchaseRequestUpdateManyMutationInput = {
+  export type AkunUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
-    item?: StringFieldUpdateOperationsInput | string
-    quantity?: IntFieldUpdateOperationsInput | number
-    status?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    kode?: StringFieldUpdateOperationsInput | string
+    nama?: StringFieldUpdateOperationsInput | string
+    total?: FloatFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
-  export type PurchaseRequestUncheckedUpdateManyInput = {
+  export type AkunUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
-    item?: StringFieldUpdateOperationsInput | string
-    quantity?: IntFieldUpdateOperationsInput | number
-    status?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    kode?: StringFieldUpdateOperationsInput | string
+    nama?: StringFieldUpdateOperationsInput | string
+    total?: FloatFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
-  export type PurchaseOrderCreateInput = {
+  export type PermintaanPembelianCreateInput = {
     id?: string
-    prId: string
-    vendor: string
-    amount: number
-    createdAt?: Date | string
+    nama_produk: string
+    harga: number
+    created_at?: Date | string
+    deleted_at?: Date | string | null
+    pesanan_pembelian?: PesananPembelianCreateNestedManyWithoutPermintaan_pembelianInput
   }
 
-  export type PurchaseOrderUncheckedCreateInput = {
+  export type PermintaanPembelianUncheckedCreateInput = {
     id?: string
-    prId: string
-    vendor: string
-    amount: number
-    createdAt?: Date | string
+    nama_produk: string
+    harga: number
+    created_at?: Date | string
+    deleted_at?: Date | string | null
+    pesanan_pembelian?: PesananPembelianUncheckedCreateNestedManyWithoutPermintaan_pembelianInput
   }
 
-  export type PurchaseOrderUpdateInput = {
+  export type PermintaanPembelianUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    prId?: StringFieldUpdateOperationsInput | string
-    vendor?: StringFieldUpdateOperationsInput | string
-    amount?: FloatFieldUpdateOperationsInput | number
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    nama_produk?: StringFieldUpdateOperationsInput | string
+    harga?: IntFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pesanan_pembelian?: PesananPembelianUpdateManyWithoutPermintaan_pembelianNestedInput
   }
 
-  export type PurchaseOrderUncheckedUpdateInput = {
+  export type PermintaanPembelianUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    prId?: StringFieldUpdateOperationsInput | string
-    vendor?: StringFieldUpdateOperationsInput | string
-    amount?: FloatFieldUpdateOperationsInput | number
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    nama_produk?: StringFieldUpdateOperationsInput | string
+    harga?: IntFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pesanan_pembelian?: PesananPembelianUncheckedUpdateManyWithoutPermintaan_pembelianNestedInput
   }
 
-  export type PurchaseOrderCreateManyInput = {
+  export type PermintaanPembelianCreateManyInput = {
     id?: string
-    prId: string
-    vendor: string
-    amount: number
-    createdAt?: Date | string
+    nama_produk: string
+    harga: number
+    created_at?: Date | string
+    deleted_at?: Date | string | null
   }
 
-  export type PurchaseOrderUpdateManyMutationInput = {
+  export type PermintaanPembelianUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
-    prId?: StringFieldUpdateOperationsInput | string
-    vendor?: StringFieldUpdateOperationsInput | string
-    amount?: FloatFieldUpdateOperationsInput | number
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    nama_produk?: StringFieldUpdateOperationsInput | string
+    harga?: IntFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
-  export type PurchaseOrderUncheckedUpdateManyInput = {
+  export type PermintaanPembelianUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
-    prId?: StringFieldUpdateOperationsInput | string
-    vendor?: StringFieldUpdateOperationsInput | string
-    amount?: FloatFieldUpdateOperationsInput | number
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    nama_produk?: StringFieldUpdateOperationsInput | string
+    harga?: IntFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
-  export type GoodsReceiptCreateInput = {
+  export type SupplierCreateInput = {
     id?: string
-    poId: string
-    received: boolean
-    createdAt?: Date | string
+    nama: string
+    telp: number
+    saldo_hutang: number
+    created_at?: Date | string
+    deleted_at?: Date | string | null
+    pesanan_pembelian?: PesananPembelianCreateNestedManyWithoutSupplierInput
+    jurnal?: JurnalCreateNestedManyWithoutHutangInput
+    buku_besar?: BukuBesarCreateNestedManyWithoutHutangInput
   }
 
-  export type GoodsReceiptUncheckedCreateInput = {
+  export type SupplierUncheckedCreateInput = {
     id?: string
-    poId: string
-    received: boolean
-    createdAt?: Date | string
+    nama: string
+    telp: number
+    saldo_hutang: number
+    created_at?: Date | string
+    deleted_at?: Date | string | null
+    pesanan_pembelian?: PesananPembelianUncheckedCreateNestedManyWithoutSupplierInput
+    jurnal?: JurnalUncheckedCreateNestedManyWithoutHutangInput
+    buku_besar?: BukuBesarUncheckedCreateNestedManyWithoutHutangInput
   }
 
-  export type GoodsReceiptUpdateInput = {
+  export type SupplierUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    poId?: StringFieldUpdateOperationsInput | string
-    received?: BoolFieldUpdateOperationsInput | boolean
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    nama?: StringFieldUpdateOperationsInput | string
+    telp?: IntFieldUpdateOperationsInput | number
+    saldo_hutang?: FloatFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pesanan_pembelian?: PesananPembelianUpdateManyWithoutSupplierNestedInput
+    jurnal?: JurnalUpdateManyWithoutHutangNestedInput
+    buku_besar?: BukuBesarUpdateManyWithoutHutangNestedInput
   }
 
-  export type GoodsReceiptUncheckedUpdateInput = {
+  export type SupplierUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    poId?: StringFieldUpdateOperationsInput | string
-    received?: BoolFieldUpdateOperationsInput | boolean
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    nama?: StringFieldUpdateOperationsInput | string
+    telp?: IntFieldUpdateOperationsInput | number
+    saldo_hutang?: FloatFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pesanan_pembelian?: PesananPembelianUncheckedUpdateManyWithoutSupplierNestedInput
+    jurnal?: JurnalUncheckedUpdateManyWithoutHutangNestedInput
+    buku_besar?: BukuBesarUncheckedUpdateManyWithoutHutangNestedInput
   }
 
-  export type GoodsReceiptCreateManyInput = {
+  export type SupplierCreateManyInput = {
     id?: string
-    poId: string
-    received: boolean
-    createdAt?: Date | string
+    nama: string
+    telp: number
+    saldo_hutang: number
+    created_at?: Date | string
+    deleted_at?: Date | string | null
   }
 
-  export type GoodsReceiptUpdateManyMutationInput = {
+  export type SupplierUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
-    poId?: StringFieldUpdateOperationsInput | string
-    received?: BoolFieldUpdateOperationsInput | boolean
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    nama?: StringFieldUpdateOperationsInput | string
+    telp?: IntFieldUpdateOperationsInput | number
+    saldo_hutang?: FloatFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
-  export type GoodsReceiptUncheckedUpdateManyInput = {
+  export type SupplierUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
-    poId?: StringFieldUpdateOperationsInput | string
-    received?: BoolFieldUpdateOperationsInput | boolean
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    nama?: StringFieldUpdateOperationsInput | string
+    telp?: IntFieldUpdateOperationsInput | number
+    saldo_hutang?: FloatFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
-  export type InvoiceCreateInput = {
+  export type PesananPembelianCreateInput = {
     id?: string
-    grId: string
-    invoiceNo: string
-    amount: number
-    createdAt?: Date | string
+    invoice: string
+    nama_pesanan: string
+    total: number
+    tipe_pembayaran: $Enums.TipePembayaran
+    nominal_pembayaran: number
+    tanggal_jatuh_tempo: Date | string
+    created_at?: Date | string
+    akun: AkunCreateNestedOneWithoutPesanan_pembelianInput
+    supplier: SupplierCreateNestedOneWithoutPesanan_pembelianInput
+    permintaan_pembelian: PermintaanPembelianCreateNestedOneWithoutPesanan_pembelianInput
+    penerimaan_barang?: PenerimaanBarangCreateNestedManyWithoutPesanan_pembelianInput
+    pembayaran?: PembayaranCreateNestedManyWithoutPesanan_pembelianInput
+    jurnal?: JurnalCreateNestedManyWithoutPesanan_pembelianInput
+    buku_besar?: BukuBesarCreateNestedManyWithoutPesanan_pembelianInput
   }
 
-  export type InvoiceUncheckedCreateInput = {
+  export type PesananPembelianUncheckedCreateInput = {
     id?: string
-    grId: string
-    invoiceNo: string
-    amount: number
-    createdAt?: Date | string
+    id_akun: string
+    id_supplier: string
+    id_permintaan_pembelian: string
+    invoice: string
+    nama_pesanan: string
+    total: number
+    tipe_pembayaran: $Enums.TipePembayaran
+    nominal_pembayaran: number
+    tanggal_jatuh_tempo: Date | string
+    created_at?: Date | string
+    penerimaan_barang?: PenerimaanBarangUncheckedCreateNestedManyWithoutPesanan_pembelianInput
+    pembayaran?: PembayaranUncheckedCreateNestedManyWithoutPesanan_pembelianInput
+    jurnal?: JurnalUncheckedCreateNestedManyWithoutPesanan_pembelianInput
+    buku_besar?: BukuBesarUncheckedCreateNestedManyWithoutPesanan_pembelianInput
   }
 
-  export type InvoiceUpdateInput = {
+  export type PesananPembelianUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    grId?: StringFieldUpdateOperationsInput | string
-    invoiceNo?: StringFieldUpdateOperationsInput | string
-    amount?: FloatFieldUpdateOperationsInput | number
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    invoice?: StringFieldUpdateOperationsInput | string
+    nama_pesanan?: StringFieldUpdateOperationsInput | string
+    total?: IntFieldUpdateOperationsInput | number
+    tipe_pembayaran?: EnumTipePembayaranFieldUpdateOperationsInput | $Enums.TipePembayaran
+    nominal_pembayaran?: IntFieldUpdateOperationsInput | number
+    tanggal_jatuh_tempo?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    akun?: AkunUpdateOneRequiredWithoutPesanan_pembelianNestedInput
+    supplier?: SupplierUpdateOneRequiredWithoutPesanan_pembelianNestedInput
+    permintaan_pembelian?: PermintaanPembelianUpdateOneRequiredWithoutPesanan_pembelianNestedInput
+    penerimaan_barang?: PenerimaanBarangUpdateManyWithoutPesanan_pembelianNestedInput
+    pembayaran?: PembayaranUpdateManyWithoutPesanan_pembelianNestedInput
+    jurnal?: JurnalUpdateManyWithoutPesanan_pembelianNestedInput
+    buku_besar?: BukuBesarUpdateManyWithoutPesanan_pembelianNestedInput
   }
 
-  export type InvoiceUncheckedUpdateInput = {
+  export type PesananPembelianUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    grId?: StringFieldUpdateOperationsInput | string
-    invoiceNo?: StringFieldUpdateOperationsInput | string
-    amount?: FloatFieldUpdateOperationsInput | number
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    id_akun?: StringFieldUpdateOperationsInput | string
+    id_supplier?: StringFieldUpdateOperationsInput | string
+    id_permintaan_pembelian?: StringFieldUpdateOperationsInput | string
+    invoice?: StringFieldUpdateOperationsInput | string
+    nama_pesanan?: StringFieldUpdateOperationsInput | string
+    total?: IntFieldUpdateOperationsInput | number
+    tipe_pembayaran?: EnumTipePembayaranFieldUpdateOperationsInput | $Enums.TipePembayaran
+    nominal_pembayaran?: IntFieldUpdateOperationsInput | number
+    tanggal_jatuh_tempo?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    penerimaan_barang?: PenerimaanBarangUncheckedUpdateManyWithoutPesanan_pembelianNestedInput
+    pembayaran?: PembayaranUncheckedUpdateManyWithoutPesanan_pembelianNestedInput
+    jurnal?: JurnalUncheckedUpdateManyWithoutPesanan_pembelianNestedInput
+    buku_besar?: BukuBesarUncheckedUpdateManyWithoutPesanan_pembelianNestedInput
   }
 
-  export type InvoiceCreateManyInput = {
+  export type PesananPembelianCreateManyInput = {
     id?: string
-    grId: string
-    invoiceNo: string
-    amount: number
-    createdAt?: Date | string
+    id_akun: string
+    id_supplier: string
+    id_permintaan_pembelian: string
+    invoice: string
+    nama_pesanan: string
+    total: number
+    tipe_pembayaran: $Enums.TipePembayaran
+    nominal_pembayaran: number
+    tanggal_jatuh_tempo: Date | string
+    created_at?: Date | string
   }
 
-  export type InvoiceUpdateManyMutationInput = {
+  export type PesananPembelianUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
-    grId?: StringFieldUpdateOperationsInput | string
-    invoiceNo?: StringFieldUpdateOperationsInput | string
-    amount?: FloatFieldUpdateOperationsInput | number
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    invoice?: StringFieldUpdateOperationsInput | string
+    nama_pesanan?: StringFieldUpdateOperationsInput | string
+    total?: IntFieldUpdateOperationsInput | number
+    tipe_pembayaran?: EnumTipePembayaranFieldUpdateOperationsInput | $Enums.TipePembayaran
+    nominal_pembayaran?: IntFieldUpdateOperationsInput | number
+    tanggal_jatuh_tempo?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type InvoiceUncheckedUpdateManyInput = {
+  export type PesananPembelianUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
-    grId?: StringFieldUpdateOperationsInput | string
-    invoiceNo?: StringFieldUpdateOperationsInput | string
-    amount?: FloatFieldUpdateOperationsInput | number
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    id_akun?: StringFieldUpdateOperationsInput | string
+    id_supplier?: StringFieldUpdateOperationsInput | string
+    id_permintaan_pembelian?: StringFieldUpdateOperationsInput | string
+    invoice?: StringFieldUpdateOperationsInput | string
+    nama_pesanan?: StringFieldUpdateOperationsInput | string
+    total?: IntFieldUpdateOperationsInput | number
+    tipe_pembayaran?: EnumTipePembayaranFieldUpdateOperationsInput | $Enums.TipePembayaran
+    nominal_pembayaran?: IntFieldUpdateOperationsInput | number
+    tanggal_jatuh_tempo?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type PaymentCreateInput = {
+  export type PenerimaanBarangCreateInput = {
     id?: string
-    invoiceId: string
-    paid: boolean
-    paidDate?: Date | string | null
-    createdAt?: Date | string
+    tanggal_penerimaan: Date | string
+    invoice_no: string
+    nama_produk: string
+    kuantitas: number
+    status_pembayaran: $Enums.TipePembayaran
+    created_at?: Date | string
+    pesanan_pembelian: PesananPembelianCreateNestedOneWithoutPenerimaan_barangInput
   }
 
-  export type PaymentUncheckedCreateInput = {
+  export type PenerimaanBarangUncheckedCreateInput = {
     id?: string
-    invoiceId: string
-    paid: boolean
-    paidDate?: Date | string | null
-    createdAt?: Date | string
+    id_pesanan_pembelian: string
+    tanggal_penerimaan: Date | string
+    invoice_no: string
+    nama_produk: string
+    kuantitas: number
+    status_pembayaran: $Enums.TipePembayaran
+    created_at?: Date | string
   }
 
-  export type PaymentUpdateInput = {
+  export type PenerimaanBarangUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    invoiceId?: StringFieldUpdateOperationsInput | string
-    paid?: BoolFieldUpdateOperationsInput | boolean
-    paidDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tanggal_penerimaan?: DateTimeFieldUpdateOperationsInput | Date | string
+    invoice_no?: StringFieldUpdateOperationsInput | string
+    nama_produk?: StringFieldUpdateOperationsInput | string
+    kuantitas?: IntFieldUpdateOperationsInput | number
+    status_pembayaran?: EnumTipePembayaranFieldUpdateOperationsInput | $Enums.TipePembayaran
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    pesanan_pembelian?: PesananPembelianUpdateOneRequiredWithoutPenerimaan_barangNestedInput
   }
 
-  export type PaymentUncheckedUpdateInput = {
+  export type PenerimaanBarangUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    invoiceId?: StringFieldUpdateOperationsInput | string
-    paid?: BoolFieldUpdateOperationsInput | boolean
-    paidDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    id_pesanan_pembelian?: StringFieldUpdateOperationsInput | string
+    tanggal_penerimaan?: DateTimeFieldUpdateOperationsInput | Date | string
+    invoice_no?: StringFieldUpdateOperationsInput | string
+    nama_produk?: StringFieldUpdateOperationsInput | string
+    kuantitas?: IntFieldUpdateOperationsInput | number
+    status_pembayaran?: EnumTipePembayaranFieldUpdateOperationsInput | $Enums.TipePembayaran
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type PaymentCreateManyInput = {
+  export type PenerimaanBarangCreateManyInput = {
     id?: string
-    invoiceId: string
-    paid: boolean
-    paidDate?: Date | string | null
-    createdAt?: Date | string
+    id_pesanan_pembelian: string
+    tanggal_penerimaan: Date | string
+    invoice_no: string
+    nama_produk: string
+    kuantitas: number
+    status_pembayaran: $Enums.TipePembayaran
+    created_at?: Date | string
   }
 
-  export type PaymentUpdateManyMutationInput = {
+  export type PenerimaanBarangUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
-    invoiceId?: StringFieldUpdateOperationsInput | string
-    paid?: BoolFieldUpdateOperationsInput | boolean
-    paidDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tanggal_penerimaan?: DateTimeFieldUpdateOperationsInput | Date | string
+    invoice_no?: StringFieldUpdateOperationsInput | string
+    nama_produk?: StringFieldUpdateOperationsInput | string
+    kuantitas?: IntFieldUpdateOperationsInput | number
+    status_pembayaran?: EnumTipePembayaranFieldUpdateOperationsInput | $Enums.TipePembayaran
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type PaymentUncheckedUpdateManyInput = {
+  export type PenerimaanBarangUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
-    invoiceId?: StringFieldUpdateOperationsInput | string
-    paid?: BoolFieldUpdateOperationsInput | boolean
-    paidDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    id_pesanan_pembelian?: StringFieldUpdateOperationsInput | string
+    tanggal_penerimaan?: DateTimeFieldUpdateOperationsInput | Date | string
+    invoice_no?: StringFieldUpdateOperationsInput | string
+    nama_produk?: StringFieldUpdateOperationsInput | string
+    kuantitas?: IntFieldUpdateOperationsInput | number
+    status_pembayaran?: EnumTipePembayaranFieldUpdateOperationsInput | $Enums.TipePembayaran
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PembayaranCreateInput = {
+    id?: string
+    invoice_pembayaran_hutang: string
+    nama_pembayaran_hutang: string
+    nominal_pembayaran_hutang: number
+    created_at?: Date | string
+    pesanan_pembelian: PesananPembelianCreateNestedOneWithoutPembayaranInput
+  }
+
+  export type PembayaranUncheckedCreateInput = {
+    id?: string
+    id_pesanan_pembelian: string
+    invoice_pembayaran_hutang: string
+    nama_pembayaran_hutang: string
+    nominal_pembayaran_hutang: number
+    created_at?: Date | string
+  }
+
+  export type PembayaranUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    invoice_pembayaran_hutang?: StringFieldUpdateOperationsInput | string
+    nama_pembayaran_hutang?: StringFieldUpdateOperationsInput | string
+    nominal_pembayaran_hutang?: FloatFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    pesanan_pembelian?: PesananPembelianUpdateOneRequiredWithoutPembayaranNestedInput
+  }
+
+  export type PembayaranUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    id_pesanan_pembelian?: StringFieldUpdateOperationsInput | string
+    invoice_pembayaran_hutang?: StringFieldUpdateOperationsInput | string
+    nama_pembayaran_hutang?: StringFieldUpdateOperationsInput | string
+    nominal_pembayaran_hutang?: FloatFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PembayaranCreateManyInput = {
+    id?: string
+    id_pesanan_pembelian: string
+    invoice_pembayaran_hutang: string
+    nama_pembayaran_hutang: string
+    nominal_pembayaran_hutang: number
+    created_at?: Date | string
+  }
+
+  export type PembayaranUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    invoice_pembayaran_hutang?: StringFieldUpdateOperationsInput | string
+    nama_pembayaran_hutang?: StringFieldUpdateOperationsInput | string
+    nominal_pembayaran_hutang?: FloatFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PembayaranUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    id_pesanan_pembelian?: StringFieldUpdateOperationsInput | string
+    invoice_pembayaran_hutang?: StringFieldUpdateOperationsInput | string
+    nama_pembayaran_hutang?: StringFieldUpdateOperationsInput | string
+    nominal_pembayaran_hutang?: FloatFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type JurnalCreateInput = {
+    id?: string
+    nama_jurnal_umum: string
+    debet: number
+    kredit: number
+    created_at?: Date | string
+    akun: AkunCreateNestedOneWithoutJurnalInput
+    pesanan_pembelian: PesananPembelianCreateNestedOneWithoutJurnalInput
+    hutang: SupplierCreateNestedOneWithoutJurnalInput
+  }
+
+  export type JurnalUncheckedCreateInput = {
+    id?: string
+    id_akun: string
+    id_pesanan_pembelian: string
+    id_hutang: string
+    nama_jurnal_umum: string
+    debet: number
+    kredit: number
+    created_at?: Date | string
+  }
+
+  export type JurnalUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nama_jurnal_umum?: StringFieldUpdateOperationsInput | string
+    debet?: FloatFieldUpdateOperationsInput | number
+    kredit?: FloatFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    akun?: AkunUpdateOneRequiredWithoutJurnalNestedInput
+    pesanan_pembelian?: PesananPembelianUpdateOneRequiredWithoutJurnalNestedInput
+    hutang?: SupplierUpdateOneRequiredWithoutJurnalNestedInput
+  }
+
+  export type JurnalUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    id_akun?: StringFieldUpdateOperationsInput | string
+    id_pesanan_pembelian?: StringFieldUpdateOperationsInput | string
+    id_hutang?: StringFieldUpdateOperationsInput | string
+    nama_jurnal_umum?: StringFieldUpdateOperationsInput | string
+    debet?: FloatFieldUpdateOperationsInput | number
+    kredit?: FloatFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type JurnalCreateManyInput = {
+    id?: string
+    id_akun: string
+    id_pesanan_pembelian: string
+    id_hutang: string
+    nama_jurnal_umum: string
+    debet: number
+    kredit: number
+    created_at?: Date | string
+  }
+
+  export type JurnalUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nama_jurnal_umum?: StringFieldUpdateOperationsInput | string
+    debet?: FloatFieldUpdateOperationsInput | number
+    kredit?: FloatFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type JurnalUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    id_akun?: StringFieldUpdateOperationsInput | string
+    id_pesanan_pembelian?: StringFieldUpdateOperationsInput | string
+    id_hutang?: StringFieldUpdateOperationsInput | string
+    nama_jurnal_umum?: StringFieldUpdateOperationsInput | string
+    debet?: FloatFieldUpdateOperationsInput | number
+    kredit?: FloatFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BukuBesarCreateInput = {
+    id?: string
+    nama_buku_besar: string
+    debet: number
+    kredit: number
+    saldo: number
+    created_at?: Date | string
+    akun: AkunCreateNestedOneWithoutBuku_besarInput
+    pesanan_pembelian: PesananPembelianCreateNestedOneWithoutBuku_besarInput
+    hutang: SupplierCreateNestedOneWithoutBuku_besarInput
+  }
+
+  export type BukuBesarUncheckedCreateInput = {
+    id?: string
+    id_akun: string
+    id_pesanan_pembelian: string
+    id_hutang: string
+    nama_buku_besar: string
+    debet: number
+    kredit: number
+    saldo: number
+    created_at?: Date | string
+  }
+
+  export type BukuBesarUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nama_buku_besar?: StringFieldUpdateOperationsInput | string
+    debet?: FloatFieldUpdateOperationsInput | number
+    kredit?: FloatFieldUpdateOperationsInput | number
+    saldo?: FloatFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    akun?: AkunUpdateOneRequiredWithoutBuku_besarNestedInput
+    pesanan_pembelian?: PesananPembelianUpdateOneRequiredWithoutBuku_besarNestedInput
+    hutang?: SupplierUpdateOneRequiredWithoutBuku_besarNestedInput
+  }
+
+  export type BukuBesarUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    id_akun?: StringFieldUpdateOperationsInput | string
+    id_pesanan_pembelian?: StringFieldUpdateOperationsInput | string
+    id_hutang?: StringFieldUpdateOperationsInput | string
+    nama_buku_besar?: StringFieldUpdateOperationsInput | string
+    debet?: FloatFieldUpdateOperationsInput | number
+    kredit?: FloatFieldUpdateOperationsInput | number
+    saldo?: FloatFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BukuBesarCreateManyInput = {
+    id?: string
+    id_akun: string
+    id_pesanan_pembelian: string
+    id_hutang: string
+    nama_buku_besar: string
+    debet: number
+    kredit: number
+    saldo: number
+    created_at?: Date | string
+  }
+
+  export type BukuBesarUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nama_buku_besar?: StringFieldUpdateOperationsInput | string
+    debet?: FloatFieldUpdateOperationsInput | number
+    kredit?: FloatFieldUpdateOperationsInput | number
+    saldo?: FloatFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BukuBesarUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    id_akun?: StringFieldUpdateOperationsInput | string
+    id_pesanan_pembelian?: StringFieldUpdateOperationsInput | string
+    id_hutang?: StringFieldUpdateOperationsInput | string
+    nama_buku_besar?: StringFieldUpdateOperationsInput | string
+    debet?: FloatFieldUpdateOperationsInput | number
+    kredit?: FloatFieldUpdateOperationsInput | number
+    saldo?: FloatFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type StringFilter<$PrismaModel = never> = {
@@ -8263,13 +15021,6 @@ export namespace Prisma {
     not?: NestedStringFilter<$PrismaModel> | string
   }
 
-  export type EnumRoleFilter<$PrismaModel = never> = {
-    equals?: $Enums.Role | EnumRoleFieldRefInput<$PrismaModel>
-    in?: $Enums.Role[] | ListEnumRoleFieldRefInput<$PrismaModel>
-    notIn?: $Enums.Role[] | ListEnumRoleFieldRefInput<$PrismaModel>
-    not?: NestedEnumRoleFilter<$PrismaModel> | $Enums.Role
-  }
-
   export type DateTimeFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
@@ -8281,31 +15032,32 @@ export namespace Prisma {
     not?: NestedDateTimeFilter<$PrismaModel> | Date | string
   }
 
-  export type UserCountOrderByAggregateInput = {
-    id?: SortOrder
-    name?: SortOrder
-    email?: SortOrder
-    password?: SortOrder
-    role?: SortOrder
-    createdAt?: SortOrder
+  export type UserListRelationFilter = {
+    every?: UserWhereInput
+    some?: UserWhereInput
+    none?: UserWhereInput
   }
 
-  export type UserMaxOrderByAggregateInput = {
-    id?: SortOrder
-    name?: SortOrder
-    email?: SortOrder
-    password?: SortOrder
-    role?: SortOrder
-    createdAt?: SortOrder
+  export type UserOrderByRelationAggregateInput = {
+    _count?: SortOrder
   }
 
-  export type UserMinOrderByAggregateInput = {
+  export type RoleCountOrderByAggregateInput = {
     id?: SortOrder
     name?: SortOrder
-    email?: SortOrder
-    password?: SortOrder
-    role?: SortOrder
-    createdAt?: SortOrder
+    created_at?: SortOrder
+  }
+
+  export type RoleMaxOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    created_at?: SortOrder
+  }
+
+  export type RoleMinOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    created_at?: SortOrder
   }
 
   export type StringWithAggregatesFilter<$PrismaModel = never> = {
@@ -8326,16 +15078,6 @@ export namespace Prisma {
     _max?: NestedStringFilter<$PrismaModel>
   }
 
-  export type EnumRoleWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.Role | EnumRoleFieldRefInput<$PrismaModel>
-    in?: $Enums.Role[] | ListEnumRoleFieldRefInput<$PrismaModel>
-    notIn?: $Enums.Role[] | ListEnumRoleFieldRefInput<$PrismaModel>
-    not?: NestedEnumRoleWithAggregatesFilter<$PrismaModel> | $Enums.Role
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumRoleFilter<$PrismaModel>
-    _max?: NestedEnumRoleFilter<$PrismaModel>
-  }
-
   export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
@@ -8350,63 +15092,36 @@ export namespace Prisma {
     _max?: NestedDateTimeFilter<$PrismaModel>
   }
 
-  export type IntFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntFilter<$PrismaModel> | number
+  export type RoleScalarRelationFilter = {
+    is?: RoleWhereInput
+    isNot?: RoleWhereInput
   }
 
-  export type PurchaseRequestCountOrderByAggregateInput = {
+  export type UserCountOrderByAggregateInput = {
     id?: SortOrder
-    item?: SortOrder
-    quantity?: SortOrder
-    status?: SortOrder
-    createdAt?: SortOrder
+    name?: SortOrder
+    email?: SortOrder
+    password?: SortOrder
+    id_role?: SortOrder
+    created_at?: SortOrder
   }
 
-  export type PurchaseRequestAvgOrderByAggregateInput = {
-    quantity?: SortOrder
-  }
-
-  export type PurchaseRequestMaxOrderByAggregateInput = {
+  export type UserMaxOrderByAggregateInput = {
     id?: SortOrder
-    item?: SortOrder
-    quantity?: SortOrder
-    status?: SortOrder
-    createdAt?: SortOrder
+    name?: SortOrder
+    email?: SortOrder
+    password?: SortOrder
+    id_role?: SortOrder
+    created_at?: SortOrder
   }
 
-  export type PurchaseRequestMinOrderByAggregateInput = {
+  export type UserMinOrderByAggregateInput = {
     id?: SortOrder
-    item?: SortOrder
-    quantity?: SortOrder
-    status?: SortOrder
-    createdAt?: SortOrder
-  }
-
-  export type PurchaseRequestSumOrderByAggregateInput = {
-    quantity?: SortOrder
-  }
-
-  export type IntWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
-    _count?: NestedIntFilter<$PrismaModel>
-    _avg?: NestedFloatFilter<$PrismaModel>
-    _sum?: NestedIntFilter<$PrismaModel>
-    _min?: NestedIntFilter<$PrismaModel>
-    _max?: NestedIntFilter<$PrismaModel>
+    name?: SortOrder
+    email?: SortOrder
+    password?: SortOrder
+    id_role?: SortOrder
+    created_at?: SortOrder
   }
 
   export type FloatFilter<$PrismaModel = never> = {
@@ -8420,36 +15135,85 @@ export namespace Prisma {
     not?: NestedFloatFilter<$PrismaModel> | number
   }
 
-  export type PurchaseOrderCountOrderByAggregateInput = {
+  export type DateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+  }
+
+  export type PesananPembelianListRelationFilter = {
+    every?: PesananPembelianWhereInput
+    some?: PesananPembelianWhereInput
+    none?: PesananPembelianWhereInput
+  }
+
+  export type JurnalListRelationFilter = {
+    every?: JurnalWhereInput
+    some?: JurnalWhereInput
+    none?: JurnalWhereInput
+  }
+
+  export type BukuBesarListRelationFilter = {
+    every?: BukuBesarWhereInput
+    some?: BukuBesarWhereInput
+    none?: BukuBesarWhereInput
+  }
+
+  export type SortOrderInput = {
+    sort: SortOrder
+    nulls?: NullsOrder
+  }
+
+  export type PesananPembelianOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type JurnalOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type BukuBesarOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type AkunCountOrderByAggregateInput = {
     id?: SortOrder
-    prId?: SortOrder
-    vendor?: SortOrder
-    amount?: SortOrder
-    createdAt?: SortOrder
+    kode?: SortOrder
+    nama?: SortOrder
+    total?: SortOrder
+    created_at?: SortOrder
+    deleted_at?: SortOrder
   }
 
-  export type PurchaseOrderAvgOrderByAggregateInput = {
-    amount?: SortOrder
+  export type AkunAvgOrderByAggregateInput = {
+    total?: SortOrder
   }
 
-  export type PurchaseOrderMaxOrderByAggregateInput = {
+  export type AkunMaxOrderByAggregateInput = {
     id?: SortOrder
-    prId?: SortOrder
-    vendor?: SortOrder
-    amount?: SortOrder
-    createdAt?: SortOrder
+    kode?: SortOrder
+    nama?: SortOrder
+    total?: SortOrder
+    created_at?: SortOrder
+    deleted_at?: SortOrder
   }
 
-  export type PurchaseOrderMinOrderByAggregateInput = {
+  export type AkunMinOrderByAggregateInput = {
     id?: SortOrder
-    prId?: SortOrder
-    vendor?: SortOrder
-    amount?: SortOrder
-    createdAt?: SortOrder
+    kode?: SortOrder
+    nama?: SortOrder
+    total?: SortOrder
+    created_at?: SortOrder
+    deleted_at?: SortOrder
   }
 
-  export type PurchaseOrderSumOrderByAggregateInput = {
-    amount?: SortOrder
+  export type AkunSumOrderByAggregateInput = {
+    total?: SortOrder
   }
 
   export type FloatWithAggregatesFilter<$PrismaModel = never> = {
@@ -8468,112 +15232,6 @@ export namespace Prisma {
     _max?: NestedFloatFilter<$PrismaModel>
   }
 
-  export type BoolFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolFilter<$PrismaModel> | boolean
-  }
-
-  export type GoodsReceiptCountOrderByAggregateInput = {
-    id?: SortOrder
-    poId?: SortOrder
-    received?: SortOrder
-    createdAt?: SortOrder
-  }
-
-  export type GoodsReceiptMaxOrderByAggregateInput = {
-    id?: SortOrder
-    poId?: SortOrder
-    received?: SortOrder
-    createdAt?: SortOrder
-  }
-
-  export type GoodsReceiptMinOrderByAggregateInput = {
-    id?: SortOrder
-    poId?: SortOrder
-    received?: SortOrder
-    createdAt?: SortOrder
-  }
-
-  export type BoolWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedBoolFilter<$PrismaModel>
-    _max?: NestedBoolFilter<$PrismaModel>
-  }
-
-  export type InvoiceCountOrderByAggregateInput = {
-    id?: SortOrder
-    grId?: SortOrder
-    invoiceNo?: SortOrder
-    amount?: SortOrder
-    createdAt?: SortOrder
-  }
-
-  export type InvoiceAvgOrderByAggregateInput = {
-    amount?: SortOrder
-  }
-
-  export type InvoiceMaxOrderByAggregateInput = {
-    id?: SortOrder
-    grId?: SortOrder
-    invoiceNo?: SortOrder
-    amount?: SortOrder
-    createdAt?: SortOrder
-  }
-
-  export type InvoiceMinOrderByAggregateInput = {
-    id?: SortOrder
-    grId?: SortOrder
-    invoiceNo?: SortOrder
-    amount?: SortOrder
-    createdAt?: SortOrder
-  }
-
-  export type InvoiceSumOrderByAggregateInput = {
-    amount?: SortOrder
-  }
-
-  export type DateTimeNullableFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
-  }
-
-  export type SortOrderInput = {
-    sort: SortOrder
-    nulls?: NullsOrder
-  }
-
-  export type PaymentCountOrderByAggregateInput = {
-    id?: SortOrder
-    invoiceId?: SortOrder
-    paid?: SortOrder
-    paidDate?: SortOrder
-    createdAt?: SortOrder
-  }
-
-  export type PaymentMaxOrderByAggregateInput = {
-    id?: SortOrder
-    invoiceId?: SortOrder
-    paid?: SortOrder
-    paidDate?: SortOrder
-    createdAt?: SortOrder
-  }
-
-  export type PaymentMinOrderByAggregateInput = {
-    id?: SortOrder
-    invoiceId?: SortOrder
-    paid?: SortOrder
-    paidDate?: SortOrder
-    createdAt?: SortOrder
-  }
-
   export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
@@ -8588,24 +15246,482 @@ export namespace Prisma {
     _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
-  export type StringFieldUpdateOperationsInput = {
-    set?: string
+  export type IntFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntFilter<$PrismaModel> | number
   }
 
-  export type EnumRoleFieldUpdateOperationsInput = {
-    set?: $Enums.Role
+  export type PermintaanPembelianCountOrderByAggregateInput = {
+    id?: SortOrder
+    nama_produk?: SortOrder
+    harga?: SortOrder
+    created_at?: SortOrder
+    deleted_at?: SortOrder
+  }
+
+  export type PermintaanPembelianAvgOrderByAggregateInput = {
+    harga?: SortOrder
+  }
+
+  export type PermintaanPembelianMaxOrderByAggregateInput = {
+    id?: SortOrder
+    nama_produk?: SortOrder
+    harga?: SortOrder
+    created_at?: SortOrder
+    deleted_at?: SortOrder
+  }
+
+  export type PermintaanPembelianMinOrderByAggregateInput = {
+    id?: SortOrder
+    nama_produk?: SortOrder
+    harga?: SortOrder
+    created_at?: SortOrder
+    deleted_at?: SortOrder
+  }
+
+  export type PermintaanPembelianSumOrderByAggregateInput = {
+    harga?: SortOrder
+  }
+
+  export type IntWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedIntFilter<$PrismaModel>
+    _min?: NestedIntFilter<$PrismaModel>
+    _max?: NestedIntFilter<$PrismaModel>
+  }
+
+  export type SupplierCountOrderByAggregateInput = {
+    id?: SortOrder
+    nama?: SortOrder
+    telp?: SortOrder
+    saldo_hutang?: SortOrder
+    created_at?: SortOrder
+    deleted_at?: SortOrder
+  }
+
+  export type SupplierAvgOrderByAggregateInput = {
+    telp?: SortOrder
+    saldo_hutang?: SortOrder
+  }
+
+  export type SupplierMaxOrderByAggregateInput = {
+    id?: SortOrder
+    nama?: SortOrder
+    telp?: SortOrder
+    saldo_hutang?: SortOrder
+    created_at?: SortOrder
+    deleted_at?: SortOrder
+  }
+
+  export type SupplierMinOrderByAggregateInput = {
+    id?: SortOrder
+    nama?: SortOrder
+    telp?: SortOrder
+    saldo_hutang?: SortOrder
+    created_at?: SortOrder
+    deleted_at?: SortOrder
+  }
+
+  export type SupplierSumOrderByAggregateInput = {
+    telp?: SortOrder
+    saldo_hutang?: SortOrder
+  }
+
+  export type EnumTipePembayaranFilter<$PrismaModel = never> = {
+    equals?: $Enums.TipePembayaran | EnumTipePembayaranFieldRefInput<$PrismaModel>
+    in?: $Enums.TipePembayaran[] | ListEnumTipePembayaranFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TipePembayaran[] | ListEnumTipePembayaranFieldRefInput<$PrismaModel>
+    not?: NestedEnumTipePembayaranFilter<$PrismaModel> | $Enums.TipePembayaran
+  }
+
+  export type AkunScalarRelationFilter = {
+    is?: AkunWhereInput
+    isNot?: AkunWhereInput
+  }
+
+  export type SupplierScalarRelationFilter = {
+    is?: SupplierWhereInput
+    isNot?: SupplierWhereInput
+  }
+
+  export type PermintaanPembelianScalarRelationFilter = {
+    is?: PermintaanPembelianWhereInput
+    isNot?: PermintaanPembelianWhereInput
+  }
+
+  export type PenerimaanBarangListRelationFilter = {
+    every?: PenerimaanBarangWhereInput
+    some?: PenerimaanBarangWhereInput
+    none?: PenerimaanBarangWhereInput
+  }
+
+  export type PembayaranListRelationFilter = {
+    every?: PembayaranWhereInput
+    some?: PembayaranWhereInput
+    none?: PembayaranWhereInput
+  }
+
+  export type PenerimaanBarangOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type PembayaranOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type PesananPembelianCountOrderByAggregateInput = {
+    id?: SortOrder
+    id_akun?: SortOrder
+    id_supplier?: SortOrder
+    id_permintaan_pembelian?: SortOrder
+    invoice?: SortOrder
+    nama_pesanan?: SortOrder
+    total?: SortOrder
+    tipe_pembayaran?: SortOrder
+    nominal_pembayaran?: SortOrder
+    tanggal_jatuh_tempo?: SortOrder
+    created_at?: SortOrder
+  }
+
+  export type PesananPembelianAvgOrderByAggregateInput = {
+    total?: SortOrder
+    nominal_pembayaran?: SortOrder
+  }
+
+  export type PesananPembelianMaxOrderByAggregateInput = {
+    id?: SortOrder
+    id_akun?: SortOrder
+    id_supplier?: SortOrder
+    id_permintaan_pembelian?: SortOrder
+    invoice?: SortOrder
+    nama_pesanan?: SortOrder
+    total?: SortOrder
+    tipe_pembayaran?: SortOrder
+    nominal_pembayaran?: SortOrder
+    tanggal_jatuh_tempo?: SortOrder
+    created_at?: SortOrder
+  }
+
+  export type PesananPembelianMinOrderByAggregateInput = {
+    id?: SortOrder
+    id_akun?: SortOrder
+    id_supplier?: SortOrder
+    id_permintaan_pembelian?: SortOrder
+    invoice?: SortOrder
+    nama_pesanan?: SortOrder
+    total?: SortOrder
+    tipe_pembayaran?: SortOrder
+    nominal_pembayaran?: SortOrder
+    tanggal_jatuh_tempo?: SortOrder
+    created_at?: SortOrder
+  }
+
+  export type PesananPembelianSumOrderByAggregateInput = {
+    total?: SortOrder
+    nominal_pembayaran?: SortOrder
+  }
+
+  export type EnumTipePembayaranWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.TipePembayaran | EnumTipePembayaranFieldRefInput<$PrismaModel>
+    in?: $Enums.TipePembayaran[] | ListEnumTipePembayaranFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TipePembayaran[] | ListEnumTipePembayaranFieldRefInput<$PrismaModel>
+    not?: NestedEnumTipePembayaranWithAggregatesFilter<$PrismaModel> | $Enums.TipePembayaran
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumTipePembayaranFilter<$PrismaModel>
+    _max?: NestedEnumTipePembayaranFilter<$PrismaModel>
+  }
+
+  export type PesananPembelianScalarRelationFilter = {
+    is?: PesananPembelianWhereInput
+    isNot?: PesananPembelianWhereInput
+  }
+
+  export type PenerimaanBarangCountOrderByAggregateInput = {
+    id?: SortOrder
+    id_pesanan_pembelian?: SortOrder
+    tanggal_penerimaan?: SortOrder
+    invoice_no?: SortOrder
+    nama_produk?: SortOrder
+    kuantitas?: SortOrder
+    status_pembayaran?: SortOrder
+    created_at?: SortOrder
+  }
+
+  export type PenerimaanBarangAvgOrderByAggregateInput = {
+    kuantitas?: SortOrder
+  }
+
+  export type PenerimaanBarangMaxOrderByAggregateInput = {
+    id?: SortOrder
+    id_pesanan_pembelian?: SortOrder
+    tanggal_penerimaan?: SortOrder
+    invoice_no?: SortOrder
+    nama_produk?: SortOrder
+    kuantitas?: SortOrder
+    status_pembayaran?: SortOrder
+    created_at?: SortOrder
+  }
+
+  export type PenerimaanBarangMinOrderByAggregateInput = {
+    id?: SortOrder
+    id_pesanan_pembelian?: SortOrder
+    tanggal_penerimaan?: SortOrder
+    invoice_no?: SortOrder
+    nama_produk?: SortOrder
+    kuantitas?: SortOrder
+    status_pembayaran?: SortOrder
+    created_at?: SortOrder
+  }
+
+  export type PenerimaanBarangSumOrderByAggregateInput = {
+    kuantitas?: SortOrder
+  }
+
+  export type PembayaranCountOrderByAggregateInput = {
+    id?: SortOrder
+    id_pesanan_pembelian?: SortOrder
+    invoice_pembayaran_hutang?: SortOrder
+    nama_pembayaran_hutang?: SortOrder
+    nominal_pembayaran_hutang?: SortOrder
+    created_at?: SortOrder
+  }
+
+  export type PembayaranAvgOrderByAggregateInput = {
+    nominal_pembayaran_hutang?: SortOrder
+  }
+
+  export type PembayaranMaxOrderByAggregateInput = {
+    id?: SortOrder
+    id_pesanan_pembelian?: SortOrder
+    invoice_pembayaran_hutang?: SortOrder
+    nama_pembayaran_hutang?: SortOrder
+    nominal_pembayaran_hutang?: SortOrder
+    created_at?: SortOrder
+  }
+
+  export type PembayaranMinOrderByAggregateInput = {
+    id?: SortOrder
+    id_pesanan_pembelian?: SortOrder
+    invoice_pembayaran_hutang?: SortOrder
+    nama_pembayaran_hutang?: SortOrder
+    nominal_pembayaran_hutang?: SortOrder
+    created_at?: SortOrder
+  }
+
+  export type PembayaranSumOrderByAggregateInput = {
+    nominal_pembayaran_hutang?: SortOrder
+  }
+
+  export type JurnalCountOrderByAggregateInput = {
+    id?: SortOrder
+    id_akun?: SortOrder
+    id_pesanan_pembelian?: SortOrder
+    id_hutang?: SortOrder
+    nama_jurnal_umum?: SortOrder
+    debet?: SortOrder
+    kredit?: SortOrder
+    created_at?: SortOrder
+  }
+
+  export type JurnalAvgOrderByAggregateInput = {
+    debet?: SortOrder
+    kredit?: SortOrder
+  }
+
+  export type JurnalMaxOrderByAggregateInput = {
+    id?: SortOrder
+    id_akun?: SortOrder
+    id_pesanan_pembelian?: SortOrder
+    id_hutang?: SortOrder
+    nama_jurnal_umum?: SortOrder
+    debet?: SortOrder
+    kredit?: SortOrder
+    created_at?: SortOrder
+  }
+
+  export type JurnalMinOrderByAggregateInput = {
+    id?: SortOrder
+    id_akun?: SortOrder
+    id_pesanan_pembelian?: SortOrder
+    id_hutang?: SortOrder
+    nama_jurnal_umum?: SortOrder
+    debet?: SortOrder
+    kredit?: SortOrder
+    created_at?: SortOrder
+  }
+
+  export type JurnalSumOrderByAggregateInput = {
+    debet?: SortOrder
+    kredit?: SortOrder
+  }
+
+  export type BukuBesarCountOrderByAggregateInput = {
+    id?: SortOrder
+    id_akun?: SortOrder
+    id_pesanan_pembelian?: SortOrder
+    id_hutang?: SortOrder
+    nama_buku_besar?: SortOrder
+    debet?: SortOrder
+    kredit?: SortOrder
+    saldo?: SortOrder
+    created_at?: SortOrder
+  }
+
+  export type BukuBesarAvgOrderByAggregateInput = {
+    debet?: SortOrder
+    kredit?: SortOrder
+    saldo?: SortOrder
+  }
+
+  export type BukuBesarMaxOrderByAggregateInput = {
+    id?: SortOrder
+    id_akun?: SortOrder
+    id_pesanan_pembelian?: SortOrder
+    id_hutang?: SortOrder
+    nama_buku_besar?: SortOrder
+    debet?: SortOrder
+    kredit?: SortOrder
+    saldo?: SortOrder
+    created_at?: SortOrder
+  }
+
+  export type BukuBesarMinOrderByAggregateInput = {
+    id?: SortOrder
+    id_akun?: SortOrder
+    id_pesanan_pembelian?: SortOrder
+    id_hutang?: SortOrder
+    nama_buku_besar?: SortOrder
+    debet?: SortOrder
+    kredit?: SortOrder
+    saldo?: SortOrder
+    created_at?: SortOrder
+  }
+
+  export type BukuBesarSumOrderByAggregateInput = {
+    debet?: SortOrder
+    kredit?: SortOrder
+    saldo?: SortOrder
+  }
+
+  export type UserCreateNestedManyWithoutRoleInput = {
+    create?: XOR<UserCreateWithoutRoleInput, UserUncheckedCreateWithoutRoleInput> | UserCreateWithoutRoleInput[] | UserUncheckedCreateWithoutRoleInput[]
+    connectOrCreate?: UserCreateOrConnectWithoutRoleInput | UserCreateOrConnectWithoutRoleInput[]
+    createMany?: UserCreateManyRoleInputEnvelope
+    connect?: UserWhereUniqueInput | UserWhereUniqueInput[]
+  }
+
+  export type UserUncheckedCreateNestedManyWithoutRoleInput = {
+    create?: XOR<UserCreateWithoutRoleInput, UserUncheckedCreateWithoutRoleInput> | UserCreateWithoutRoleInput[] | UserUncheckedCreateWithoutRoleInput[]
+    connectOrCreate?: UserCreateOrConnectWithoutRoleInput | UserCreateOrConnectWithoutRoleInput[]
+    createMany?: UserCreateManyRoleInputEnvelope
+    connect?: UserWhereUniqueInput | UserWhereUniqueInput[]
+  }
+
+  export type StringFieldUpdateOperationsInput = {
+    set?: string
   }
 
   export type DateTimeFieldUpdateOperationsInput = {
     set?: Date | string
   }
 
-  export type IntFieldUpdateOperationsInput = {
-    set?: number
-    increment?: number
-    decrement?: number
-    multiply?: number
-    divide?: number
+  export type UserUpdateManyWithoutRoleNestedInput = {
+    create?: XOR<UserCreateWithoutRoleInput, UserUncheckedCreateWithoutRoleInput> | UserCreateWithoutRoleInput[] | UserUncheckedCreateWithoutRoleInput[]
+    connectOrCreate?: UserCreateOrConnectWithoutRoleInput | UserCreateOrConnectWithoutRoleInput[]
+    upsert?: UserUpsertWithWhereUniqueWithoutRoleInput | UserUpsertWithWhereUniqueWithoutRoleInput[]
+    createMany?: UserCreateManyRoleInputEnvelope
+    set?: UserWhereUniqueInput | UserWhereUniqueInput[]
+    disconnect?: UserWhereUniqueInput | UserWhereUniqueInput[]
+    delete?: UserWhereUniqueInput | UserWhereUniqueInput[]
+    connect?: UserWhereUniqueInput | UserWhereUniqueInput[]
+    update?: UserUpdateWithWhereUniqueWithoutRoleInput | UserUpdateWithWhereUniqueWithoutRoleInput[]
+    updateMany?: UserUpdateManyWithWhereWithoutRoleInput | UserUpdateManyWithWhereWithoutRoleInput[]
+    deleteMany?: UserScalarWhereInput | UserScalarWhereInput[]
+  }
+
+  export type UserUncheckedUpdateManyWithoutRoleNestedInput = {
+    create?: XOR<UserCreateWithoutRoleInput, UserUncheckedCreateWithoutRoleInput> | UserCreateWithoutRoleInput[] | UserUncheckedCreateWithoutRoleInput[]
+    connectOrCreate?: UserCreateOrConnectWithoutRoleInput | UserCreateOrConnectWithoutRoleInput[]
+    upsert?: UserUpsertWithWhereUniqueWithoutRoleInput | UserUpsertWithWhereUniqueWithoutRoleInput[]
+    createMany?: UserCreateManyRoleInputEnvelope
+    set?: UserWhereUniqueInput | UserWhereUniqueInput[]
+    disconnect?: UserWhereUniqueInput | UserWhereUniqueInput[]
+    delete?: UserWhereUniqueInput | UserWhereUniqueInput[]
+    connect?: UserWhereUniqueInput | UserWhereUniqueInput[]
+    update?: UserUpdateWithWhereUniqueWithoutRoleInput | UserUpdateWithWhereUniqueWithoutRoleInput[]
+    updateMany?: UserUpdateManyWithWhereWithoutRoleInput | UserUpdateManyWithWhereWithoutRoleInput[]
+    deleteMany?: UserScalarWhereInput | UserScalarWhereInput[]
+  }
+
+  export type RoleCreateNestedOneWithoutUsersInput = {
+    create?: XOR<RoleCreateWithoutUsersInput, RoleUncheckedCreateWithoutUsersInput>
+    connectOrCreate?: RoleCreateOrConnectWithoutUsersInput
+    connect?: RoleWhereUniqueInput
+  }
+
+  export type RoleUpdateOneRequiredWithoutUsersNestedInput = {
+    create?: XOR<RoleCreateWithoutUsersInput, RoleUncheckedCreateWithoutUsersInput>
+    connectOrCreate?: RoleCreateOrConnectWithoutUsersInput
+    upsert?: RoleUpsertWithoutUsersInput
+    connect?: RoleWhereUniqueInput
+    update?: XOR<XOR<RoleUpdateToOneWithWhereWithoutUsersInput, RoleUpdateWithoutUsersInput>, RoleUncheckedUpdateWithoutUsersInput>
+  }
+
+  export type PesananPembelianCreateNestedManyWithoutAkunInput = {
+    create?: XOR<PesananPembelianCreateWithoutAkunInput, PesananPembelianUncheckedCreateWithoutAkunInput> | PesananPembelianCreateWithoutAkunInput[] | PesananPembelianUncheckedCreateWithoutAkunInput[]
+    connectOrCreate?: PesananPembelianCreateOrConnectWithoutAkunInput | PesananPembelianCreateOrConnectWithoutAkunInput[]
+    createMany?: PesananPembelianCreateManyAkunInputEnvelope
+    connect?: PesananPembelianWhereUniqueInput | PesananPembelianWhereUniqueInput[]
+  }
+
+  export type JurnalCreateNestedManyWithoutAkunInput = {
+    create?: XOR<JurnalCreateWithoutAkunInput, JurnalUncheckedCreateWithoutAkunInput> | JurnalCreateWithoutAkunInput[] | JurnalUncheckedCreateWithoutAkunInput[]
+    connectOrCreate?: JurnalCreateOrConnectWithoutAkunInput | JurnalCreateOrConnectWithoutAkunInput[]
+    createMany?: JurnalCreateManyAkunInputEnvelope
+    connect?: JurnalWhereUniqueInput | JurnalWhereUniqueInput[]
+  }
+
+  export type BukuBesarCreateNestedManyWithoutAkunInput = {
+    create?: XOR<BukuBesarCreateWithoutAkunInput, BukuBesarUncheckedCreateWithoutAkunInput> | BukuBesarCreateWithoutAkunInput[] | BukuBesarUncheckedCreateWithoutAkunInput[]
+    connectOrCreate?: BukuBesarCreateOrConnectWithoutAkunInput | BukuBesarCreateOrConnectWithoutAkunInput[]
+    createMany?: BukuBesarCreateManyAkunInputEnvelope
+    connect?: BukuBesarWhereUniqueInput | BukuBesarWhereUniqueInput[]
+  }
+
+  export type PesananPembelianUncheckedCreateNestedManyWithoutAkunInput = {
+    create?: XOR<PesananPembelianCreateWithoutAkunInput, PesananPembelianUncheckedCreateWithoutAkunInput> | PesananPembelianCreateWithoutAkunInput[] | PesananPembelianUncheckedCreateWithoutAkunInput[]
+    connectOrCreate?: PesananPembelianCreateOrConnectWithoutAkunInput | PesananPembelianCreateOrConnectWithoutAkunInput[]
+    createMany?: PesananPembelianCreateManyAkunInputEnvelope
+    connect?: PesananPembelianWhereUniqueInput | PesananPembelianWhereUniqueInput[]
+  }
+
+  export type JurnalUncheckedCreateNestedManyWithoutAkunInput = {
+    create?: XOR<JurnalCreateWithoutAkunInput, JurnalUncheckedCreateWithoutAkunInput> | JurnalCreateWithoutAkunInput[] | JurnalUncheckedCreateWithoutAkunInput[]
+    connectOrCreate?: JurnalCreateOrConnectWithoutAkunInput | JurnalCreateOrConnectWithoutAkunInput[]
+    createMany?: JurnalCreateManyAkunInputEnvelope
+    connect?: JurnalWhereUniqueInput | JurnalWhereUniqueInput[]
+  }
+
+  export type BukuBesarUncheckedCreateNestedManyWithoutAkunInput = {
+    create?: XOR<BukuBesarCreateWithoutAkunInput, BukuBesarUncheckedCreateWithoutAkunInput> | BukuBesarCreateWithoutAkunInput[] | BukuBesarUncheckedCreateWithoutAkunInput[]
+    connectOrCreate?: BukuBesarCreateOrConnectWithoutAkunInput | BukuBesarCreateOrConnectWithoutAkunInput[]
+    createMany?: BukuBesarCreateManyAkunInputEnvelope
+    connect?: BukuBesarWhereUniqueInput | BukuBesarWhereUniqueInput[]
   }
 
   export type FloatFieldUpdateOperationsInput = {
@@ -8616,12 +15732,594 @@ export namespace Prisma {
     divide?: number
   }
 
-  export type BoolFieldUpdateOperationsInput = {
-    set?: boolean
-  }
-
   export type NullableDateTimeFieldUpdateOperationsInput = {
     set?: Date | string | null
+  }
+
+  export type PesananPembelianUpdateManyWithoutAkunNestedInput = {
+    create?: XOR<PesananPembelianCreateWithoutAkunInput, PesananPembelianUncheckedCreateWithoutAkunInput> | PesananPembelianCreateWithoutAkunInput[] | PesananPembelianUncheckedCreateWithoutAkunInput[]
+    connectOrCreate?: PesananPembelianCreateOrConnectWithoutAkunInput | PesananPembelianCreateOrConnectWithoutAkunInput[]
+    upsert?: PesananPembelianUpsertWithWhereUniqueWithoutAkunInput | PesananPembelianUpsertWithWhereUniqueWithoutAkunInput[]
+    createMany?: PesananPembelianCreateManyAkunInputEnvelope
+    set?: PesananPembelianWhereUniqueInput | PesananPembelianWhereUniqueInput[]
+    disconnect?: PesananPembelianWhereUniqueInput | PesananPembelianWhereUniqueInput[]
+    delete?: PesananPembelianWhereUniqueInput | PesananPembelianWhereUniqueInput[]
+    connect?: PesananPembelianWhereUniqueInput | PesananPembelianWhereUniqueInput[]
+    update?: PesananPembelianUpdateWithWhereUniqueWithoutAkunInput | PesananPembelianUpdateWithWhereUniqueWithoutAkunInput[]
+    updateMany?: PesananPembelianUpdateManyWithWhereWithoutAkunInput | PesananPembelianUpdateManyWithWhereWithoutAkunInput[]
+    deleteMany?: PesananPembelianScalarWhereInput | PesananPembelianScalarWhereInput[]
+  }
+
+  export type JurnalUpdateManyWithoutAkunNestedInput = {
+    create?: XOR<JurnalCreateWithoutAkunInput, JurnalUncheckedCreateWithoutAkunInput> | JurnalCreateWithoutAkunInput[] | JurnalUncheckedCreateWithoutAkunInput[]
+    connectOrCreate?: JurnalCreateOrConnectWithoutAkunInput | JurnalCreateOrConnectWithoutAkunInput[]
+    upsert?: JurnalUpsertWithWhereUniqueWithoutAkunInput | JurnalUpsertWithWhereUniqueWithoutAkunInput[]
+    createMany?: JurnalCreateManyAkunInputEnvelope
+    set?: JurnalWhereUniqueInput | JurnalWhereUniqueInput[]
+    disconnect?: JurnalWhereUniqueInput | JurnalWhereUniqueInput[]
+    delete?: JurnalWhereUniqueInput | JurnalWhereUniqueInput[]
+    connect?: JurnalWhereUniqueInput | JurnalWhereUniqueInput[]
+    update?: JurnalUpdateWithWhereUniqueWithoutAkunInput | JurnalUpdateWithWhereUniqueWithoutAkunInput[]
+    updateMany?: JurnalUpdateManyWithWhereWithoutAkunInput | JurnalUpdateManyWithWhereWithoutAkunInput[]
+    deleteMany?: JurnalScalarWhereInput | JurnalScalarWhereInput[]
+  }
+
+  export type BukuBesarUpdateManyWithoutAkunNestedInput = {
+    create?: XOR<BukuBesarCreateWithoutAkunInput, BukuBesarUncheckedCreateWithoutAkunInput> | BukuBesarCreateWithoutAkunInput[] | BukuBesarUncheckedCreateWithoutAkunInput[]
+    connectOrCreate?: BukuBesarCreateOrConnectWithoutAkunInput | BukuBesarCreateOrConnectWithoutAkunInput[]
+    upsert?: BukuBesarUpsertWithWhereUniqueWithoutAkunInput | BukuBesarUpsertWithWhereUniqueWithoutAkunInput[]
+    createMany?: BukuBesarCreateManyAkunInputEnvelope
+    set?: BukuBesarWhereUniqueInput | BukuBesarWhereUniqueInput[]
+    disconnect?: BukuBesarWhereUniqueInput | BukuBesarWhereUniqueInput[]
+    delete?: BukuBesarWhereUniqueInput | BukuBesarWhereUniqueInput[]
+    connect?: BukuBesarWhereUniqueInput | BukuBesarWhereUniqueInput[]
+    update?: BukuBesarUpdateWithWhereUniqueWithoutAkunInput | BukuBesarUpdateWithWhereUniqueWithoutAkunInput[]
+    updateMany?: BukuBesarUpdateManyWithWhereWithoutAkunInput | BukuBesarUpdateManyWithWhereWithoutAkunInput[]
+    deleteMany?: BukuBesarScalarWhereInput | BukuBesarScalarWhereInput[]
+  }
+
+  export type PesananPembelianUncheckedUpdateManyWithoutAkunNestedInput = {
+    create?: XOR<PesananPembelianCreateWithoutAkunInput, PesananPembelianUncheckedCreateWithoutAkunInput> | PesananPembelianCreateWithoutAkunInput[] | PesananPembelianUncheckedCreateWithoutAkunInput[]
+    connectOrCreate?: PesananPembelianCreateOrConnectWithoutAkunInput | PesananPembelianCreateOrConnectWithoutAkunInput[]
+    upsert?: PesananPembelianUpsertWithWhereUniqueWithoutAkunInput | PesananPembelianUpsertWithWhereUniqueWithoutAkunInput[]
+    createMany?: PesananPembelianCreateManyAkunInputEnvelope
+    set?: PesananPembelianWhereUniqueInput | PesananPembelianWhereUniqueInput[]
+    disconnect?: PesananPembelianWhereUniqueInput | PesananPembelianWhereUniqueInput[]
+    delete?: PesananPembelianWhereUniqueInput | PesananPembelianWhereUniqueInput[]
+    connect?: PesananPembelianWhereUniqueInput | PesananPembelianWhereUniqueInput[]
+    update?: PesananPembelianUpdateWithWhereUniqueWithoutAkunInput | PesananPembelianUpdateWithWhereUniqueWithoutAkunInput[]
+    updateMany?: PesananPembelianUpdateManyWithWhereWithoutAkunInput | PesananPembelianUpdateManyWithWhereWithoutAkunInput[]
+    deleteMany?: PesananPembelianScalarWhereInput | PesananPembelianScalarWhereInput[]
+  }
+
+  export type JurnalUncheckedUpdateManyWithoutAkunNestedInput = {
+    create?: XOR<JurnalCreateWithoutAkunInput, JurnalUncheckedCreateWithoutAkunInput> | JurnalCreateWithoutAkunInput[] | JurnalUncheckedCreateWithoutAkunInput[]
+    connectOrCreate?: JurnalCreateOrConnectWithoutAkunInput | JurnalCreateOrConnectWithoutAkunInput[]
+    upsert?: JurnalUpsertWithWhereUniqueWithoutAkunInput | JurnalUpsertWithWhereUniqueWithoutAkunInput[]
+    createMany?: JurnalCreateManyAkunInputEnvelope
+    set?: JurnalWhereUniqueInput | JurnalWhereUniqueInput[]
+    disconnect?: JurnalWhereUniqueInput | JurnalWhereUniqueInput[]
+    delete?: JurnalWhereUniqueInput | JurnalWhereUniqueInput[]
+    connect?: JurnalWhereUniqueInput | JurnalWhereUniqueInput[]
+    update?: JurnalUpdateWithWhereUniqueWithoutAkunInput | JurnalUpdateWithWhereUniqueWithoutAkunInput[]
+    updateMany?: JurnalUpdateManyWithWhereWithoutAkunInput | JurnalUpdateManyWithWhereWithoutAkunInput[]
+    deleteMany?: JurnalScalarWhereInput | JurnalScalarWhereInput[]
+  }
+
+  export type BukuBesarUncheckedUpdateManyWithoutAkunNestedInput = {
+    create?: XOR<BukuBesarCreateWithoutAkunInput, BukuBesarUncheckedCreateWithoutAkunInput> | BukuBesarCreateWithoutAkunInput[] | BukuBesarUncheckedCreateWithoutAkunInput[]
+    connectOrCreate?: BukuBesarCreateOrConnectWithoutAkunInput | BukuBesarCreateOrConnectWithoutAkunInput[]
+    upsert?: BukuBesarUpsertWithWhereUniqueWithoutAkunInput | BukuBesarUpsertWithWhereUniqueWithoutAkunInput[]
+    createMany?: BukuBesarCreateManyAkunInputEnvelope
+    set?: BukuBesarWhereUniqueInput | BukuBesarWhereUniqueInput[]
+    disconnect?: BukuBesarWhereUniqueInput | BukuBesarWhereUniqueInput[]
+    delete?: BukuBesarWhereUniqueInput | BukuBesarWhereUniqueInput[]
+    connect?: BukuBesarWhereUniqueInput | BukuBesarWhereUniqueInput[]
+    update?: BukuBesarUpdateWithWhereUniqueWithoutAkunInput | BukuBesarUpdateWithWhereUniqueWithoutAkunInput[]
+    updateMany?: BukuBesarUpdateManyWithWhereWithoutAkunInput | BukuBesarUpdateManyWithWhereWithoutAkunInput[]
+    deleteMany?: BukuBesarScalarWhereInput | BukuBesarScalarWhereInput[]
+  }
+
+  export type PesananPembelianCreateNestedManyWithoutPermintaan_pembelianInput = {
+    create?: XOR<PesananPembelianCreateWithoutPermintaan_pembelianInput, PesananPembelianUncheckedCreateWithoutPermintaan_pembelianInput> | PesananPembelianCreateWithoutPermintaan_pembelianInput[] | PesananPembelianUncheckedCreateWithoutPermintaan_pembelianInput[]
+    connectOrCreate?: PesananPembelianCreateOrConnectWithoutPermintaan_pembelianInput | PesananPembelianCreateOrConnectWithoutPermintaan_pembelianInput[]
+    createMany?: PesananPembelianCreateManyPermintaan_pembelianInputEnvelope
+    connect?: PesananPembelianWhereUniqueInput | PesananPembelianWhereUniqueInput[]
+  }
+
+  export type PesananPembelianUncheckedCreateNestedManyWithoutPermintaan_pembelianInput = {
+    create?: XOR<PesananPembelianCreateWithoutPermintaan_pembelianInput, PesananPembelianUncheckedCreateWithoutPermintaan_pembelianInput> | PesananPembelianCreateWithoutPermintaan_pembelianInput[] | PesananPembelianUncheckedCreateWithoutPermintaan_pembelianInput[]
+    connectOrCreate?: PesananPembelianCreateOrConnectWithoutPermintaan_pembelianInput | PesananPembelianCreateOrConnectWithoutPermintaan_pembelianInput[]
+    createMany?: PesananPembelianCreateManyPermintaan_pembelianInputEnvelope
+    connect?: PesananPembelianWhereUniqueInput | PesananPembelianWhereUniqueInput[]
+  }
+
+  export type IntFieldUpdateOperationsInput = {
+    set?: number
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
+  export type PesananPembelianUpdateManyWithoutPermintaan_pembelianNestedInput = {
+    create?: XOR<PesananPembelianCreateWithoutPermintaan_pembelianInput, PesananPembelianUncheckedCreateWithoutPermintaan_pembelianInput> | PesananPembelianCreateWithoutPermintaan_pembelianInput[] | PesananPembelianUncheckedCreateWithoutPermintaan_pembelianInput[]
+    connectOrCreate?: PesananPembelianCreateOrConnectWithoutPermintaan_pembelianInput | PesananPembelianCreateOrConnectWithoutPermintaan_pembelianInput[]
+    upsert?: PesananPembelianUpsertWithWhereUniqueWithoutPermintaan_pembelianInput | PesananPembelianUpsertWithWhereUniqueWithoutPermintaan_pembelianInput[]
+    createMany?: PesananPembelianCreateManyPermintaan_pembelianInputEnvelope
+    set?: PesananPembelianWhereUniqueInput | PesananPembelianWhereUniqueInput[]
+    disconnect?: PesananPembelianWhereUniqueInput | PesananPembelianWhereUniqueInput[]
+    delete?: PesananPembelianWhereUniqueInput | PesananPembelianWhereUniqueInput[]
+    connect?: PesananPembelianWhereUniqueInput | PesananPembelianWhereUniqueInput[]
+    update?: PesananPembelianUpdateWithWhereUniqueWithoutPermintaan_pembelianInput | PesananPembelianUpdateWithWhereUniqueWithoutPermintaan_pembelianInput[]
+    updateMany?: PesananPembelianUpdateManyWithWhereWithoutPermintaan_pembelianInput | PesananPembelianUpdateManyWithWhereWithoutPermintaan_pembelianInput[]
+    deleteMany?: PesananPembelianScalarWhereInput | PesananPembelianScalarWhereInput[]
+  }
+
+  export type PesananPembelianUncheckedUpdateManyWithoutPermintaan_pembelianNestedInput = {
+    create?: XOR<PesananPembelianCreateWithoutPermintaan_pembelianInput, PesananPembelianUncheckedCreateWithoutPermintaan_pembelianInput> | PesananPembelianCreateWithoutPermintaan_pembelianInput[] | PesananPembelianUncheckedCreateWithoutPermintaan_pembelianInput[]
+    connectOrCreate?: PesananPembelianCreateOrConnectWithoutPermintaan_pembelianInput | PesananPembelianCreateOrConnectWithoutPermintaan_pembelianInput[]
+    upsert?: PesananPembelianUpsertWithWhereUniqueWithoutPermintaan_pembelianInput | PesananPembelianUpsertWithWhereUniqueWithoutPermintaan_pembelianInput[]
+    createMany?: PesananPembelianCreateManyPermintaan_pembelianInputEnvelope
+    set?: PesananPembelianWhereUniqueInput | PesananPembelianWhereUniqueInput[]
+    disconnect?: PesananPembelianWhereUniqueInput | PesananPembelianWhereUniqueInput[]
+    delete?: PesananPembelianWhereUniqueInput | PesananPembelianWhereUniqueInput[]
+    connect?: PesananPembelianWhereUniqueInput | PesananPembelianWhereUniqueInput[]
+    update?: PesananPembelianUpdateWithWhereUniqueWithoutPermintaan_pembelianInput | PesananPembelianUpdateWithWhereUniqueWithoutPermintaan_pembelianInput[]
+    updateMany?: PesananPembelianUpdateManyWithWhereWithoutPermintaan_pembelianInput | PesananPembelianUpdateManyWithWhereWithoutPermintaan_pembelianInput[]
+    deleteMany?: PesananPembelianScalarWhereInput | PesananPembelianScalarWhereInput[]
+  }
+
+  export type PesananPembelianCreateNestedManyWithoutSupplierInput = {
+    create?: XOR<PesananPembelianCreateWithoutSupplierInput, PesananPembelianUncheckedCreateWithoutSupplierInput> | PesananPembelianCreateWithoutSupplierInput[] | PesananPembelianUncheckedCreateWithoutSupplierInput[]
+    connectOrCreate?: PesananPembelianCreateOrConnectWithoutSupplierInput | PesananPembelianCreateOrConnectWithoutSupplierInput[]
+    createMany?: PesananPembelianCreateManySupplierInputEnvelope
+    connect?: PesananPembelianWhereUniqueInput | PesananPembelianWhereUniqueInput[]
+  }
+
+  export type JurnalCreateNestedManyWithoutHutangInput = {
+    create?: XOR<JurnalCreateWithoutHutangInput, JurnalUncheckedCreateWithoutHutangInput> | JurnalCreateWithoutHutangInput[] | JurnalUncheckedCreateWithoutHutangInput[]
+    connectOrCreate?: JurnalCreateOrConnectWithoutHutangInput | JurnalCreateOrConnectWithoutHutangInput[]
+    createMany?: JurnalCreateManyHutangInputEnvelope
+    connect?: JurnalWhereUniqueInput | JurnalWhereUniqueInput[]
+  }
+
+  export type BukuBesarCreateNestedManyWithoutHutangInput = {
+    create?: XOR<BukuBesarCreateWithoutHutangInput, BukuBesarUncheckedCreateWithoutHutangInput> | BukuBesarCreateWithoutHutangInput[] | BukuBesarUncheckedCreateWithoutHutangInput[]
+    connectOrCreate?: BukuBesarCreateOrConnectWithoutHutangInput | BukuBesarCreateOrConnectWithoutHutangInput[]
+    createMany?: BukuBesarCreateManyHutangInputEnvelope
+    connect?: BukuBesarWhereUniqueInput | BukuBesarWhereUniqueInput[]
+  }
+
+  export type PesananPembelianUncheckedCreateNestedManyWithoutSupplierInput = {
+    create?: XOR<PesananPembelianCreateWithoutSupplierInput, PesananPembelianUncheckedCreateWithoutSupplierInput> | PesananPembelianCreateWithoutSupplierInput[] | PesananPembelianUncheckedCreateWithoutSupplierInput[]
+    connectOrCreate?: PesananPembelianCreateOrConnectWithoutSupplierInput | PesananPembelianCreateOrConnectWithoutSupplierInput[]
+    createMany?: PesananPembelianCreateManySupplierInputEnvelope
+    connect?: PesananPembelianWhereUniqueInput | PesananPembelianWhereUniqueInput[]
+  }
+
+  export type JurnalUncheckedCreateNestedManyWithoutHutangInput = {
+    create?: XOR<JurnalCreateWithoutHutangInput, JurnalUncheckedCreateWithoutHutangInput> | JurnalCreateWithoutHutangInput[] | JurnalUncheckedCreateWithoutHutangInput[]
+    connectOrCreate?: JurnalCreateOrConnectWithoutHutangInput | JurnalCreateOrConnectWithoutHutangInput[]
+    createMany?: JurnalCreateManyHutangInputEnvelope
+    connect?: JurnalWhereUniqueInput | JurnalWhereUniqueInput[]
+  }
+
+  export type BukuBesarUncheckedCreateNestedManyWithoutHutangInput = {
+    create?: XOR<BukuBesarCreateWithoutHutangInput, BukuBesarUncheckedCreateWithoutHutangInput> | BukuBesarCreateWithoutHutangInput[] | BukuBesarUncheckedCreateWithoutHutangInput[]
+    connectOrCreate?: BukuBesarCreateOrConnectWithoutHutangInput | BukuBesarCreateOrConnectWithoutHutangInput[]
+    createMany?: BukuBesarCreateManyHutangInputEnvelope
+    connect?: BukuBesarWhereUniqueInput | BukuBesarWhereUniqueInput[]
+  }
+
+  export type PesananPembelianUpdateManyWithoutSupplierNestedInput = {
+    create?: XOR<PesananPembelianCreateWithoutSupplierInput, PesananPembelianUncheckedCreateWithoutSupplierInput> | PesananPembelianCreateWithoutSupplierInput[] | PesananPembelianUncheckedCreateWithoutSupplierInput[]
+    connectOrCreate?: PesananPembelianCreateOrConnectWithoutSupplierInput | PesananPembelianCreateOrConnectWithoutSupplierInput[]
+    upsert?: PesananPembelianUpsertWithWhereUniqueWithoutSupplierInput | PesananPembelianUpsertWithWhereUniqueWithoutSupplierInput[]
+    createMany?: PesananPembelianCreateManySupplierInputEnvelope
+    set?: PesananPembelianWhereUniqueInput | PesananPembelianWhereUniqueInput[]
+    disconnect?: PesananPembelianWhereUniqueInput | PesananPembelianWhereUniqueInput[]
+    delete?: PesananPembelianWhereUniqueInput | PesananPembelianWhereUniqueInput[]
+    connect?: PesananPembelianWhereUniqueInput | PesananPembelianWhereUniqueInput[]
+    update?: PesananPembelianUpdateWithWhereUniqueWithoutSupplierInput | PesananPembelianUpdateWithWhereUniqueWithoutSupplierInput[]
+    updateMany?: PesananPembelianUpdateManyWithWhereWithoutSupplierInput | PesananPembelianUpdateManyWithWhereWithoutSupplierInput[]
+    deleteMany?: PesananPembelianScalarWhereInput | PesananPembelianScalarWhereInput[]
+  }
+
+  export type JurnalUpdateManyWithoutHutangNestedInput = {
+    create?: XOR<JurnalCreateWithoutHutangInput, JurnalUncheckedCreateWithoutHutangInput> | JurnalCreateWithoutHutangInput[] | JurnalUncheckedCreateWithoutHutangInput[]
+    connectOrCreate?: JurnalCreateOrConnectWithoutHutangInput | JurnalCreateOrConnectWithoutHutangInput[]
+    upsert?: JurnalUpsertWithWhereUniqueWithoutHutangInput | JurnalUpsertWithWhereUniqueWithoutHutangInput[]
+    createMany?: JurnalCreateManyHutangInputEnvelope
+    set?: JurnalWhereUniqueInput | JurnalWhereUniqueInput[]
+    disconnect?: JurnalWhereUniqueInput | JurnalWhereUniqueInput[]
+    delete?: JurnalWhereUniqueInput | JurnalWhereUniqueInput[]
+    connect?: JurnalWhereUniqueInput | JurnalWhereUniqueInput[]
+    update?: JurnalUpdateWithWhereUniqueWithoutHutangInput | JurnalUpdateWithWhereUniqueWithoutHutangInput[]
+    updateMany?: JurnalUpdateManyWithWhereWithoutHutangInput | JurnalUpdateManyWithWhereWithoutHutangInput[]
+    deleteMany?: JurnalScalarWhereInput | JurnalScalarWhereInput[]
+  }
+
+  export type BukuBesarUpdateManyWithoutHutangNestedInput = {
+    create?: XOR<BukuBesarCreateWithoutHutangInput, BukuBesarUncheckedCreateWithoutHutangInput> | BukuBesarCreateWithoutHutangInput[] | BukuBesarUncheckedCreateWithoutHutangInput[]
+    connectOrCreate?: BukuBesarCreateOrConnectWithoutHutangInput | BukuBesarCreateOrConnectWithoutHutangInput[]
+    upsert?: BukuBesarUpsertWithWhereUniqueWithoutHutangInput | BukuBesarUpsertWithWhereUniqueWithoutHutangInput[]
+    createMany?: BukuBesarCreateManyHutangInputEnvelope
+    set?: BukuBesarWhereUniqueInput | BukuBesarWhereUniqueInput[]
+    disconnect?: BukuBesarWhereUniqueInput | BukuBesarWhereUniqueInput[]
+    delete?: BukuBesarWhereUniqueInput | BukuBesarWhereUniqueInput[]
+    connect?: BukuBesarWhereUniqueInput | BukuBesarWhereUniqueInput[]
+    update?: BukuBesarUpdateWithWhereUniqueWithoutHutangInput | BukuBesarUpdateWithWhereUniqueWithoutHutangInput[]
+    updateMany?: BukuBesarUpdateManyWithWhereWithoutHutangInput | BukuBesarUpdateManyWithWhereWithoutHutangInput[]
+    deleteMany?: BukuBesarScalarWhereInput | BukuBesarScalarWhereInput[]
+  }
+
+  export type PesananPembelianUncheckedUpdateManyWithoutSupplierNestedInput = {
+    create?: XOR<PesananPembelianCreateWithoutSupplierInput, PesananPembelianUncheckedCreateWithoutSupplierInput> | PesananPembelianCreateWithoutSupplierInput[] | PesananPembelianUncheckedCreateWithoutSupplierInput[]
+    connectOrCreate?: PesananPembelianCreateOrConnectWithoutSupplierInput | PesananPembelianCreateOrConnectWithoutSupplierInput[]
+    upsert?: PesananPembelianUpsertWithWhereUniqueWithoutSupplierInput | PesananPembelianUpsertWithWhereUniqueWithoutSupplierInput[]
+    createMany?: PesananPembelianCreateManySupplierInputEnvelope
+    set?: PesananPembelianWhereUniqueInput | PesananPembelianWhereUniqueInput[]
+    disconnect?: PesananPembelianWhereUniqueInput | PesananPembelianWhereUniqueInput[]
+    delete?: PesananPembelianWhereUniqueInput | PesananPembelianWhereUniqueInput[]
+    connect?: PesananPembelianWhereUniqueInput | PesananPembelianWhereUniqueInput[]
+    update?: PesananPembelianUpdateWithWhereUniqueWithoutSupplierInput | PesananPembelianUpdateWithWhereUniqueWithoutSupplierInput[]
+    updateMany?: PesananPembelianUpdateManyWithWhereWithoutSupplierInput | PesananPembelianUpdateManyWithWhereWithoutSupplierInput[]
+    deleteMany?: PesananPembelianScalarWhereInput | PesananPembelianScalarWhereInput[]
+  }
+
+  export type JurnalUncheckedUpdateManyWithoutHutangNestedInput = {
+    create?: XOR<JurnalCreateWithoutHutangInput, JurnalUncheckedCreateWithoutHutangInput> | JurnalCreateWithoutHutangInput[] | JurnalUncheckedCreateWithoutHutangInput[]
+    connectOrCreate?: JurnalCreateOrConnectWithoutHutangInput | JurnalCreateOrConnectWithoutHutangInput[]
+    upsert?: JurnalUpsertWithWhereUniqueWithoutHutangInput | JurnalUpsertWithWhereUniqueWithoutHutangInput[]
+    createMany?: JurnalCreateManyHutangInputEnvelope
+    set?: JurnalWhereUniqueInput | JurnalWhereUniqueInput[]
+    disconnect?: JurnalWhereUniqueInput | JurnalWhereUniqueInput[]
+    delete?: JurnalWhereUniqueInput | JurnalWhereUniqueInput[]
+    connect?: JurnalWhereUniqueInput | JurnalWhereUniqueInput[]
+    update?: JurnalUpdateWithWhereUniqueWithoutHutangInput | JurnalUpdateWithWhereUniqueWithoutHutangInput[]
+    updateMany?: JurnalUpdateManyWithWhereWithoutHutangInput | JurnalUpdateManyWithWhereWithoutHutangInput[]
+    deleteMany?: JurnalScalarWhereInput | JurnalScalarWhereInput[]
+  }
+
+  export type BukuBesarUncheckedUpdateManyWithoutHutangNestedInput = {
+    create?: XOR<BukuBesarCreateWithoutHutangInput, BukuBesarUncheckedCreateWithoutHutangInput> | BukuBesarCreateWithoutHutangInput[] | BukuBesarUncheckedCreateWithoutHutangInput[]
+    connectOrCreate?: BukuBesarCreateOrConnectWithoutHutangInput | BukuBesarCreateOrConnectWithoutHutangInput[]
+    upsert?: BukuBesarUpsertWithWhereUniqueWithoutHutangInput | BukuBesarUpsertWithWhereUniqueWithoutHutangInput[]
+    createMany?: BukuBesarCreateManyHutangInputEnvelope
+    set?: BukuBesarWhereUniqueInput | BukuBesarWhereUniqueInput[]
+    disconnect?: BukuBesarWhereUniqueInput | BukuBesarWhereUniqueInput[]
+    delete?: BukuBesarWhereUniqueInput | BukuBesarWhereUniqueInput[]
+    connect?: BukuBesarWhereUniqueInput | BukuBesarWhereUniqueInput[]
+    update?: BukuBesarUpdateWithWhereUniqueWithoutHutangInput | BukuBesarUpdateWithWhereUniqueWithoutHutangInput[]
+    updateMany?: BukuBesarUpdateManyWithWhereWithoutHutangInput | BukuBesarUpdateManyWithWhereWithoutHutangInput[]
+    deleteMany?: BukuBesarScalarWhereInput | BukuBesarScalarWhereInput[]
+  }
+
+  export type AkunCreateNestedOneWithoutPesanan_pembelianInput = {
+    create?: XOR<AkunCreateWithoutPesanan_pembelianInput, AkunUncheckedCreateWithoutPesanan_pembelianInput>
+    connectOrCreate?: AkunCreateOrConnectWithoutPesanan_pembelianInput
+    connect?: AkunWhereUniqueInput
+  }
+
+  export type SupplierCreateNestedOneWithoutPesanan_pembelianInput = {
+    create?: XOR<SupplierCreateWithoutPesanan_pembelianInput, SupplierUncheckedCreateWithoutPesanan_pembelianInput>
+    connectOrCreate?: SupplierCreateOrConnectWithoutPesanan_pembelianInput
+    connect?: SupplierWhereUniqueInput
+  }
+
+  export type PermintaanPembelianCreateNestedOneWithoutPesanan_pembelianInput = {
+    create?: XOR<PermintaanPembelianCreateWithoutPesanan_pembelianInput, PermintaanPembelianUncheckedCreateWithoutPesanan_pembelianInput>
+    connectOrCreate?: PermintaanPembelianCreateOrConnectWithoutPesanan_pembelianInput
+    connect?: PermintaanPembelianWhereUniqueInput
+  }
+
+  export type PenerimaanBarangCreateNestedManyWithoutPesanan_pembelianInput = {
+    create?: XOR<PenerimaanBarangCreateWithoutPesanan_pembelianInput, PenerimaanBarangUncheckedCreateWithoutPesanan_pembelianInput> | PenerimaanBarangCreateWithoutPesanan_pembelianInput[] | PenerimaanBarangUncheckedCreateWithoutPesanan_pembelianInput[]
+    connectOrCreate?: PenerimaanBarangCreateOrConnectWithoutPesanan_pembelianInput | PenerimaanBarangCreateOrConnectWithoutPesanan_pembelianInput[]
+    createMany?: PenerimaanBarangCreateManyPesanan_pembelianInputEnvelope
+    connect?: PenerimaanBarangWhereUniqueInput | PenerimaanBarangWhereUniqueInput[]
+  }
+
+  export type PembayaranCreateNestedManyWithoutPesanan_pembelianInput = {
+    create?: XOR<PembayaranCreateWithoutPesanan_pembelianInput, PembayaranUncheckedCreateWithoutPesanan_pembelianInput> | PembayaranCreateWithoutPesanan_pembelianInput[] | PembayaranUncheckedCreateWithoutPesanan_pembelianInput[]
+    connectOrCreate?: PembayaranCreateOrConnectWithoutPesanan_pembelianInput | PembayaranCreateOrConnectWithoutPesanan_pembelianInput[]
+    createMany?: PembayaranCreateManyPesanan_pembelianInputEnvelope
+    connect?: PembayaranWhereUniqueInput | PembayaranWhereUniqueInput[]
+  }
+
+  export type JurnalCreateNestedManyWithoutPesanan_pembelianInput = {
+    create?: XOR<JurnalCreateWithoutPesanan_pembelianInput, JurnalUncheckedCreateWithoutPesanan_pembelianInput> | JurnalCreateWithoutPesanan_pembelianInput[] | JurnalUncheckedCreateWithoutPesanan_pembelianInput[]
+    connectOrCreate?: JurnalCreateOrConnectWithoutPesanan_pembelianInput | JurnalCreateOrConnectWithoutPesanan_pembelianInput[]
+    createMany?: JurnalCreateManyPesanan_pembelianInputEnvelope
+    connect?: JurnalWhereUniqueInput | JurnalWhereUniqueInput[]
+  }
+
+  export type BukuBesarCreateNestedManyWithoutPesanan_pembelianInput = {
+    create?: XOR<BukuBesarCreateWithoutPesanan_pembelianInput, BukuBesarUncheckedCreateWithoutPesanan_pembelianInput> | BukuBesarCreateWithoutPesanan_pembelianInput[] | BukuBesarUncheckedCreateWithoutPesanan_pembelianInput[]
+    connectOrCreate?: BukuBesarCreateOrConnectWithoutPesanan_pembelianInput | BukuBesarCreateOrConnectWithoutPesanan_pembelianInput[]
+    createMany?: BukuBesarCreateManyPesanan_pembelianInputEnvelope
+    connect?: BukuBesarWhereUniqueInput | BukuBesarWhereUniqueInput[]
+  }
+
+  export type PenerimaanBarangUncheckedCreateNestedManyWithoutPesanan_pembelianInput = {
+    create?: XOR<PenerimaanBarangCreateWithoutPesanan_pembelianInput, PenerimaanBarangUncheckedCreateWithoutPesanan_pembelianInput> | PenerimaanBarangCreateWithoutPesanan_pembelianInput[] | PenerimaanBarangUncheckedCreateWithoutPesanan_pembelianInput[]
+    connectOrCreate?: PenerimaanBarangCreateOrConnectWithoutPesanan_pembelianInput | PenerimaanBarangCreateOrConnectWithoutPesanan_pembelianInput[]
+    createMany?: PenerimaanBarangCreateManyPesanan_pembelianInputEnvelope
+    connect?: PenerimaanBarangWhereUniqueInput | PenerimaanBarangWhereUniqueInput[]
+  }
+
+  export type PembayaranUncheckedCreateNestedManyWithoutPesanan_pembelianInput = {
+    create?: XOR<PembayaranCreateWithoutPesanan_pembelianInput, PembayaranUncheckedCreateWithoutPesanan_pembelianInput> | PembayaranCreateWithoutPesanan_pembelianInput[] | PembayaranUncheckedCreateWithoutPesanan_pembelianInput[]
+    connectOrCreate?: PembayaranCreateOrConnectWithoutPesanan_pembelianInput | PembayaranCreateOrConnectWithoutPesanan_pembelianInput[]
+    createMany?: PembayaranCreateManyPesanan_pembelianInputEnvelope
+    connect?: PembayaranWhereUniqueInput | PembayaranWhereUniqueInput[]
+  }
+
+  export type JurnalUncheckedCreateNestedManyWithoutPesanan_pembelianInput = {
+    create?: XOR<JurnalCreateWithoutPesanan_pembelianInput, JurnalUncheckedCreateWithoutPesanan_pembelianInput> | JurnalCreateWithoutPesanan_pembelianInput[] | JurnalUncheckedCreateWithoutPesanan_pembelianInput[]
+    connectOrCreate?: JurnalCreateOrConnectWithoutPesanan_pembelianInput | JurnalCreateOrConnectWithoutPesanan_pembelianInput[]
+    createMany?: JurnalCreateManyPesanan_pembelianInputEnvelope
+    connect?: JurnalWhereUniqueInput | JurnalWhereUniqueInput[]
+  }
+
+  export type BukuBesarUncheckedCreateNestedManyWithoutPesanan_pembelianInput = {
+    create?: XOR<BukuBesarCreateWithoutPesanan_pembelianInput, BukuBesarUncheckedCreateWithoutPesanan_pembelianInput> | BukuBesarCreateWithoutPesanan_pembelianInput[] | BukuBesarUncheckedCreateWithoutPesanan_pembelianInput[]
+    connectOrCreate?: BukuBesarCreateOrConnectWithoutPesanan_pembelianInput | BukuBesarCreateOrConnectWithoutPesanan_pembelianInput[]
+    createMany?: BukuBesarCreateManyPesanan_pembelianInputEnvelope
+    connect?: BukuBesarWhereUniqueInput | BukuBesarWhereUniqueInput[]
+  }
+
+  export type EnumTipePembayaranFieldUpdateOperationsInput = {
+    set?: $Enums.TipePembayaran
+  }
+
+  export type AkunUpdateOneRequiredWithoutPesanan_pembelianNestedInput = {
+    create?: XOR<AkunCreateWithoutPesanan_pembelianInput, AkunUncheckedCreateWithoutPesanan_pembelianInput>
+    connectOrCreate?: AkunCreateOrConnectWithoutPesanan_pembelianInput
+    upsert?: AkunUpsertWithoutPesanan_pembelianInput
+    connect?: AkunWhereUniqueInput
+    update?: XOR<XOR<AkunUpdateToOneWithWhereWithoutPesanan_pembelianInput, AkunUpdateWithoutPesanan_pembelianInput>, AkunUncheckedUpdateWithoutPesanan_pembelianInput>
+  }
+
+  export type SupplierUpdateOneRequiredWithoutPesanan_pembelianNestedInput = {
+    create?: XOR<SupplierCreateWithoutPesanan_pembelianInput, SupplierUncheckedCreateWithoutPesanan_pembelianInput>
+    connectOrCreate?: SupplierCreateOrConnectWithoutPesanan_pembelianInput
+    upsert?: SupplierUpsertWithoutPesanan_pembelianInput
+    connect?: SupplierWhereUniqueInput
+    update?: XOR<XOR<SupplierUpdateToOneWithWhereWithoutPesanan_pembelianInput, SupplierUpdateWithoutPesanan_pembelianInput>, SupplierUncheckedUpdateWithoutPesanan_pembelianInput>
+  }
+
+  export type PermintaanPembelianUpdateOneRequiredWithoutPesanan_pembelianNestedInput = {
+    create?: XOR<PermintaanPembelianCreateWithoutPesanan_pembelianInput, PermintaanPembelianUncheckedCreateWithoutPesanan_pembelianInput>
+    connectOrCreate?: PermintaanPembelianCreateOrConnectWithoutPesanan_pembelianInput
+    upsert?: PermintaanPembelianUpsertWithoutPesanan_pembelianInput
+    connect?: PermintaanPembelianWhereUniqueInput
+    update?: XOR<XOR<PermintaanPembelianUpdateToOneWithWhereWithoutPesanan_pembelianInput, PermintaanPembelianUpdateWithoutPesanan_pembelianInput>, PermintaanPembelianUncheckedUpdateWithoutPesanan_pembelianInput>
+  }
+
+  export type PenerimaanBarangUpdateManyWithoutPesanan_pembelianNestedInput = {
+    create?: XOR<PenerimaanBarangCreateWithoutPesanan_pembelianInput, PenerimaanBarangUncheckedCreateWithoutPesanan_pembelianInput> | PenerimaanBarangCreateWithoutPesanan_pembelianInput[] | PenerimaanBarangUncheckedCreateWithoutPesanan_pembelianInput[]
+    connectOrCreate?: PenerimaanBarangCreateOrConnectWithoutPesanan_pembelianInput | PenerimaanBarangCreateOrConnectWithoutPesanan_pembelianInput[]
+    upsert?: PenerimaanBarangUpsertWithWhereUniqueWithoutPesanan_pembelianInput | PenerimaanBarangUpsertWithWhereUniqueWithoutPesanan_pembelianInput[]
+    createMany?: PenerimaanBarangCreateManyPesanan_pembelianInputEnvelope
+    set?: PenerimaanBarangWhereUniqueInput | PenerimaanBarangWhereUniqueInput[]
+    disconnect?: PenerimaanBarangWhereUniqueInput | PenerimaanBarangWhereUniqueInput[]
+    delete?: PenerimaanBarangWhereUniqueInput | PenerimaanBarangWhereUniqueInput[]
+    connect?: PenerimaanBarangWhereUniqueInput | PenerimaanBarangWhereUniqueInput[]
+    update?: PenerimaanBarangUpdateWithWhereUniqueWithoutPesanan_pembelianInput | PenerimaanBarangUpdateWithWhereUniqueWithoutPesanan_pembelianInput[]
+    updateMany?: PenerimaanBarangUpdateManyWithWhereWithoutPesanan_pembelianInput | PenerimaanBarangUpdateManyWithWhereWithoutPesanan_pembelianInput[]
+    deleteMany?: PenerimaanBarangScalarWhereInput | PenerimaanBarangScalarWhereInput[]
+  }
+
+  export type PembayaranUpdateManyWithoutPesanan_pembelianNestedInput = {
+    create?: XOR<PembayaranCreateWithoutPesanan_pembelianInput, PembayaranUncheckedCreateWithoutPesanan_pembelianInput> | PembayaranCreateWithoutPesanan_pembelianInput[] | PembayaranUncheckedCreateWithoutPesanan_pembelianInput[]
+    connectOrCreate?: PembayaranCreateOrConnectWithoutPesanan_pembelianInput | PembayaranCreateOrConnectWithoutPesanan_pembelianInput[]
+    upsert?: PembayaranUpsertWithWhereUniqueWithoutPesanan_pembelianInput | PembayaranUpsertWithWhereUniqueWithoutPesanan_pembelianInput[]
+    createMany?: PembayaranCreateManyPesanan_pembelianInputEnvelope
+    set?: PembayaranWhereUniqueInput | PembayaranWhereUniqueInput[]
+    disconnect?: PembayaranWhereUniqueInput | PembayaranWhereUniqueInput[]
+    delete?: PembayaranWhereUniqueInput | PembayaranWhereUniqueInput[]
+    connect?: PembayaranWhereUniqueInput | PembayaranWhereUniqueInput[]
+    update?: PembayaranUpdateWithWhereUniqueWithoutPesanan_pembelianInput | PembayaranUpdateWithWhereUniqueWithoutPesanan_pembelianInput[]
+    updateMany?: PembayaranUpdateManyWithWhereWithoutPesanan_pembelianInput | PembayaranUpdateManyWithWhereWithoutPesanan_pembelianInput[]
+    deleteMany?: PembayaranScalarWhereInput | PembayaranScalarWhereInput[]
+  }
+
+  export type JurnalUpdateManyWithoutPesanan_pembelianNestedInput = {
+    create?: XOR<JurnalCreateWithoutPesanan_pembelianInput, JurnalUncheckedCreateWithoutPesanan_pembelianInput> | JurnalCreateWithoutPesanan_pembelianInput[] | JurnalUncheckedCreateWithoutPesanan_pembelianInput[]
+    connectOrCreate?: JurnalCreateOrConnectWithoutPesanan_pembelianInput | JurnalCreateOrConnectWithoutPesanan_pembelianInput[]
+    upsert?: JurnalUpsertWithWhereUniqueWithoutPesanan_pembelianInput | JurnalUpsertWithWhereUniqueWithoutPesanan_pembelianInput[]
+    createMany?: JurnalCreateManyPesanan_pembelianInputEnvelope
+    set?: JurnalWhereUniqueInput | JurnalWhereUniqueInput[]
+    disconnect?: JurnalWhereUniqueInput | JurnalWhereUniqueInput[]
+    delete?: JurnalWhereUniqueInput | JurnalWhereUniqueInput[]
+    connect?: JurnalWhereUniqueInput | JurnalWhereUniqueInput[]
+    update?: JurnalUpdateWithWhereUniqueWithoutPesanan_pembelianInput | JurnalUpdateWithWhereUniqueWithoutPesanan_pembelianInput[]
+    updateMany?: JurnalUpdateManyWithWhereWithoutPesanan_pembelianInput | JurnalUpdateManyWithWhereWithoutPesanan_pembelianInput[]
+    deleteMany?: JurnalScalarWhereInput | JurnalScalarWhereInput[]
+  }
+
+  export type BukuBesarUpdateManyWithoutPesanan_pembelianNestedInput = {
+    create?: XOR<BukuBesarCreateWithoutPesanan_pembelianInput, BukuBesarUncheckedCreateWithoutPesanan_pembelianInput> | BukuBesarCreateWithoutPesanan_pembelianInput[] | BukuBesarUncheckedCreateWithoutPesanan_pembelianInput[]
+    connectOrCreate?: BukuBesarCreateOrConnectWithoutPesanan_pembelianInput | BukuBesarCreateOrConnectWithoutPesanan_pembelianInput[]
+    upsert?: BukuBesarUpsertWithWhereUniqueWithoutPesanan_pembelianInput | BukuBesarUpsertWithWhereUniqueWithoutPesanan_pembelianInput[]
+    createMany?: BukuBesarCreateManyPesanan_pembelianInputEnvelope
+    set?: BukuBesarWhereUniqueInput | BukuBesarWhereUniqueInput[]
+    disconnect?: BukuBesarWhereUniqueInput | BukuBesarWhereUniqueInput[]
+    delete?: BukuBesarWhereUniqueInput | BukuBesarWhereUniqueInput[]
+    connect?: BukuBesarWhereUniqueInput | BukuBesarWhereUniqueInput[]
+    update?: BukuBesarUpdateWithWhereUniqueWithoutPesanan_pembelianInput | BukuBesarUpdateWithWhereUniqueWithoutPesanan_pembelianInput[]
+    updateMany?: BukuBesarUpdateManyWithWhereWithoutPesanan_pembelianInput | BukuBesarUpdateManyWithWhereWithoutPesanan_pembelianInput[]
+    deleteMany?: BukuBesarScalarWhereInput | BukuBesarScalarWhereInput[]
+  }
+
+  export type PenerimaanBarangUncheckedUpdateManyWithoutPesanan_pembelianNestedInput = {
+    create?: XOR<PenerimaanBarangCreateWithoutPesanan_pembelianInput, PenerimaanBarangUncheckedCreateWithoutPesanan_pembelianInput> | PenerimaanBarangCreateWithoutPesanan_pembelianInput[] | PenerimaanBarangUncheckedCreateWithoutPesanan_pembelianInput[]
+    connectOrCreate?: PenerimaanBarangCreateOrConnectWithoutPesanan_pembelianInput | PenerimaanBarangCreateOrConnectWithoutPesanan_pembelianInput[]
+    upsert?: PenerimaanBarangUpsertWithWhereUniqueWithoutPesanan_pembelianInput | PenerimaanBarangUpsertWithWhereUniqueWithoutPesanan_pembelianInput[]
+    createMany?: PenerimaanBarangCreateManyPesanan_pembelianInputEnvelope
+    set?: PenerimaanBarangWhereUniqueInput | PenerimaanBarangWhereUniqueInput[]
+    disconnect?: PenerimaanBarangWhereUniqueInput | PenerimaanBarangWhereUniqueInput[]
+    delete?: PenerimaanBarangWhereUniqueInput | PenerimaanBarangWhereUniqueInput[]
+    connect?: PenerimaanBarangWhereUniqueInput | PenerimaanBarangWhereUniqueInput[]
+    update?: PenerimaanBarangUpdateWithWhereUniqueWithoutPesanan_pembelianInput | PenerimaanBarangUpdateWithWhereUniqueWithoutPesanan_pembelianInput[]
+    updateMany?: PenerimaanBarangUpdateManyWithWhereWithoutPesanan_pembelianInput | PenerimaanBarangUpdateManyWithWhereWithoutPesanan_pembelianInput[]
+    deleteMany?: PenerimaanBarangScalarWhereInput | PenerimaanBarangScalarWhereInput[]
+  }
+
+  export type PembayaranUncheckedUpdateManyWithoutPesanan_pembelianNestedInput = {
+    create?: XOR<PembayaranCreateWithoutPesanan_pembelianInput, PembayaranUncheckedCreateWithoutPesanan_pembelianInput> | PembayaranCreateWithoutPesanan_pembelianInput[] | PembayaranUncheckedCreateWithoutPesanan_pembelianInput[]
+    connectOrCreate?: PembayaranCreateOrConnectWithoutPesanan_pembelianInput | PembayaranCreateOrConnectWithoutPesanan_pembelianInput[]
+    upsert?: PembayaranUpsertWithWhereUniqueWithoutPesanan_pembelianInput | PembayaranUpsertWithWhereUniqueWithoutPesanan_pembelianInput[]
+    createMany?: PembayaranCreateManyPesanan_pembelianInputEnvelope
+    set?: PembayaranWhereUniqueInput | PembayaranWhereUniqueInput[]
+    disconnect?: PembayaranWhereUniqueInput | PembayaranWhereUniqueInput[]
+    delete?: PembayaranWhereUniqueInput | PembayaranWhereUniqueInput[]
+    connect?: PembayaranWhereUniqueInput | PembayaranWhereUniqueInput[]
+    update?: PembayaranUpdateWithWhereUniqueWithoutPesanan_pembelianInput | PembayaranUpdateWithWhereUniqueWithoutPesanan_pembelianInput[]
+    updateMany?: PembayaranUpdateManyWithWhereWithoutPesanan_pembelianInput | PembayaranUpdateManyWithWhereWithoutPesanan_pembelianInput[]
+    deleteMany?: PembayaranScalarWhereInput | PembayaranScalarWhereInput[]
+  }
+
+  export type JurnalUncheckedUpdateManyWithoutPesanan_pembelianNestedInput = {
+    create?: XOR<JurnalCreateWithoutPesanan_pembelianInput, JurnalUncheckedCreateWithoutPesanan_pembelianInput> | JurnalCreateWithoutPesanan_pembelianInput[] | JurnalUncheckedCreateWithoutPesanan_pembelianInput[]
+    connectOrCreate?: JurnalCreateOrConnectWithoutPesanan_pembelianInput | JurnalCreateOrConnectWithoutPesanan_pembelianInput[]
+    upsert?: JurnalUpsertWithWhereUniqueWithoutPesanan_pembelianInput | JurnalUpsertWithWhereUniqueWithoutPesanan_pembelianInput[]
+    createMany?: JurnalCreateManyPesanan_pembelianInputEnvelope
+    set?: JurnalWhereUniqueInput | JurnalWhereUniqueInput[]
+    disconnect?: JurnalWhereUniqueInput | JurnalWhereUniqueInput[]
+    delete?: JurnalWhereUniqueInput | JurnalWhereUniqueInput[]
+    connect?: JurnalWhereUniqueInput | JurnalWhereUniqueInput[]
+    update?: JurnalUpdateWithWhereUniqueWithoutPesanan_pembelianInput | JurnalUpdateWithWhereUniqueWithoutPesanan_pembelianInput[]
+    updateMany?: JurnalUpdateManyWithWhereWithoutPesanan_pembelianInput | JurnalUpdateManyWithWhereWithoutPesanan_pembelianInput[]
+    deleteMany?: JurnalScalarWhereInput | JurnalScalarWhereInput[]
+  }
+
+  export type BukuBesarUncheckedUpdateManyWithoutPesanan_pembelianNestedInput = {
+    create?: XOR<BukuBesarCreateWithoutPesanan_pembelianInput, BukuBesarUncheckedCreateWithoutPesanan_pembelianInput> | BukuBesarCreateWithoutPesanan_pembelianInput[] | BukuBesarUncheckedCreateWithoutPesanan_pembelianInput[]
+    connectOrCreate?: BukuBesarCreateOrConnectWithoutPesanan_pembelianInput | BukuBesarCreateOrConnectWithoutPesanan_pembelianInput[]
+    upsert?: BukuBesarUpsertWithWhereUniqueWithoutPesanan_pembelianInput | BukuBesarUpsertWithWhereUniqueWithoutPesanan_pembelianInput[]
+    createMany?: BukuBesarCreateManyPesanan_pembelianInputEnvelope
+    set?: BukuBesarWhereUniqueInput | BukuBesarWhereUniqueInput[]
+    disconnect?: BukuBesarWhereUniqueInput | BukuBesarWhereUniqueInput[]
+    delete?: BukuBesarWhereUniqueInput | BukuBesarWhereUniqueInput[]
+    connect?: BukuBesarWhereUniqueInput | BukuBesarWhereUniqueInput[]
+    update?: BukuBesarUpdateWithWhereUniqueWithoutPesanan_pembelianInput | BukuBesarUpdateWithWhereUniqueWithoutPesanan_pembelianInput[]
+    updateMany?: BukuBesarUpdateManyWithWhereWithoutPesanan_pembelianInput | BukuBesarUpdateManyWithWhereWithoutPesanan_pembelianInput[]
+    deleteMany?: BukuBesarScalarWhereInput | BukuBesarScalarWhereInput[]
+  }
+
+  export type PesananPembelianCreateNestedOneWithoutPenerimaan_barangInput = {
+    create?: XOR<PesananPembelianCreateWithoutPenerimaan_barangInput, PesananPembelianUncheckedCreateWithoutPenerimaan_barangInput>
+    connectOrCreate?: PesananPembelianCreateOrConnectWithoutPenerimaan_barangInput
+    connect?: PesananPembelianWhereUniqueInput
+  }
+
+  export type PesananPembelianUpdateOneRequiredWithoutPenerimaan_barangNestedInput = {
+    create?: XOR<PesananPembelianCreateWithoutPenerimaan_barangInput, PesananPembelianUncheckedCreateWithoutPenerimaan_barangInput>
+    connectOrCreate?: PesananPembelianCreateOrConnectWithoutPenerimaan_barangInput
+    upsert?: PesananPembelianUpsertWithoutPenerimaan_barangInput
+    connect?: PesananPembelianWhereUniqueInput
+    update?: XOR<XOR<PesananPembelianUpdateToOneWithWhereWithoutPenerimaan_barangInput, PesananPembelianUpdateWithoutPenerimaan_barangInput>, PesananPembelianUncheckedUpdateWithoutPenerimaan_barangInput>
+  }
+
+  export type PesananPembelianCreateNestedOneWithoutPembayaranInput = {
+    create?: XOR<PesananPembelianCreateWithoutPembayaranInput, PesananPembelianUncheckedCreateWithoutPembayaranInput>
+    connectOrCreate?: PesananPembelianCreateOrConnectWithoutPembayaranInput
+    connect?: PesananPembelianWhereUniqueInput
+  }
+
+  export type PesananPembelianUpdateOneRequiredWithoutPembayaranNestedInput = {
+    create?: XOR<PesananPembelianCreateWithoutPembayaranInput, PesananPembelianUncheckedCreateWithoutPembayaranInput>
+    connectOrCreate?: PesananPembelianCreateOrConnectWithoutPembayaranInput
+    upsert?: PesananPembelianUpsertWithoutPembayaranInput
+    connect?: PesananPembelianWhereUniqueInput
+    update?: XOR<XOR<PesananPembelianUpdateToOneWithWhereWithoutPembayaranInput, PesananPembelianUpdateWithoutPembayaranInput>, PesananPembelianUncheckedUpdateWithoutPembayaranInput>
+  }
+
+  export type AkunCreateNestedOneWithoutJurnalInput = {
+    create?: XOR<AkunCreateWithoutJurnalInput, AkunUncheckedCreateWithoutJurnalInput>
+    connectOrCreate?: AkunCreateOrConnectWithoutJurnalInput
+    connect?: AkunWhereUniqueInput
+  }
+
+  export type PesananPembelianCreateNestedOneWithoutJurnalInput = {
+    create?: XOR<PesananPembelianCreateWithoutJurnalInput, PesananPembelianUncheckedCreateWithoutJurnalInput>
+    connectOrCreate?: PesananPembelianCreateOrConnectWithoutJurnalInput
+    connect?: PesananPembelianWhereUniqueInput
+  }
+
+  export type SupplierCreateNestedOneWithoutJurnalInput = {
+    create?: XOR<SupplierCreateWithoutJurnalInput, SupplierUncheckedCreateWithoutJurnalInput>
+    connectOrCreate?: SupplierCreateOrConnectWithoutJurnalInput
+    connect?: SupplierWhereUniqueInput
+  }
+
+  export type AkunUpdateOneRequiredWithoutJurnalNestedInput = {
+    create?: XOR<AkunCreateWithoutJurnalInput, AkunUncheckedCreateWithoutJurnalInput>
+    connectOrCreate?: AkunCreateOrConnectWithoutJurnalInput
+    upsert?: AkunUpsertWithoutJurnalInput
+    connect?: AkunWhereUniqueInput
+    update?: XOR<XOR<AkunUpdateToOneWithWhereWithoutJurnalInput, AkunUpdateWithoutJurnalInput>, AkunUncheckedUpdateWithoutJurnalInput>
+  }
+
+  export type PesananPembelianUpdateOneRequiredWithoutJurnalNestedInput = {
+    create?: XOR<PesananPembelianCreateWithoutJurnalInput, PesananPembelianUncheckedCreateWithoutJurnalInput>
+    connectOrCreate?: PesananPembelianCreateOrConnectWithoutJurnalInput
+    upsert?: PesananPembelianUpsertWithoutJurnalInput
+    connect?: PesananPembelianWhereUniqueInput
+    update?: XOR<XOR<PesananPembelianUpdateToOneWithWhereWithoutJurnalInput, PesananPembelianUpdateWithoutJurnalInput>, PesananPembelianUncheckedUpdateWithoutJurnalInput>
+  }
+
+  export type SupplierUpdateOneRequiredWithoutJurnalNestedInput = {
+    create?: XOR<SupplierCreateWithoutJurnalInput, SupplierUncheckedCreateWithoutJurnalInput>
+    connectOrCreate?: SupplierCreateOrConnectWithoutJurnalInput
+    upsert?: SupplierUpsertWithoutJurnalInput
+    connect?: SupplierWhereUniqueInput
+    update?: XOR<XOR<SupplierUpdateToOneWithWhereWithoutJurnalInput, SupplierUpdateWithoutJurnalInput>, SupplierUncheckedUpdateWithoutJurnalInput>
+  }
+
+  export type AkunCreateNestedOneWithoutBuku_besarInput = {
+    create?: XOR<AkunCreateWithoutBuku_besarInput, AkunUncheckedCreateWithoutBuku_besarInput>
+    connectOrCreate?: AkunCreateOrConnectWithoutBuku_besarInput
+    connect?: AkunWhereUniqueInput
+  }
+
+  export type PesananPembelianCreateNestedOneWithoutBuku_besarInput = {
+    create?: XOR<PesananPembelianCreateWithoutBuku_besarInput, PesananPembelianUncheckedCreateWithoutBuku_besarInput>
+    connectOrCreate?: PesananPembelianCreateOrConnectWithoutBuku_besarInput
+    connect?: PesananPembelianWhereUniqueInput
+  }
+
+  export type SupplierCreateNestedOneWithoutBuku_besarInput = {
+    create?: XOR<SupplierCreateWithoutBuku_besarInput, SupplierUncheckedCreateWithoutBuku_besarInput>
+    connectOrCreate?: SupplierCreateOrConnectWithoutBuku_besarInput
+    connect?: SupplierWhereUniqueInput
+  }
+
+  export type AkunUpdateOneRequiredWithoutBuku_besarNestedInput = {
+    create?: XOR<AkunCreateWithoutBuku_besarInput, AkunUncheckedCreateWithoutBuku_besarInput>
+    connectOrCreate?: AkunCreateOrConnectWithoutBuku_besarInput
+    upsert?: AkunUpsertWithoutBuku_besarInput
+    connect?: AkunWhereUniqueInput
+    update?: XOR<XOR<AkunUpdateToOneWithWhereWithoutBuku_besarInput, AkunUpdateWithoutBuku_besarInput>, AkunUncheckedUpdateWithoutBuku_besarInput>
+  }
+
+  export type PesananPembelianUpdateOneRequiredWithoutBuku_besarNestedInput = {
+    create?: XOR<PesananPembelianCreateWithoutBuku_besarInput, PesananPembelianUncheckedCreateWithoutBuku_besarInput>
+    connectOrCreate?: PesananPembelianCreateOrConnectWithoutBuku_besarInput
+    upsert?: PesananPembelianUpsertWithoutBuku_besarInput
+    connect?: PesananPembelianWhereUniqueInput
+    update?: XOR<XOR<PesananPembelianUpdateToOneWithWhereWithoutBuku_besarInput, PesananPembelianUpdateWithoutBuku_besarInput>, PesananPembelianUncheckedUpdateWithoutBuku_besarInput>
+  }
+
+  export type SupplierUpdateOneRequiredWithoutBuku_besarNestedInput = {
+    create?: XOR<SupplierCreateWithoutBuku_besarInput, SupplierUncheckedCreateWithoutBuku_besarInput>
+    connectOrCreate?: SupplierCreateOrConnectWithoutBuku_besarInput
+    upsert?: SupplierUpsertWithoutBuku_besarInput
+    connect?: SupplierWhereUniqueInput
+    update?: XOR<XOR<SupplierUpdateToOneWithWhereWithoutBuku_besarInput, SupplierUpdateWithoutBuku_besarInput>, SupplierUncheckedUpdateWithoutBuku_besarInput>
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
@@ -8636,13 +16334,6 @@ export namespace Prisma {
     startsWith?: string | StringFieldRefInput<$PrismaModel>
     endsWith?: string | StringFieldRefInput<$PrismaModel>
     not?: NestedStringFilter<$PrismaModel> | string
-  }
-
-  export type NestedEnumRoleFilter<$PrismaModel = never> = {
-    equals?: $Enums.Role | EnumRoleFieldRefInput<$PrismaModel>
-    in?: $Enums.Role[] | ListEnumRoleFieldRefInput<$PrismaModel>
-    notIn?: $Enums.Role[] | ListEnumRoleFieldRefInput<$PrismaModel>
-    not?: NestedEnumRoleFilter<$PrismaModel> | $Enums.Role
   }
 
   export type NestedDateTimeFilter<$PrismaModel = never> = {
@@ -8684,16 +16375,6 @@ export namespace Prisma {
     not?: NestedIntFilter<$PrismaModel> | number
   }
 
-  export type NestedEnumRoleWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.Role | EnumRoleFieldRefInput<$PrismaModel>
-    in?: $Enums.Role[] | ListEnumRoleFieldRefInput<$PrismaModel>
-    notIn?: $Enums.Role[] | ListEnumRoleFieldRefInput<$PrismaModel>
-    not?: NestedEnumRoleWithAggregatesFilter<$PrismaModel> | $Enums.Role
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumRoleFilter<$PrismaModel>
-    _max?: NestedEnumRoleFilter<$PrismaModel>
-  }
-
   export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
@@ -8708,22 +16389,6 @@ export namespace Prisma {
     _max?: NestedDateTimeFilter<$PrismaModel>
   }
 
-  export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
-    _count?: NestedIntFilter<$PrismaModel>
-    _avg?: NestedFloatFilter<$PrismaModel>
-    _sum?: NestedIntFilter<$PrismaModel>
-    _min?: NestedIntFilter<$PrismaModel>
-    _max?: NestedIntFilter<$PrismaModel>
-  }
-
   export type NestedFloatFilter<$PrismaModel = never> = {
     equals?: number | FloatFieldRefInput<$PrismaModel>
     in?: number[] | ListFloatFieldRefInput<$PrismaModel>
@@ -8733,6 +16398,17 @@ export namespace Prisma {
     gt?: number | FloatFieldRefInput<$PrismaModel>
     gte?: number | FloatFieldRefInput<$PrismaModel>
     not?: NestedFloatFilter<$PrismaModel> | number
+  }
+
+  export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
   }
 
   export type NestedFloatWithAggregatesFilter<$PrismaModel = never> = {
@@ -8749,30 +16425,6 @@ export namespace Prisma {
     _sum?: NestedFloatFilter<$PrismaModel>
     _min?: NestedFloatFilter<$PrismaModel>
     _max?: NestedFloatFilter<$PrismaModel>
-  }
-
-  export type NestedBoolFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolFilter<$PrismaModel> | boolean
-  }
-
-  export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedBoolFilter<$PrismaModel>
-    _max?: NestedBoolFilter<$PrismaModel>
-  }
-
-  export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
   }
 
   export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -8798,6 +16450,2035 @@ export namespace Prisma {
     gt?: number | IntFieldRefInput<$PrismaModel>
     gte?: number | IntFieldRefInput<$PrismaModel>
     not?: NestedIntNullableFilter<$PrismaModel> | number | null
+  }
+
+  export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedIntFilter<$PrismaModel>
+    _min?: NestedIntFilter<$PrismaModel>
+    _max?: NestedIntFilter<$PrismaModel>
+  }
+
+  export type NestedEnumTipePembayaranFilter<$PrismaModel = never> = {
+    equals?: $Enums.TipePembayaran | EnumTipePembayaranFieldRefInput<$PrismaModel>
+    in?: $Enums.TipePembayaran[] | ListEnumTipePembayaranFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TipePembayaran[] | ListEnumTipePembayaranFieldRefInput<$PrismaModel>
+    not?: NestedEnumTipePembayaranFilter<$PrismaModel> | $Enums.TipePembayaran
+  }
+
+  export type NestedEnumTipePembayaranWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.TipePembayaran | EnumTipePembayaranFieldRefInput<$PrismaModel>
+    in?: $Enums.TipePembayaran[] | ListEnumTipePembayaranFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TipePembayaran[] | ListEnumTipePembayaranFieldRefInput<$PrismaModel>
+    not?: NestedEnumTipePembayaranWithAggregatesFilter<$PrismaModel> | $Enums.TipePembayaran
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumTipePembayaranFilter<$PrismaModel>
+    _max?: NestedEnumTipePembayaranFilter<$PrismaModel>
+  }
+
+  export type UserCreateWithoutRoleInput = {
+    id?: string
+    name: string
+    email: string
+    password: string
+    created_at?: Date | string
+  }
+
+  export type UserUncheckedCreateWithoutRoleInput = {
+    id?: string
+    name: string
+    email: string
+    password: string
+    created_at?: Date | string
+  }
+
+  export type UserCreateOrConnectWithoutRoleInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutRoleInput, UserUncheckedCreateWithoutRoleInput>
+  }
+
+  export type UserCreateManyRoleInputEnvelope = {
+    data: UserCreateManyRoleInput | UserCreateManyRoleInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type UserUpsertWithWhereUniqueWithoutRoleInput = {
+    where: UserWhereUniqueInput
+    update: XOR<UserUpdateWithoutRoleInput, UserUncheckedUpdateWithoutRoleInput>
+    create: XOR<UserCreateWithoutRoleInput, UserUncheckedCreateWithoutRoleInput>
+  }
+
+  export type UserUpdateWithWhereUniqueWithoutRoleInput = {
+    where: UserWhereUniqueInput
+    data: XOR<UserUpdateWithoutRoleInput, UserUncheckedUpdateWithoutRoleInput>
+  }
+
+  export type UserUpdateManyWithWhereWithoutRoleInput = {
+    where: UserScalarWhereInput
+    data: XOR<UserUpdateManyMutationInput, UserUncheckedUpdateManyWithoutRoleInput>
+  }
+
+  export type UserScalarWhereInput = {
+    AND?: UserScalarWhereInput | UserScalarWhereInput[]
+    OR?: UserScalarWhereInput[]
+    NOT?: UserScalarWhereInput | UserScalarWhereInput[]
+    id?: StringFilter<"User"> | string
+    name?: StringFilter<"User"> | string
+    email?: StringFilter<"User"> | string
+    password?: StringFilter<"User"> | string
+    id_role?: StringFilter<"User"> | string
+    created_at?: DateTimeFilter<"User"> | Date | string
+  }
+
+  export type RoleCreateWithoutUsersInput = {
+    id?: string
+    name: string
+    created_at?: Date | string
+  }
+
+  export type RoleUncheckedCreateWithoutUsersInput = {
+    id?: string
+    name: string
+    created_at?: Date | string
+  }
+
+  export type RoleCreateOrConnectWithoutUsersInput = {
+    where: RoleWhereUniqueInput
+    create: XOR<RoleCreateWithoutUsersInput, RoleUncheckedCreateWithoutUsersInput>
+  }
+
+  export type RoleUpsertWithoutUsersInput = {
+    update: XOR<RoleUpdateWithoutUsersInput, RoleUncheckedUpdateWithoutUsersInput>
+    create: XOR<RoleCreateWithoutUsersInput, RoleUncheckedCreateWithoutUsersInput>
+    where?: RoleWhereInput
+  }
+
+  export type RoleUpdateToOneWithWhereWithoutUsersInput = {
+    where?: RoleWhereInput
+    data: XOR<RoleUpdateWithoutUsersInput, RoleUncheckedUpdateWithoutUsersInput>
+  }
+
+  export type RoleUpdateWithoutUsersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RoleUncheckedUpdateWithoutUsersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PesananPembelianCreateWithoutAkunInput = {
+    id?: string
+    invoice: string
+    nama_pesanan: string
+    total: number
+    tipe_pembayaran: $Enums.TipePembayaran
+    nominal_pembayaran: number
+    tanggal_jatuh_tempo: Date | string
+    created_at?: Date | string
+    supplier: SupplierCreateNestedOneWithoutPesanan_pembelianInput
+    permintaan_pembelian: PermintaanPembelianCreateNestedOneWithoutPesanan_pembelianInput
+    penerimaan_barang?: PenerimaanBarangCreateNestedManyWithoutPesanan_pembelianInput
+    pembayaran?: PembayaranCreateNestedManyWithoutPesanan_pembelianInput
+    jurnal?: JurnalCreateNestedManyWithoutPesanan_pembelianInput
+    buku_besar?: BukuBesarCreateNestedManyWithoutPesanan_pembelianInput
+  }
+
+  export type PesananPembelianUncheckedCreateWithoutAkunInput = {
+    id?: string
+    id_supplier: string
+    id_permintaan_pembelian: string
+    invoice: string
+    nama_pesanan: string
+    total: number
+    tipe_pembayaran: $Enums.TipePembayaran
+    nominal_pembayaran: number
+    tanggal_jatuh_tempo: Date | string
+    created_at?: Date | string
+    penerimaan_barang?: PenerimaanBarangUncheckedCreateNestedManyWithoutPesanan_pembelianInput
+    pembayaran?: PembayaranUncheckedCreateNestedManyWithoutPesanan_pembelianInput
+    jurnal?: JurnalUncheckedCreateNestedManyWithoutPesanan_pembelianInput
+    buku_besar?: BukuBesarUncheckedCreateNestedManyWithoutPesanan_pembelianInput
+  }
+
+  export type PesananPembelianCreateOrConnectWithoutAkunInput = {
+    where: PesananPembelianWhereUniqueInput
+    create: XOR<PesananPembelianCreateWithoutAkunInput, PesananPembelianUncheckedCreateWithoutAkunInput>
+  }
+
+  export type PesananPembelianCreateManyAkunInputEnvelope = {
+    data: PesananPembelianCreateManyAkunInput | PesananPembelianCreateManyAkunInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type JurnalCreateWithoutAkunInput = {
+    id?: string
+    nama_jurnal_umum: string
+    debet: number
+    kredit: number
+    created_at?: Date | string
+    pesanan_pembelian: PesananPembelianCreateNestedOneWithoutJurnalInput
+    hutang: SupplierCreateNestedOneWithoutJurnalInput
+  }
+
+  export type JurnalUncheckedCreateWithoutAkunInput = {
+    id?: string
+    id_pesanan_pembelian: string
+    id_hutang: string
+    nama_jurnal_umum: string
+    debet: number
+    kredit: number
+    created_at?: Date | string
+  }
+
+  export type JurnalCreateOrConnectWithoutAkunInput = {
+    where: JurnalWhereUniqueInput
+    create: XOR<JurnalCreateWithoutAkunInput, JurnalUncheckedCreateWithoutAkunInput>
+  }
+
+  export type JurnalCreateManyAkunInputEnvelope = {
+    data: JurnalCreateManyAkunInput | JurnalCreateManyAkunInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type BukuBesarCreateWithoutAkunInput = {
+    id?: string
+    nama_buku_besar: string
+    debet: number
+    kredit: number
+    saldo: number
+    created_at?: Date | string
+    pesanan_pembelian: PesananPembelianCreateNestedOneWithoutBuku_besarInput
+    hutang: SupplierCreateNestedOneWithoutBuku_besarInput
+  }
+
+  export type BukuBesarUncheckedCreateWithoutAkunInput = {
+    id?: string
+    id_pesanan_pembelian: string
+    id_hutang: string
+    nama_buku_besar: string
+    debet: number
+    kredit: number
+    saldo: number
+    created_at?: Date | string
+  }
+
+  export type BukuBesarCreateOrConnectWithoutAkunInput = {
+    where: BukuBesarWhereUniqueInput
+    create: XOR<BukuBesarCreateWithoutAkunInput, BukuBesarUncheckedCreateWithoutAkunInput>
+  }
+
+  export type BukuBesarCreateManyAkunInputEnvelope = {
+    data: BukuBesarCreateManyAkunInput | BukuBesarCreateManyAkunInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type PesananPembelianUpsertWithWhereUniqueWithoutAkunInput = {
+    where: PesananPembelianWhereUniqueInput
+    update: XOR<PesananPembelianUpdateWithoutAkunInput, PesananPembelianUncheckedUpdateWithoutAkunInput>
+    create: XOR<PesananPembelianCreateWithoutAkunInput, PesananPembelianUncheckedCreateWithoutAkunInput>
+  }
+
+  export type PesananPembelianUpdateWithWhereUniqueWithoutAkunInput = {
+    where: PesananPembelianWhereUniqueInput
+    data: XOR<PesananPembelianUpdateWithoutAkunInput, PesananPembelianUncheckedUpdateWithoutAkunInput>
+  }
+
+  export type PesananPembelianUpdateManyWithWhereWithoutAkunInput = {
+    where: PesananPembelianScalarWhereInput
+    data: XOR<PesananPembelianUpdateManyMutationInput, PesananPembelianUncheckedUpdateManyWithoutAkunInput>
+  }
+
+  export type PesananPembelianScalarWhereInput = {
+    AND?: PesananPembelianScalarWhereInput | PesananPembelianScalarWhereInput[]
+    OR?: PesananPembelianScalarWhereInput[]
+    NOT?: PesananPembelianScalarWhereInput | PesananPembelianScalarWhereInput[]
+    id?: StringFilter<"PesananPembelian"> | string
+    id_akun?: StringFilter<"PesananPembelian"> | string
+    id_supplier?: StringFilter<"PesananPembelian"> | string
+    id_permintaan_pembelian?: StringFilter<"PesananPembelian"> | string
+    invoice?: StringFilter<"PesananPembelian"> | string
+    nama_pesanan?: StringFilter<"PesananPembelian"> | string
+    total?: IntFilter<"PesananPembelian"> | number
+    tipe_pembayaran?: EnumTipePembayaranFilter<"PesananPembelian"> | $Enums.TipePembayaran
+    nominal_pembayaran?: IntFilter<"PesananPembelian"> | number
+    tanggal_jatuh_tempo?: DateTimeFilter<"PesananPembelian"> | Date | string
+    created_at?: DateTimeFilter<"PesananPembelian"> | Date | string
+  }
+
+  export type JurnalUpsertWithWhereUniqueWithoutAkunInput = {
+    where: JurnalWhereUniqueInput
+    update: XOR<JurnalUpdateWithoutAkunInput, JurnalUncheckedUpdateWithoutAkunInput>
+    create: XOR<JurnalCreateWithoutAkunInput, JurnalUncheckedCreateWithoutAkunInput>
+  }
+
+  export type JurnalUpdateWithWhereUniqueWithoutAkunInput = {
+    where: JurnalWhereUniqueInput
+    data: XOR<JurnalUpdateWithoutAkunInput, JurnalUncheckedUpdateWithoutAkunInput>
+  }
+
+  export type JurnalUpdateManyWithWhereWithoutAkunInput = {
+    where: JurnalScalarWhereInput
+    data: XOR<JurnalUpdateManyMutationInput, JurnalUncheckedUpdateManyWithoutAkunInput>
+  }
+
+  export type JurnalScalarWhereInput = {
+    AND?: JurnalScalarWhereInput | JurnalScalarWhereInput[]
+    OR?: JurnalScalarWhereInput[]
+    NOT?: JurnalScalarWhereInput | JurnalScalarWhereInput[]
+    id?: StringFilter<"Jurnal"> | string
+    id_akun?: StringFilter<"Jurnal"> | string
+    id_pesanan_pembelian?: StringFilter<"Jurnal"> | string
+    id_hutang?: StringFilter<"Jurnal"> | string
+    nama_jurnal_umum?: StringFilter<"Jurnal"> | string
+    debet?: FloatFilter<"Jurnal"> | number
+    kredit?: FloatFilter<"Jurnal"> | number
+    created_at?: DateTimeFilter<"Jurnal"> | Date | string
+  }
+
+  export type BukuBesarUpsertWithWhereUniqueWithoutAkunInput = {
+    where: BukuBesarWhereUniqueInput
+    update: XOR<BukuBesarUpdateWithoutAkunInput, BukuBesarUncheckedUpdateWithoutAkunInput>
+    create: XOR<BukuBesarCreateWithoutAkunInput, BukuBesarUncheckedCreateWithoutAkunInput>
+  }
+
+  export type BukuBesarUpdateWithWhereUniqueWithoutAkunInput = {
+    where: BukuBesarWhereUniqueInput
+    data: XOR<BukuBesarUpdateWithoutAkunInput, BukuBesarUncheckedUpdateWithoutAkunInput>
+  }
+
+  export type BukuBesarUpdateManyWithWhereWithoutAkunInput = {
+    where: BukuBesarScalarWhereInput
+    data: XOR<BukuBesarUpdateManyMutationInput, BukuBesarUncheckedUpdateManyWithoutAkunInput>
+  }
+
+  export type BukuBesarScalarWhereInput = {
+    AND?: BukuBesarScalarWhereInput | BukuBesarScalarWhereInput[]
+    OR?: BukuBesarScalarWhereInput[]
+    NOT?: BukuBesarScalarWhereInput | BukuBesarScalarWhereInput[]
+    id?: StringFilter<"BukuBesar"> | string
+    id_akun?: StringFilter<"BukuBesar"> | string
+    id_pesanan_pembelian?: StringFilter<"BukuBesar"> | string
+    id_hutang?: StringFilter<"BukuBesar"> | string
+    nama_buku_besar?: StringFilter<"BukuBesar"> | string
+    debet?: FloatFilter<"BukuBesar"> | number
+    kredit?: FloatFilter<"BukuBesar"> | number
+    saldo?: FloatFilter<"BukuBesar"> | number
+    created_at?: DateTimeFilter<"BukuBesar"> | Date | string
+  }
+
+  export type PesananPembelianCreateWithoutPermintaan_pembelianInput = {
+    id?: string
+    invoice: string
+    nama_pesanan: string
+    total: number
+    tipe_pembayaran: $Enums.TipePembayaran
+    nominal_pembayaran: number
+    tanggal_jatuh_tempo: Date | string
+    created_at?: Date | string
+    akun: AkunCreateNestedOneWithoutPesanan_pembelianInput
+    supplier: SupplierCreateNestedOneWithoutPesanan_pembelianInput
+    penerimaan_barang?: PenerimaanBarangCreateNestedManyWithoutPesanan_pembelianInput
+    pembayaran?: PembayaranCreateNestedManyWithoutPesanan_pembelianInput
+    jurnal?: JurnalCreateNestedManyWithoutPesanan_pembelianInput
+    buku_besar?: BukuBesarCreateNestedManyWithoutPesanan_pembelianInput
+  }
+
+  export type PesananPembelianUncheckedCreateWithoutPermintaan_pembelianInput = {
+    id?: string
+    id_akun: string
+    id_supplier: string
+    invoice: string
+    nama_pesanan: string
+    total: number
+    tipe_pembayaran: $Enums.TipePembayaran
+    nominal_pembayaran: number
+    tanggal_jatuh_tempo: Date | string
+    created_at?: Date | string
+    penerimaan_barang?: PenerimaanBarangUncheckedCreateNestedManyWithoutPesanan_pembelianInput
+    pembayaran?: PembayaranUncheckedCreateNestedManyWithoutPesanan_pembelianInput
+    jurnal?: JurnalUncheckedCreateNestedManyWithoutPesanan_pembelianInput
+    buku_besar?: BukuBesarUncheckedCreateNestedManyWithoutPesanan_pembelianInput
+  }
+
+  export type PesananPembelianCreateOrConnectWithoutPermintaan_pembelianInput = {
+    where: PesananPembelianWhereUniqueInput
+    create: XOR<PesananPembelianCreateWithoutPermintaan_pembelianInput, PesananPembelianUncheckedCreateWithoutPermintaan_pembelianInput>
+  }
+
+  export type PesananPembelianCreateManyPermintaan_pembelianInputEnvelope = {
+    data: PesananPembelianCreateManyPermintaan_pembelianInput | PesananPembelianCreateManyPermintaan_pembelianInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type PesananPembelianUpsertWithWhereUniqueWithoutPermintaan_pembelianInput = {
+    where: PesananPembelianWhereUniqueInput
+    update: XOR<PesananPembelianUpdateWithoutPermintaan_pembelianInput, PesananPembelianUncheckedUpdateWithoutPermintaan_pembelianInput>
+    create: XOR<PesananPembelianCreateWithoutPermintaan_pembelianInput, PesananPembelianUncheckedCreateWithoutPermintaan_pembelianInput>
+  }
+
+  export type PesananPembelianUpdateWithWhereUniqueWithoutPermintaan_pembelianInput = {
+    where: PesananPembelianWhereUniqueInput
+    data: XOR<PesananPembelianUpdateWithoutPermintaan_pembelianInput, PesananPembelianUncheckedUpdateWithoutPermintaan_pembelianInput>
+  }
+
+  export type PesananPembelianUpdateManyWithWhereWithoutPermintaan_pembelianInput = {
+    where: PesananPembelianScalarWhereInput
+    data: XOR<PesananPembelianUpdateManyMutationInput, PesananPembelianUncheckedUpdateManyWithoutPermintaan_pembelianInput>
+  }
+
+  export type PesananPembelianCreateWithoutSupplierInput = {
+    id?: string
+    invoice: string
+    nama_pesanan: string
+    total: number
+    tipe_pembayaran: $Enums.TipePembayaran
+    nominal_pembayaran: number
+    tanggal_jatuh_tempo: Date | string
+    created_at?: Date | string
+    akun: AkunCreateNestedOneWithoutPesanan_pembelianInput
+    permintaan_pembelian: PermintaanPembelianCreateNestedOneWithoutPesanan_pembelianInput
+    penerimaan_barang?: PenerimaanBarangCreateNestedManyWithoutPesanan_pembelianInput
+    pembayaran?: PembayaranCreateNestedManyWithoutPesanan_pembelianInput
+    jurnal?: JurnalCreateNestedManyWithoutPesanan_pembelianInput
+    buku_besar?: BukuBesarCreateNestedManyWithoutPesanan_pembelianInput
+  }
+
+  export type PesananPembelianUncheckedCreateWithoutSupplierInput = {
+    id?: string
+    id_akun: string
+    id_permintaan_pembelian: string
+    invoice: string
+    nama_pesanan: string
+    total: number
+    tipe_pembayaran: $Enums.TipePembayaran
+    nominal_pembayaran: number
+    tanggal_jatuh_tempo: Date | string
+    created_at?: Date | string
+    penerimaan_barang?: PenerimaanBarangUncheckedCreateNestedManyWithoutPesanan_pembelianInput
+    pembayaran?: PembayaranUncheckedCreateNestedManyWithoutPesanan_pembelianInput
+    jurnal?: JurnalUncheckedCreateNestedManyWithoutPesanan_pembelianInput
+    buku_besar?: BukuBesarUncheckedCreateNestedManyWithoutPesanan_pembelianInput
+  }
+
+  export type PesananPembelianCreateOrConnectWithoutSupplierInput = {
+    where: PesananPembelianWhereUniqueInput
+    create: XOR<PesananPembelianCreateWithoutSupplierInput, PesananPembelianUncheckedCreateWithoutSupplierInput>
+  }
+
+  export type PesananPembelianCreateManySupplierInputEnvelope = {
+    data: PesananPembelianCreateManySupplierInput | PesananPembelianCreateManySupplierInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type JurnalCreateWithoutHutangInput = {
+    id?: string
+    nama_jurnal_umum: string
+    debet: number
+    kredit: number
+    created_at?: Date | string
+    akun: AkunCreateNestedOneWithoutJurnalInput
+    pesanan_pembelian: PesananPembelianCreateNestedOneWithoutJurnalInput
+  }
+
+  export type JurnalUncheckedCreateWithoutHutangInput = {
+    id?: string
+    id_akun: string
+    id_pesanan_pembelian: string
+    nama_jurnal_umum: string
+    debet: number
+    kredit: number
+    created_at?: Date | string
+  }
+
+  export type JurnalCreateOrConnectWithoutHutangInput = {
+    where: JurnalWhereUniqueInput
+    create: XOR<JurnalCreateWithoutHutangInput, JurnalUncheckedCreateWithoutHutangInput>
+  }
+
+  export type JurnalCreateManyHutangInputEnvelope = {
+    data: JurnalCreateManyHutangInput | JurnalCreateManyHutangInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type BukuBesarCreateWithoutHutangInput = {
+    id?: string
+    nama_buku_besar: string
+    debet: number
+    kredit: number
+    saldo: number
+    created_at?: Date | string
+    akun: AkunCreateNestedOneWithoutBuku_besarInput
+    pesanan_pembelian: PesananPembelianCreateNestedOneWithoutBuku_besarInput
+  }
+
+  export type BukuBesarUncheckedCreateWithoutHutangInput = {
+    id?: string
+    id_akun: string
+    id_pesanan_pembelian: string
+    nama_buku_besar: string
+    debet: number
+    kredit: number
+    saldo: number
+    created_at?: Date | string
+  }
+
+  export type BukuBesarCreateOrConnectWithoutHutangInput = {
+    where: BukuBesarWhereUniqueInput
+    create: XOR<BukuBesarCreateWithoutHutangInput, BukuBesarUncheckedCreateWithoutHutangInput>
+  }
+
+  export type BukuBesarCreateManyHutangInputEnvelope = {
+    data: BukuBesarCreateManyHutangInput | BukuBesarCreateManyHutangInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type PesananPembelianUpsertWithWhereUniqueWithoutSupplierInput = {
+    where: PesananPembelianWhereUniqueInput
+    update: XOR<PesananPembelianUpdateWithoutSupplierInput, PesananPembelianUncheckedUpdateWithoutSupplierInput>
+    create: XOR<PesananPembelianCreateWithoutSupplierInput, PesananPembelianUncheckedCreateWithoutSupplierInput>
+  }
+
+  export type PesananPembelianUpdateWithWhereUniqueWithoutSupplierInput = {
+    where: PesananPembelianWhereUniqueInput
+    data: XOR<PesananPembelianUpdateWithoutSupplierInput, PesananPembelianUncheckedUpdateWithoutSupplierInput>
+  }
+
+  export type PesananPembelianUpdateManyWithWhereWithoutSupplierInput = {
+    where: PesananPembelianScalarWhereInput
+    data: XOR<PesananPembelianUpdateManyMutationInput, PesananPembelianUncheckedUpdateManyWithoutSupplierInput>
+  }
+
+  export type JurnalUpsertWithWhereUniqueWithoutHutangInput = {
+    where: JurnalWhereUniqueInput
+    update: XOR<JurnalUpdateWithoutHutangInput, JurnalUncheckedUpdateWithoutHutangInput>
+    create: XOR<JurnalCreateWithoutHutangInput, JurnalUncheckedCreateWithoutHutangInput>
+  }
+
+  export type JurnalUpdateWithWhereUniqueWithoutHutangInput = {
+    where: JurnalWhereUniqueInput
+    data: XOR<JurnalUpdateWithoutHutangInput, JurnalUncheckedUpdateWithoutHutangInput>
+  }
+
+  export type JurnalUpdateManyWithWhereWithoutHutangInput = {
+    where: JurnalScalarWhereInput
+    data: XOR<JurnalUpdateManyMutationInput, JurnalUncheckedUpdateManyWithoutHutangInput>
+  }
+
+  export type BukuBesarUpsertWithWhereUniqueWithoutHutangInput = {
+    where: BukuBesarWhereUniqueInput
+    update: XOR<BukuBesarUpdateWithoutHutangInput, BukuBesarUncheckedUpdateWithoutHutangInput>
+    create: XOR<BukuBesarCreateWithoutHutangInput, BukuBesarUncheckedCreateWithoutHutangInput>
+  }
+
+  export type BukuBesarUpdateWithWhereUniqueWithoutHutangInput = {
+    where: BukuBesarWhereUniqueInput
+    data: XOR<BukuBesarUpdateWithoutHutangInput, BukuBesarUncheckedUpdateWithoutHutangInput>
+  }
+
+  export type BukuBesarUpdateManyWithWhereWithoutHutangInput = {
+    where: BukuBesarScalarWhereInput
+    data: XOR<BukuBesarUpdateManyMutationInput, BukuBesarUncheckedUpdateManyWithoutHutangInput>
+  }
+
+  export type AkunCreateWithoutPesanan_pembelianInput = {
+    id?: string
+    kode: string
+    nama: string
+    total: number
+    created_at?: Date | string
+    deleted_at?: Date | string | null
+    jurnal?: JurnalCreateNestedManyWithoutAkunInput
+    buku_besar?: BukuBesarCreateNestedManyWithoutAkunInput
+  }
+
+  export type AkunUncheckedCreateWithoutPesanan_pembelianInput = {
+    id?: string
+    kode: string
+    nama: string
+    total: number
+    created_at?: Date | string
+    deleted_at?: Date | string | null
+    jurnal?: JurnalUncheckedCreateNestedManyWithoutAkunInput
+    buku_besar?: BukuBesarUncheckedCreateNestedManyWithoutAkunInput
+  }
+
+  export type AkunCreateOrConnectWithoutPesanan_pembelianInput = {
+    where: AkunWhereUniqueInput
+    create: XOR<AkunCreateWithoutPesanan_pembelianInput, AkunUncheckedCreateWithoutPesanan_pembelianInput>
+  }
+
+  export type SupplierCreateWithoutPesanan_pembelianInput = {
+    id?: string
+    nama: string
+    telp: number
+    saldo_hutang: number
+    created_at?: Date | string
+    deleted_at?: Date | string | null
+    jurnal?: JurnalCreateNestedManyWithoutHutangInput
+    buku_besar?: BukuBesarCreateNestedManyWithoutHutangInput
+  }
+
+  export type SupplierUncheckedCreateWithoutPesanan_pembelianInput = {
+    id?: string
+    nama: string
+    telp: number
+    saldo_hutang: number
+    created_at?: Date | string
+    deleted_at?: Date | string | null
+    jurnal?: JurnalUncheckedCreateNestedManyWithoutHutangInput
+    buku_besar?: BukuBesarUncheckedCreateNestedManyWithoutHutangInput
+  }
+
+  export type SupplierCreateOrConnectWithoutPesanan_pembelianInput = {
+    where: SupplierWhereUniqueInput
+    create: XOR<SupplierCreateWithoutPesanan_pembelianInput, SupplierUncheckedCreateWithoutPesanan_pembelianInput>
+  }
+
+  export type PermintaanPembelianCreateWithoutPesanan_pembelianInput = {
+    id?: string
+    nama_produk: string
+    harga: number
+    created_at?: Date | string
+    deleted_at?: Date | string | null
+  }
+
+  export type PermintaanPembelianUncheckedCreateWithoutPesanan_pembelianInput = {
+    id?: string
+    nama_produk: string
+    harga: number
+    created_at?: Date | string
+    deleted_at?: Date | string | null
+  }
+
+  export type PermintaanPembelianCreateOrConnectWithoutPesanan_pembelianInput = {
+    where: PermintaanPembelianWhereUniqueInput
+    create: XOR<PermintaanPembelianCreateWithoutPesanan_pembelianInput, PermintaanPembelianUncheckedCreateWithoutPesanan_pembelianInput>
+  }
+
+  export type PenerimaanBarangCreateWithoutPesanan_pembelianInput = {
+    id?: string
+    tanggal_penerimaan: Date | string
+    invoice_no: string
+    nama_produk: string
+    kuantitas: number
+    status_pembayaran: $Enums.TipePembayaran
+    created_at?: Date | string
+  }
+
+  export type PenerimaanBarangUncheckedCreateWithoutPesanan_pembelianInput = {
+    id?: string
+    tanggal_penerimaan: Date | string
+    invoice_no: string
+    nama_produk: string
+    kuantitas: number
+    status_pembayaran: $Enums.TipePembayaran
+    created_at?: Date | string
+  }
+
+  export type PenerimaanBarangCreateOrConnectWithoutPesanan_pembelianInput = {
+    where: PenerimaanBarangWhereUniqueInput
+    create: XOR<PenerimaanBarangCreateWithoutPesanan_pembelianInput, PenerimaanBarangUncheckedCreateWithoutPesanan_pembelianInput>
+  }
+
+  export type PenerimaanBarangCreateManyPesanan_pembelianInputEnvelope = {
+    data: PenerimaanBarangCreateManyPesanan_pembelianInput | PenerimaanBarangCreateManyPesanan_pembelianInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type PembayaranCreateWithoutPesanan_pembelianInput = {
+    id?: string
+    invoice_pembayaran_hutang: string
+    nama_pembayaran_hutang: string
+    nominal_pembayaran_hutang: number
+    created_at?: Date | string
+  }
+
+  export type PembayaranUncheckedCreateWithoutPesanan_pembelianInput = {
+    id?: string
+    invoice_pembayaran_hutang: string
+    nama_pembayaran_hutang: string
+    nominal_pembayaran_hutang: number
+    created_at?: Date | string
+  }
+
+  export type PembayaranCreateOrConnectWithoutPesanan_pembelianInput = {
+    where: PembayaranWhereUniqueInput
+    create: XOR<PembayaranCreateWithoutPesanan_pembelianInput, PembayaranUncheckedCreateWithoutPesanan_pembelianInput>
+  }
+
+  export type PembayaranCreateManyPesanan_pembelianInputEnvelope = {
+    data: PembayaranCreateManyPesanan_pembelianInput | PembayaranCreateManyPesanan_pembelianInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type JurnalCreateWithoutPesanan_pembelianInput = {
+    id?: string
+    nama_jurnal_umum: string
+    debet: number
+    kredit: number
+    created_at?: Date | string
+    akun: AkunCreateNestedOneWithoutJurnalInput
+    hutang: SupplierCreateNestedOneWithoutJurnalInput
+  }
+
+  export type JurnalUncheckedCreateWithoutPesanan_pembelianInput = {
+    id?: string
+    id_akun: string
+    id_hutang: string
+    nama_jurnal_umum: string
+    debet: number
+    kredit: number
+    created_at?: Date | string
+  }
+
+  export type JurnalCreateOrConnectWithoutPesanan_pembelianInput = {
+    where: JurnalWhereUniqueInput
+    create: XOR<JurnalCreateWithoutPesanan_pembelianInput, JurnalUncheckedCreateWithoutPesanan_pembelianInput>
+  }
+
+  export type JurnalCreateManyPesanan_pembelianInputEnvelope = {
+    data: JurnalCreateManyPesanan_pembelianInput | JurnalCreateManyPesanan_pembelianInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type BukuBesarCreateWithoutPesanan_pembelianInput = {
+    id?: string
+    nama_buku_besar: string
+    debet: number
+    kredit: number
+    saldo: number
+    created_at?: Date | string
+    akun: AkunCreateNestedOneWithoutBuku_besarInput
+    hutang: SupplierCreateNestedOneWithoutBuku_besarInput
+  }
+
+  export type BukuBesarUncheckedCreateWithoutPesanan_pembelianInput = {
+    id?: string
+    id_akun: string
+    id_hutang: string
+    nama_buku_besar: string
+    debet: number
+    kredit: number
+    saldo: number
+    created_at?: Date | string
+  }
+
+  export type BukuBesarCreateOrConnectWithoutPesanan_pembelianInput = {
+    where: BukuBesarWhereUniqueInput
+    create: XOR<BukuBesarCreateWithoutPesanan_pembelianInput, BukuBesarUncheckedCreateWithoutPesanan_pembelianInput>
+  }
+
+  export type BukuBesarCreateManyPesanan_pembelianInputEnvelope = {
+    data: BukuBesarCreateManyPesanan_pembelianInput | BukuBesarCreateManyPesanan_pembelianInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type AkunUpsertWithoutPesanan_pembelianInput = {
+    update: XOR<AkunUpdateWithoutPesanan_pembelianInput, AkunUncheckedUpdateWithoutPesanan_pembelianInput>
+    create: XOR<AkunCreateWithoutPesanan_pembelianInput, AkunUncheckedCreateWithoutPesanan_pembelianInput>
+    where?: AkunWhereInput
+  }
+
+  export type AkunUpdateToOneWithWhereWithoutPesanan_pembelianInput = {
+    where?: AkunWhereInput
+    data: XOR<AkunUpdateWithoutPesanan_pembelianInput, AkunUncheckedUpdateWithoutPesanan_pembelianInput>
+  }
+
+  export type AkunUpdateWithoutPesanan_pembelianInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    kode?: StringFieldUpdateOperationsInput | string
+    nama?: StringFieldUpdateOperationsInput | string
+    total?: FloatFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    jurnal?: JurnalUpdateManyWithoutAkunNestedInput
+    buku_besar?: BukuBesarUpdateManyWithoutAkunNestedInput
+  }
+
+  export type AkunUncheckedUpdateWithoutPesanan_pembelianInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    kode?: StringFieldUpdateOperationsInput | string
+    nama?: StringFieldUpdateOperationsInput | string
+    total?: FloatFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    jurnal?: JurnalUncheckedUpdateManyWithoutAkunNestedInput
+    buku_besar?: BukuBesarUncheckedUpdateManyWithoutAkunNestedInput
+  }
+
+  export type SupplierUpsertWithoutPesanan_pembelianInput = {
+    update: XOR<SupplierUpdateWithoutPesanan_pembelianInput, SupplierUncheckedUpdateWithoutPesanan_pembelianInput>
+    create: XOR<SupplierCreateWithoutPesanan_pembelianInput, SupplierUncheckedCreateWithoutPesanan_pembelianInput>
+    where?: SupplierWhereInput
+  }
+
+  export type SupplierUpdateToOneWithWhereWithoutPesanan_pembelianInput = {
+    where?: SupplierWhereInput
+    data: XOR<SupplierUpdateWithoutPesanan_pembelianInput, SupplierUncheckedUpdateWithoutPesanan_pembelianInput>
+  }
+
+  export type SupplierUpdateWithoutPesanan_pembelianInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nama?: StringFieldUpdateOperationsInput | string
+    telp?: IntFieldUpdateOperationsInput | number
+    saldo_hutang?: FloatFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    jurnal?: JurnalUpdateManyWithoutHutangNestedInput
+    buku_besar?: BukuBesarUpdateManyWithoutHutangNestedInput
+  }
+
+  export type SupplierUncheckedUpdateWithoutPesanan_pembelianInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nama?: StringFieldUpdateOperationsInput | string
+    telp?: IntFieldUpdateOperationsInput | number
+    saldo_hutang?: FloatFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    jurnal?: JurnalUncheckedUpdateManyWithoutHutangNestedInput
+    buku_besar?: BukuBesarUncheckedUpdateManyWithoutHutangNestedInput
+  }
+
+  export type PermintaanPembelianUpsertWithoutPesanan_pembelianInput = {
+    update: XOR<PermintaanPembelianUpdateWithoutPesanan_pembelianInput, PermintaanPembelianUncheckedUpdateWithoutPesanan_pembelianInput>
+    create: XOR<PermintaanPembelianCreateWithoutPesanan_pembelianInput, PermintaanPembelianUncheckedCreateWithoutPesanan_pembelianInput>
+    where?: PermintaanPembelianWhereInput
+  }
+
+  export type PermintaanPembelianUpdateToOneWithWhereWithoutPesanan_pembelianInput = {
+    where?: PermintaanPembelianWhereInput
+    data: XOR<PermintaanPembelianUpdateWithoutPesanan_pembelianInput, PermintaanPembelianUncheckedUpdateWithoutPesanan_pembelianInput>
+  }
+
+  export type PermintaanPembelianUpdateWithoutPesanan_pembelianInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nama_produk?: StringFieldUpdateOperationsInput | string
+    harga?: IntFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type PermintaanPembelianUncheckedUpdateWithoutPesanan_pembelianInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nama_produk?: StringFieldUpdateOperationsInput | string
+    harga?: IntFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type PenerimaanBarangUpsertWithWhereUniqueWithoutPesanan_pembelianInput = {
+    where: PenerimaanBarangWhereUniqueInput
+    update: XOR<PenerimaanBarangUpdateWithoutPesanan_pembelianInput, PenerimaanBarangUncheckedUpdateWithoutPesanan_pembelianInput>
+    create: XOR<PenerimaanBarangCreateWithoutPesanan_pembelianInput, PenerimaanBarangUncheckedCreateWithoutPesanan_pembelianInput>
+  }
+
+  export type PenerimaanBarangUpdateWithWhereUniqueWithoutPesanan_pembelianInput = {
+    where: PenerimaanBarangWhereUniqueInput
+    data: XOR<PenerimaanBarangUpdateWithoutPesanan_pembelianInput, PenerimaanBarangUncheckedUpdateWithoutPesanan_pembelianInput>
+  }
+
+  export type PenerimaanBarangUpdateManyWithWhereWithoutPesanan_pembelianInput = {
+    where: PenerimaanBarangScalarWhereInput
+    data: XOR<PenerimaanBarangUpdateManyMutationInput, PenerimaanBarangUncheckedUpdateManyWithoutPesanan_pembelianInput>
+  }
+
+  export type PenerimaanBarangScalarWhereInput = {
+    AND?: PenerimaanBarangScalarWhereInput | PenerimaanBarangScalarWhereInput[]
+    OR?: PenerimaanBarangScalarWhereInput[]
+    NOT?: PenerimaanBarangScalarWhereInput | PenerimaanBarangScalarWhereInput[]
+    id?: StringFilter<"PenerimaanBarang"> | string
+    id_pesanan_pembelian?: StringFilter<"PenerimaanBarang"> | string
+    tanggal_penerimaan?: DateTimeFilter<"PenerimaanBarang"> | Date | string
+    invoice_no?: StringFilter<"PenerimaanBarang"> | string
+    nama_produk?: StringFilter<"PenerimaanBarang"> | string
+    kuantitas?: IntFilter<"PenerimaanBarang"> | number
+    status_pembayaran?: EnumTipePembayaranFilter<"PenerimaanBarang"> | $Enums.TipePembayaran
+    created_at?: DateTimeFilter<"PenerimaanBarang"> | Date | string
+  }
+
+  export type PembayaranUpsertWithWhereUniqueWithoutPesanan_pembelianInput = {
+    where: PembayaranWhereUniqueInput
+    update: XOR<PembayaranUpdateWithoutPesanan_pembelianInput, PembayaranUncheckedUpdateWithoutPesanan_pembelianInput>
+    create: XOR<PembayaranCreateWithoutPesanan_pembelianInput, PembayaranUncheckedCreateWithoutPesanan_pembelianInput>
+  }
+
+  export type PembayaranUpdateWithWhereUniqueWithoutPesanan_pembelianInput = {
+    where: PembayaranWhereUniqueInput
+    data: XOR<PembayaranUpdateWithoutPesanan_pembelianInput, PembayaranUncheckedUpdateWithoutPesanan_pembelianInput>
+  }
+
+  export type PembayaranUpdateManyWithWhereWithoutPesanan_pembelianInput = {
+    where: PembayaranScalarWhereInput
+    data: XOR<PembayaranUpdateManyMutationInput, PembayaranUncheckedUpdateManyWithoutPesanan_pembelianInput>
+  }
+
+  export type PembayaranScalarWhereInput = {
+    AND?: PembayaranScalarWhereInput | PembayaranScalarWhereInput[]
+    OR?: PembayaranScalarWhereInput[]
+    NOT?: PembayaranScalarWhereInput | PembayaranScalarWhereInput[]
+    id?: StringFilter<"Pembayaran"> | string
+    id_pesanan_pembelian?: StringFilter<"Pembayaran"> | string
+    invoice_pembayaran_hutang?: StringFilter<"Pembayaran"> | string
+    nama_pembayaran_hutang?: StringFilter<"Pembayaran"> | string
+    nominal_pembayaran_hutang?: FloatFilter<"Pembayaran"> | number
+    created_at?: DateTimeFilter<"Pembayaran"> | Date | string
+  }
+
+  export type JurnalUpsertWithWhereUniqueWithoutPesanan_pembelianInput = {
+    where: JurnalWhereUniqueInput
+    update: XOR<JurnalUpdateWithoutPesanan_pembelianInput, JurnalUncheckedUpdateWithoutPesanan_pembelianInput>
+    create: XOR<JurnalCreateWithoutPesanan_pembelianInput, JurnalUncheckedCreateWithoutPesanan_pembelianInput>
+  }
+
+  export type JurnalUpdateWithWhereUniqueWithoutPesanan_pembelianInput = {
+    where: JurnalWhereUniqueInput
+    data: XOR<JurnalUpdateWithoutPesanan_pembelianInput, JurnalUncheckedUpdateWithoutPesanan_pembelianInput>
+  }
+
+  export type JurnalUpdateManyWithWhereWithoutPesanan_pembelianInput = {
+    where: JurnalScalarWhereInput
+    data: XOR<JurnalUpdateManyMutationInput, JurnalUncheckedUpdateManyWithoutPesanan_pembelianInput>
+  }
+
+  export type BukuBesarUpsertWithWhereUniqueWithoutPesanan_pembelianInput = {
+    where: BukuBesarWhereUniqueInput
+    update: XOR<BukuBesarUpdateWithoutPesanan_pembelianInput, BukuBesarUncheckedUpdateWithoutPesanan_pembelianInput>
+    create: XOR<BukuBesarCreateWithoutPesanan_pembelianInput, BukuBesarUncheckedCreateWithoutPesanan_pembelianInput>
+  }
+
+  export type BukuBesarUpdateWithWhereUniqueWithoutPesanan_pembelianInput = {
+    where: BukuBesarWhereUniqueInput
+    data: XOR<BukuBesarUpdateWithoutPesanan_pembelianInput, BukuBesarUncheckedUpdateWithoutPesanan_pembelianInput>
+  }
+
+  export type BukuBesarUpdateManyWithWhereWithoutPesanan_pembelianInput = {
+    where: BukuBesarScalarWhereInput
+    data: XOR<BukuBesarUpdateManyMutationInput, BukuBesarUncheckedUpdateManyWithoutPesanan_pembelianInput>
+  }
+
+  export type PesananPembelianCreateWithoutPenerimaan_barangInput = {
+    id?: string
+    invoice: string
+    nama_pesanan: string
+    total: number
+    tipe_pembayaran: $Enums.TipePembayaran
+    nominal_pembayaran: number
+    tanggal_jatuh_tempo: Date | string
+    created_at?: Date | string
+    akun: AkunCreateNestedOneWithoutPesanan_pembelianInput
+    supplier: SupplierCreateNestedOneWithoutPesanan_pembelianInput
+    permintaan_pembelian: PermintaanPembelianCreateNestedOneWithoutPesanan_pembelianInput
+    pembayaran?: PembayaranCreateNestedManyWithoutPesanan_pembelianInput
+    jurnal?: JurnalCreateNestedManyWithoutPesanan_pembelianInput
+    buku_besar?: BukuBesarCreateNestedManyWithoutPesanan_pembelianInput
+  }
+
+  export type PesananPembelianUncheckedCreateWithoutPenerimaan_barangInput = {
+    id?: string
+    id_akun: string
+    id_supplier: string
+    id_permintaan_pembelian: string
+    invoice: string
+    nama_pesanan: string
+    total: number
+    tipe_pembayaran: $Enums.TipePembayaran
+    nominal_pembayaran: number
+    tanggal_jatuh_tempo: Date | string
+    created_at?: Date | string
+    pembayaran?: PembayaranUncheckedCreateNestedManyWithoutPesanan_pembelianInput
+    jurnal?: JurnalUncheckedCreateNestedManyWithoutPesanan_pembelianInput
+    buku_besar?: BukuBesarUncheckedCreateNestedManyWithoutPesanan_pembelianInput
+  }
+
+  export type PesananPembelianCreateOrConnectWithoutPenerimaan_barangInput = {
+    where: PesananPembelianWhereUniqueInput
+    create: XOR<PesananPembelianCreateWithoutPenerimaan_barangInput, PesananPembelianUncheckedCreateWithoutPenerimaan_barangInput>
+  }
+
+  export type PesananPembelianUpsertWithoutPenerimaan_barangInput = {
+    update: XOR<PesananPembelianUpdateWithoutPenerimaan_barangInput, PesananPembelianUncheckedUpdateWithoutPenerimaan_barangInput>
+    create: XOR<PesananPembelianCreateWithoutPenerimaan_barangInput, PesananPembelianUncheckedCreateWithoutPenerimaan_barangInput>
+    where?: PesananPembelianWhereInput
+  }
+
+  export type PesananPembelianUpdateToOneWithWhereWithoutPenerimaan_barangInput = {
+    where?: PesananPembelianWhereInput
+    data: XOR<PesananPembelianUpdateWithoutPenerimaan_barangInput, PesananPembelianUncheckedUpdateWithoutPenerimaan_barangInput>
+  }
+
+  export type PesananPembelianUpdateWithoutPenerimaan_barangInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    invoice?: StringFieldUpdateOperationsInput | string
+    nama_pesanan?: StringFieldUpdateOperationsInput | string
+    total?: IntFieldUpdateOperationsInput | number
+    tipe_pembayaran?: EnumTipePembayaranFieldUpdateOperationsInput | $Enums.TipePembayaran
+    nominal_pembayaran?: IntFieldUpdateOperationsInput | number
+    tanggal_jatuh_tempo?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    akun?: AkunUpdateOneRequiredWithoutPesanan_pembelianNestedInput
+    supplier?: SupplierUpdateOneRequiredWithoutPesanan_pembelianNestedInput
+    permintaan_pembelian?: PermintaanPembelianUpdateOneRequiredWithoutPesanan_pembelianNestedInput
+    pembayaran?: PembayaranUpdateManyWithoutPesanan_pembelianNestedInput
+    jurnal?: JurnalUpdateManyWithoutPesanan_pembelianNestedInput
+    buku_besar?: BukuBesarUpdateManyWithoutPesanan_pembelianNestedInput
+  }
+
+  export type PesananPembelianUncheckedUpdateWithoutPenerimaan_barangInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    id_akun?: StringFieldUpdateOperationsInput | string
+    id_supplier?: StringFieldUpdateOperationsInput | string
+    id_permintaan_pembelian?: StringFieldUpdateOperationsInput | string
+    invoice?: StringFieldUpdateOperationsInput | string
+    nama_pesanan?: StringFieldUpdateOperationsInput | string
+    total?: IntFieldUpdateOperationsInput | number
+    tipe_pembayaran?: EnumTipePembayaranFieldUpdateOperationsInput | $Enums.TipePembayaran
+    nominal_pembayaran?: IntFieldUpdateOperationsInput | number
+    tanggal_jatuh_tempo?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    pembayaran?: PembayaranUncheckedUpdateManyWithoutPesanan_pembelianNestedInput
+    jurnal?: JurnalUncheckedUpdateManyWithoutPesanan_pembelianNestedInput
+    buku_besar?: BukuBesarUncheckedUpdateManyWithoutPesanan_pembelianNestedInput
+  }
+
+  export type PesananPembelianCreateWithoutPembayaranInput = {
+    id?: string
+    invoice: string
+    nama_pesanan: string
+    total: number
+    tipe_pembayaran: $Enums.TipePembayaran
+    nominal_pembayaran: number
+    tanggal_jatuh_tempo: Date | string
+    created_at?: Date | string
+    akun: AkunCreateNestedOneWithoutPesanan_pembelianInput
+    supplier: SupplierCreateNestedOneWithoutPesanan_pembelianInput
+    permintaan_pembelian: PermintaanPembelianCreateNestedOneWithoutPesanan_pembelianInput
+    penerimaan_barang?: PenerimaanBarangCreateNestedManyWithoutPesanan_pembelianInput
+    jurnal?: JurnalCreateNestedManyWithoutPesanan_pembelianInput
+    buku_besar?: BukuBesarCreateNestedManyWithoutPesanan_pembelianInput
+  }
+
+  export type PesananPembelianUncheckedCreateWithoutPembayaranInput = {
+    id?: string
+    id_akun: string
+    id_supplier: string
+    id_permintaan_pembelian: string
+    invoice: string
+    nama_pesanan: string
+    total: number
+    tipe_pembayaran: $Enums.TipePembayaran
+    nominal_pembayaran: number
+    tanggal_jatuh_tempo: Date | string
+    created_at?: Date | string
+    penerimaan_barang?: PenerimaanBarangUncheckedCreateNestedManyWithoutPesanan_pembelianInput
+    jurnal?: JurnalUncheckedCreateNestedManyWithoutPesanan_pembelianInput
+    buku_besar?: BukuBesarUncheckedCreateNestedManyWithoutPesanan_pembelianInput
+  }
+
+  export type PesananPembelianCreateOrConnectWithoutPembayaranInput = {
+    where: PesananPembelianWhereUniqueInput
+    create: XOR<PesananPembelianCreateWithoutPembayaranInput, PesananPembelianUncheckedCreateWithoutPembayaranInput>
+  }
+
+  export type PesananPembelianUpsertWithoutPembayaranInput = {
+    update: XOR<PesananPembelianUpdateWithoutPembayaranInput, PesananPembelianUncheckedUpdateWithoutPembayaranInput>
+    create: XOR<PesananPembelianCreateWithoutPembayaranInput, PesananPembelianUncheckedCreateWithoutPembayaranInput>
+    where?: PesananPembelianWhereInput
+  }
+
+  export type PesananPembelianUpdateToOneWithWhereWithoutPembayaranInput = {
+    where?: PesananPembelianWhereInput
+    data: XOR<PesananPembelianUpdateWithoutPembayaranInput, PesananPembelianUncheckedUpdateWithoutPembayaranInput>
+  }
+
+  export type PesananPembelianUpdateWithoutPembayaranInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    invoice?: StringFieldUpdateOperationsInput | string
+    nama_pesanan?: StringFieldUpdateOperationsInput | string
+    total?: IntFieldUpdateOperationsInput | number
+    tipe_pembayaran?: EnumTipePembayaranFieldUpdateOperationsInput | $Enums.TipePembayaran
+    nominal_pembayaran?: IntFieldUpdateOperationsInput | number
+    tanggal_jatuh_tempo?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    akun?: AkunUpdateOneRequiredWithoutPesanan_pembelianNestedInput
+    supplier?: SupplierUpdateOneRequiredWithoutPesanan_pembelianNestedInput
+    permintaan_pembelian?: PermintaanPembelianUpdateOneRequiredWithoutPesanan_pembelianNestedInput
+    penerimaan_barang?: PenerimaanBarangUpdateManyWithoutPesanan_pembelianNestedInput
+    jurnal?: JurnalUpdateManyWithoutPesanan_pembelianNestedInput
+    buku_besar?: BukuBesarUpdateManyWithoutPesanan_pembelianNestedInput
+  }
+
+  export type PesananPembelianUncheckedUpdateWithoutPembayaranInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    id_akun?: StringFieldUpdateOperationsInput | string
+    id_supplier?: StringFieldUpdateOperationsInput | string
+    id_permintaan_pembelian?: StringFieldUpdateOperationsInput | string
+    invoice?: StringFieldUpdateOperationsInput | string
+    nama_pesanan?: StringFieldUpdateOperationsInput | string
+    total?: IntFieldUpdateOperationsInput | number
+    tipe_pembayaran?: EnumTipePembayaranFieldUpdateOperationsInput | $Enums.TipePembayaran
+    nominal_pembayaran?: IntFieldUpdateOperationsInput | number
+    tanggal_jatuh_tempo?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    penerimaan_barang?: PenerimaanBarangUncheckedUpdateManyWithoutPesanan_pembelianNestedInput
+    jurnal?: JurnalUncheckedUpdateManyWithoutPesanan_pembelianNestedInput
+    buku_besar?: BukuBesarUncheckedUpdateManyWithoutPesanan_pembelianNestedInput
+  }
+
+  export type AkunCreateWithoutJurnalInput = {
+    id?: string
+    kode: string
+    nama: string
+    total: number
+    created_at?: Date | string
+    deleted_at?: Date | string | null
+    pesanan_pembelian?: PesananPembelianCreateNestedManyWithoutAkunInput
+    buku_besar?: BukuBesarCreateNestedManyWithoutAkunInput
+  }
+
+  export type AkunUncheckedCreateWithoutJurnalInput = {
+    id?: string
+    kode: string
+    nama: string
+    total: number
+    created_at?: Date | string
+    deleted_at?: Date | string | null
+    pesanan_pembelian?: PesananPembelianUncheckedCreateNestedManyWithoutAkunInput
+    buku_besar?: BukuBesarUncheckedCreateNestedManyWithoutAkunInput
+  }
+
+  export type AkunCreateOrConnectWithoutJurnalInput = {
+    where: AkunWhereUniqueInput
+    create: XOR<AkunCreateWithoutJurnalInput, AkunUncheckedCreateWithoutJurnalInput>
+  }
+
+  export type PesananPembelianCreateWithoutJurnalInput = {
+    id?: string
+    invoice: string
+    nama_pesanan: string
+    total: number
+    tipe_pembayaran: $Enums.TipePembayaran
+    nominal_pembayaran: number
+    tanggal_jatuh_tempo: Date | string
+    created_at?: Date | string
+    akun: AkunCreateNestedOneWithoutPesanan_pembelianInput
+    supplier: SupplierCreateNestedOneWithoutPesanan_pembelianInput
+    permintaan_pembelian: PermintaanPembelianCreateNestedOneWithoutPesanan_pembelianInput
+    penerimaan_barang?: PenerimaanBarangCreateNestedManyWithoutPesanan_pembelianInput
+    pembayaran?: PembayaranCreateNestedManyWithoutPesanan_pembelianInput
+    buku_besar?: BukuBesarCreateNestedManyWithoutPesanan_pembelianInput
+  }
+
+  export type PesananPembelianUncheckedCreateWithoutJurnalInput = {
+    id?: string
+    id_akun: string
+    id_supplier: string
+    id_permintaan_pembelian: string
+    invoice: string
+    nama_pesanan: string
+    total: number
+    tipe_pembayaran: $Enums.TipePembayaran
+    nominal_pembayaran: number
+    tanggal_jatuh_tempo: Date | string
+    created_at?: Date | string
+    penerimaan_barang?: PenerimaanBarangUncheckedCreateNestedManyWithoutPesanan_pembelianInput
+    pembayaran?: PembayaranUncheckedCreateNestedManyWithoutPesanan_pembelianInput
+    buku_besar?: BukuBesarUncheckedCreateNestedManyWithoutPesanan_pembelianInput
+  }
+
+  export type PesananPembelianCreateOrConnectWithoutJurnalInput = {
+    where: PesananPembelianWhereUniqueInput
+    create: XOR<PesananPembelianCreateWithoutJurnalInput, PesananPembelianUncheckedCreateWithoutJurnalInput>
+  }
+
+  export type SupplierCreateWithoutJurnalInput = {
+    id?: string
+    nama: string
+    telp: number
+    saldo_hutang: number
+    created_at?: Date | string
+    deleted_at?: Date | string | null
+    pesanan_pembelian?: PesananPembelianCreateNestedManyWithoutSupplierInput
+    buku_besar?: BukuBesarCreateNestedManyWithoutHutangInput
+  }
+
+  export type SupplierUncheckedCreateWithoutJurnalInput = {
+    id?: string
+    nama: string
+    telp: number
+    saldo_hutang: number
+    created_at?: Date | string
+    deleted_at?: Date | string | null
+    pesanan_pembelian?: PesananPembelianUncheckedCreateNestedManyWithoutSupplierInput
+    buku_besar?: BukuBesarUncheckedCreateNestedManyWithoutHutangInput
+  }
+
+  export type SupplierCreateOrConnectWithoutJurnalInput = {
+    where: SupplierWhereUniqueInput
+    create: XOR<SupplierCreateWithoutJurnalInput, SupplierUncheckedCreateWithoutJurnalInput>
+  }
+
+  export type AkunUpsertWithoutJurnalInput = {
+    update: XOR<AkunUpdateWithoutJurnalInput, AkunUncheckedUpdateWithoutJurnalInput>
+    create: XOR<AkunCreateWithoutJurnalInput, AkunUncheckedCreateWithoutJurnalInput>
+    where?: AkunWhereInput
+  }
+
+  export type AkunUpdateToOneWithWhereWithoutJurnalInput = {
+    where?: AkunWhereInput
+    data: XOR<AkunUpdateWithoutJurnalInput, AkunUncheckedUpdateWithoutJurnalInput>
+  }
+
+  export type AkunUpdateWithoutJurnalInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    kode?: StringFieldUpdateOperationsInput | string
+    nama?: StringFieldUpdateOperationsInput | string
+    total?: FloatFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pesanan_pembelian?: PesananPembelianUpdateManyWithoutAkunNestedInput
+    buku_besar?: BukuBesarUpdateManyWithoutAkunNestedInput
+  }
+
+  export type AkunUncheckedUpdateWithoutJurnalInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    kode?: StringFieldUpdateOperationsInput | string
+    nama?: StringFieldUpdateOperationsInput | string
+    total?: FloatFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pesanan_pembelian?: PesananPembelianUncheckedUpdateManyWithoutAkunNestedInput
+    buku_besar?: BukuBesarUncheckedUpdateManyWithoutAkunNestedInput
+  }
+
+  export type PesananPembelianUpsertWithoutJurnalInput = {
+    update: XOR<PesananPembelianUpdateWithoutJurnalInput, PesananPembelianUncheckedUpdateWithoutJurnalInput>
+    create: XOR<PesananPembelianCreateWithoutJurnalInput, PesananPembelianUncheckedCreateWithoutJurnalInput>
+    where?: PesananPembelianWhereInput
+  }
+
+  export type PesananPembelianUpdateToOneWithWhereWithoutJurnalInput = {
+    where?: PesananPembelianWhereInput
+    data: XOR<PesananPembelianUpdateWithoutJurnalInput, PesananPembelianUncheckedUpdateWithoutJurnalInput>
+  }
+
+  export type PesananPembelianUpdateWithoutJurnalInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    invoice?: StringFieldUpdateOperationsInput | string
+    nama_pesanan?: StringFieldUpdateOperationsInput | string
+    total?: IntFieldUpdateOperationsInput | number
+    tipe_pembayaran?: EnumTipePembayaranFieldUpdateOperationsInput | $Enums.TipePembayaran
+    nominal_pembayaran?: IntFieldUpdateOperationsInput | number
+    tanggal_jatuh_tempo?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    akun?: AkunUpdateOneRequiredWithoutPesanan_pembelianNestedInput
+    supplier?: SupplierUpdateOneRequiredWithoutPesanan_pembelianNestedInput
+    permintaan_pembelian?: PermintaanPembelianUpdateOneRequiredWithoutPesanan_pembelianNestedInput
+    penerimaan_barang?: PenerimaanBarangUpdateManyWithoutPesanan_pembelianNestedInput
+    pembayaran?: PembayaranUpdateManyWithoutPesanan_pembelianNestedInput
+    buku_besar?: BukuBesarUpdateManyWithoutPesanan_pembelianNestedInput
+  }
+
+  export type PesananPembelianUncheckedUpdateWithoutJurnalInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    id_akun?: StringFieldUpdateOperationsInput | string
+    id_supplier?: StringFieldUpdateOperationsInput | string
+    id_permintaan_pembelian?: StringFieldUpdateOperationsInput | string
+    invoice?: StringFieldUpdateOperationsInput | string
+    nama_pesanan?: StringFieldUpdateOperationsInput | string
+    total?: IntFieldUpdateOperationsInput | number
+    tipe_pembayaran?: EnumTipePembayaranFieldUpdateOperationsInput | $Enums.TipePembayaran
+    nominal_pembayaran?: IntFieldUpdateOperationsInput | number
+    tanggal_jatuh_tempo?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    penerimaan_barang?: PenerimaanBarangUncheckedUpdateManyWithoutPesanan_pembelianNestedInput
+    pembayaran?: PembayaranUncheckedUpdateManyWithoutPesanan_pembelianNestedInput
+    buku_besar?: BukuBesarUncheckedUpdateManyWithoutPesanan_pembelianNestedInput
+  }
+
+  export type SupplierUpsertWithoutJurnalInput = {
+    update: XOR<SupplierUpdateWithoutJurnalInput, SupplierUncheckedUpdateWithoutJurnalInput>
+    create: XOR<SupplierCreateWithoutJurnalInput, SupplierUncheckedCreateWithoutJurnalInput>
+    where?: SupplierWhereInput
+  }
+
+  export type SupplierUpdateToOneWithWhereWithoutJurnalInput = {
+    where?: SupplierWhereInput
+    data: XOR<SupplierUpdateWithoutJurnalInput, SupplierUncheckedUpdateWithoutJurnalInput>
+  }
+
+  export type SupplierUpdateWithoutJurnalInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nama?: StringFieldUpdateOperationsInput | string
+    telp?: IntFieldUpdateOperationsInput | number
+    saldo_hutang?: FloatFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pesanan_pembelian?: PesananPembelianUpdateManyWithoutSupplierNestedInput
+    buku_besar?: BukuBesarUpdateManyWithoutHutangNestedInput
+  }
+
+  export type SupplierUncheckedUpdateWithoutJurnalInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nama?: StringFieldUpdateOperationsInput | string
+    telp?: IntFieldUpdateOperationsInput | number
+    saldo_hutang?: FloatFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pesanan_pembelian?: PesananPembelianUncheckedUpdateManyWithoutSupplierNestedInput
+    buku_besar?: BukuBesarUncheckedUpdateManyWithoutHutangNestedInput
+  }
+
+  export type AkunCreateWithoutBuku_besarInput = {
+    id?: string
+    kode: string
+    nama: string
+    total: number
+    created_at?: Date | string
+    deleted_at?: Date | string | null
+    pesanan_pembelian?: PesananPembelianCreateNestedManyWithoutAkunInput
+    jurnal?: JurnalCreateNestedManyWithoutAkunInput
+  }
+
+  export type AkunUncheckedCreateWithoutBuku_besarInput = {
+    id?: string
+    kode: string
+    nama: string
+    total: number
+    created_at?: Date | string
+    deleted_at?: Date | string | null
+    pesanan_pembelian?: PesananPembelianUncheckedCreateNestedManyWithoutAkunInput
+    jurnal?: JurnalUncheckedCreateNestedManyWithoutAkunInput
+  }
+
+  export type AkunCreateOrConnectWithoutBuku_besarInput = {
+    where: AkunWhereUniqueInput
+    create: XOR<AkunCreateWithoutBuku_besarInput, AkunUncheckedCreateWithoutBuku_besarInput>
+  }
+
+  export type PesananPembelianCreateWithoutBuku_besarInput = {
+    id?: string
+    invoice: string
+    nama_pesanan: string
+    total: number
+    tipe_pembayaran: $Enums.TipePembayaran
+    nominal_pembayaran: number
+    tanggal_jatuh_tempo: Date | string
+    created_at?: Date | string
+    akun: AkunCreateNestedOneWithoutPesanan_pembelianInput
+    supplier: SupplierCreateNestedOneWithoutPesanan_pembelianInput
+    permintaan_pembelian: PermintaanPembelianCreateNestedOneWithoutPesanan_pembelianInput
+    penerimaan_barang?: PenerimaanBarangCreateNestedManyWithoutPesanan_pembelianInput
+    pembayaran?: PembayaranCreateNestedManyWithoutPesanan_pembelianInput
+    jurnal?: JurnalCreateNestedManyWithoutPesanan_pembelianInput
+  }
+
+  export type PesananPembelianUncheckedCreateWithoutBuku_besarInput = {
+    id?: string
+    id_akun: string
+    id_supplier: string
+    id_permintaan_pembelian: string
+    invoice: string
+    nama_pesanan: string
+    total: number
+    tipe_pembayaran: $Enums.TipePembayaran
+    nominal_pembayaran: number
+    tanggal_jatuh_tempo: Date | string
+    created_at?: Date | string
+    penerimaan_barang?: PenerimaanBarangUncheckedCreateNestedManyWithoutPesanan_pembelianInput
+    pembayaran?: PembayaranUncheckedCreateNestedManyWithoutPesanan_pembelianInput
+    jurnal?: JurnalUncheckedCreateNestedManyWithoutPesanan_pembelianInput
+  }
+
+  export type PesananPembelianCreateOrConnectWithoutBuku_besarInput = {
+    where: PesananPembelianWhereUniqueInput
+    create: XOR<PesananPembelianCreateWithoutBuku_besarInput, PesananPembelianUncheckedCreateWithoutBuku_besarInput>
+  }
+
+  export type SupplierCreateWithoutBuku_besarInput = {
+    id?: string
+    nama: string
+    telp: number
+    saldo_hutang: number
+    created_at?: Date | string
+    deleted_at?: Date | string | null
+    pesanan_pembelian?: PesananPembelianCreateNestedManyWithoutSupplierInput
+    jurnal?: JurnalCreateNestedManyWithoutHutangInput
+  }
+
+  export type SupplierUncheckedCreateWithoutBuku_besarInput = {
+    id?: string
+    nama: string
+    telp: number
+    saldo_hutang: number
+    created_at?: Date | string
+    deleted_at?: Date | string | null
+    pesanan_pembelian?: PesananPembelianUncheckedCreateNestedManyWithoutSupplierInput
+    jurnal?: JurnalUncheckedCreateNestedManyWithoutHutangInput
+  }
+
+  export type SupplierCreateOrConnectWithoutBuku_besarInput = {
+    where: SupplierWhereUniqueInput
+    create: XOR<SupplierCreateWithoutBuku_besarInput, SupplierUncheckedCreateWithoutBuku_besarInput>
+  }
+
+  export type AkunUpsertWithoutBuku_besarInput = {
+    update: XOR<AkunUpdateWithoutBuku_besarInput, AkunUncheckedUpdateWithoutBuku_besarInput>
+    create: XOR<AkunCreateWithoutBuku_besarInput, AkunUncheckedCreateWithoutBuku_besarInput>
+    where?: AkunWhereInput
+  }
+
+  export type AkunUpdateToOneWithWhereWithoutBuku_besarInput = {
+    where?: AkunWhereInput
+    data: XOR<AkunUpdateWithoutBuku_besarInput, AkunUncheckedUpdateWithoutBuku_besarInput>
+  }
+
+  export type AkunUpdateWithoutBuku_besarInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    kode?: StringFieldUpdateOperationsInput | string
+    nama?: StringFieldUpdateOperationsInput | string
+    total?: FloatFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pesanan_pembelian?: PesananPembelianUpdateManyWithoutAkunNestedInput
+    jurnal?: JurnalUpdateManyWithoutAkunNestedInput
+  }
+
+  export type AkunUncheckedUpdateWithoutBuku_besarInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    kode?: StringFieldUpdateOperationsInput | string
+    nama?: StringFieldUpdateOperationsInput | string
+    total?: FloatFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pesanan_pembelian?: PesananPembelianUncheckedUpdateManyWithoutAkunNestedInput
+    jurnal?: JurnalUncheckedUpdateManyWithoutAkunNestedInput
+  }
+
+  export type PesananPembelianUpsertWithoutBuku_besarInput = {
+    update: XOR<PesananPembelianUpdateWithoutBuku_besarInput, PesananPembelianUncheckedUpdateWithoutBuku_besarInput>
+    create: XOR<PesananPembelianCreateWithoutBuku_besarInput, PesananPembelianUncheckedCreateWithoutBuku_besarInput>
+    where?: PesananPembelianWhereInput
+  }
+
+  export type PesananPembelianUpdateToOneWithWhereWithoutBuku_besarInput = {
+    where?: PesananPembelianWhereInput
+    data: XOR<PesananPembelianUpdateWithoutBuku_besarInput, PesananPembelianUncheckedUpdateWithoutBuku_besarInput>
+  }
+
+  export type PesananPembelianUpdateWithoutBuku_besarInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    invoice?: StringFieldUpdateOperationsInput | string
+    nama_pesanan?: StringFieldUpdateOperationsInput | string
+    total?: IntFieldUpdateOperationsInput | number
+    tipe_pembayaran?: EnumTipePembayaranFieldUpdateOperationsInput | $Enums.TipePembayaran
+    nominal_pembayaran?: IntFieldUpdateOperationsInput | number
+    tanggal_jatuh_tempo?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    akun?: AkunUpdateOneRequiredWithoutPesanan_pembelianNestedInput
+    supplier?: SupplierUpdateOneRequiredWithoutPesanan_pembelianNestedInput
+    permintaan_pembelian?: PermintaanPembelianUpdateOneRequiredWithoutPesanan_pembelianNestedInput
+    penerimaan_barang?: PenerimaanBarangUpdateManyWithoutPesanan_pembelianNestedInput
+    pembayaran?: PembayaranUpdateManyWithoutPesanan_pembelianNestedInput
+    jurnal?: JurnalUpdateManyWithoutPesanan_pembelianNestedInput
+  }
+
+  export type PesananPembelianUncheckedUpdateWithoutBuku_besarInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    id_akun?: StringFieldUpdateOperationsInput | string
+    id_supplier?: StringFieldUpdateOperationsInput | string
+    id_permintaan_pembelian?: StringFieldUpdateOperationsInput | string
+    invoice?: StringFieldUpdateOperationsInput | string
+    nama_pesanan?: StringFieldUpdateOperationsInput | string
+    total?: IntFieldUpdateOperationsInput | number
+    tipe_pembayaran?: EnumTipePembayaranFieldUpdateOperationsInput | $Enums.TipePembayaran
+    nominal_pembayaran?: IntFieldUpdateOperationsInput | number
+    tanggal_jatuh_tempo?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    penerimaan_barang?: PenerimaanBarangUncheckedUpdateManyWithoutPesanan_pembelianNestedInput
+    pembayaran?: PembayaranUncheckedUpdateManyWithoutPesanan_pembelianNestedInput
+    jurnal?: JurnalUncheckedUpdateManyWithoutPesanan_pembelianNestedInput
+  }
+
+  export type SupplierUpsertWithoutBuku_besarInput = {
+    update: XOR<SupplierUpdateWithoutBuku_besarInput, SupplierUncheckedUpdateWithoutBuku_besarInput>
+    create: XOR<SupplierCreateWithoutBuku_besarInput, SupplierUncheckedCreateWithoutBuku_besarInput>
+    where?: SupplierWhereInput
+  }
+
+  export type SupplierUpdateToOneWithWhereWithoutBuku_besarInput = {
+    where?: SupplierWhereInput
+    data: XOR<SupplierUpdateWithoutBuku_besarInput, SupplierUncheckedUpdateWithoutBuku_besarInput>
+  }
+
+  export type SupplierUpdateWithoutBuku_besarInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nama?: StringFieldUpdateOperationsInput | string
+    telp?: IntFieldUpdateOperationsInput | number
+    saldo_hutang?: FloatFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pesanan_pembelian?: PesananPembelianUpdateManyWithoutSupplierNestedInput
+    jurnal?: JurnalUpdateManyWithoutHutangNestedInput
+  }
+
+  export type SupplierUncheckedUpdateWithoutBuku_besarInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nama?: StringFieldUpdateOperationsInput | string
+    telp?: IntFieldUpdateOperationsInput | number
+    saldo_hutang?: FloatFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pesanan_pembelian?: PesananPembelianUncheckedUpdateManyWithoutSupplierNestedInput
+    jurnal?: JurnalUncheckedUpdateManyWithoutHutangNestedInput
+  }
+
+  export type UserCreateManyRoleInput = {
+    id?: string
+    name: string
+    email: string
+    password: string
+    created_at?: Date | string
+  }
+
+  export type UserUpdateWithoutRoleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserUncheckedUpdateWithoutRoleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserUncheckedUpdateManyWithoutRoleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PesananPembelianCreateManyAkunInput = {
+    id?: string
+    id_supplier: string
+    id_permintaan_pembelian: string
+    invoice: string
+    nama_pesanan: string
+    total: number
+    tipe_pembayaran: $Enums.TipePembayaran
+    nominal_pembayaran: number
+    tanggal_jatuh_tempo: Date | string
+    created_at?: Date | string
+  }
+
+  export type JurnalCreateManyAkunInput = {
+    id?: string
+    id_pesanan_pembelian: string
+    id_hutang: string
+    nama_jurnal_umum: string
+    debet: number
+    kredit: number
+    created_at?: Date | string
+  }
+
+  export type BukuBesarCreateManyAkunInput = {
+    id?: string
+    id_pesanan_pembelian: string
+    id_hutang: string
+    nama_buku_besar: string
+    debet: number
+    kredit: number
+    saldo: number
+    created_at?: Date | string
+  }
+
+  export type PesananPembelianUpdateWithoutAkunInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    invoice?: StringFieldUpdateOperationsInput | string
+    nama_pesanan?: StringFieldUpdateOperationsInput | string
+    total?: IntFieldUpdateOperationsInput | number
+    tipe_pembayaran?: EnumTipePembayaranFieldUpdateOperationsInput | $Enums.TipePembayaran
+    nominal_pembayaran?: IntFieldUpdateOperationsInput | number
+    tanggal_jatuh_tempo?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    supplier?: SupplierUpdateOneRequiredWithoutPesanan_pembelianNestedInput
+    permintaan_pembelian?: PermintaanPembelianUpdateOneRequiredWithoutPesanan_pembelianNestedInput
+    penerimaan_barang?: PenerimaanBarangUpdateManyWithoutPesanan_pembelianNestedInput
+    pembayaran?: PembayaranUpdateManyWithoutPesanan_pembelianNestedInput
+    jurnal?: JurnalUpdateManyWithoutPesanan_pembelianNestedInput
+    buku_besar?: BukuBesarUpdateManyWithoutPesanan_pembelianNestedInput
+  }
+
+  export type PesananPembelianUncheckedUpdateWithoutAkunInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    id_supplier?: StringFieldUpdateOperationsInput | string
+    id_permintaan_pembelian?: StringFieldUpdateOperationsInput | string
+    invoice?: StringFieldUpdateOperationsInput | string
+    nama_pesanan?: StringFieldUpdateOperationsInput | string
+    total?: IntFieldUpdateOperationsInput | number
+    tipe_pembayaran?: EnumTipePembayaranFieldUpdateOperationsInput | $Enums.TipePembayaran
+    nominal_pembayaran?: IntFieldUpdateOperationsInput | number
+    tanggal_jatuh_tempo?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    penerimaan_barang?: PenerimaanBarangUncheckedUpdateManyWithoutPesanan_pembelianNestedInput
+    pembayaran?: PembayaranUncheckedUpdateManyWithoutPesanan_pembelianNestedInput
+    jurnal?: JurnalUncheckedUpdateManyWithoutPesanan_pembelianNestedInput
+    buku_besar?: BukuBesarUncheckedUpdateManyWithoutPesanan_pembelianNestedInput
+  }
+
+  export type PesananPembelianUncheckedUpdateManyWithoutAkunInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    id_supplier?: StringFieldUpdateOperationsInput | string
+    id_permintaan_pembelian?: StringFieldUpdateOperationsInput | string
+    invoice?: StringFieldUpdateOperationsInput | string
+    nama_pesanan?: StringFieldUpdateOperationsInput | string
+    total?: IntFieldUpdateOperationsInput | number
+    tipe_pembayaran?: EnumTipePembayaranFieldUpdateOperationsInput | $Enums.TipePembayaran
+    nominal_pembayaran?: IntFieldUpdateOperationsInput | number
+    tanggal_jatuh_tempo?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type JurnalUpdateWithoutAkunInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nama_jurnal_umum?: StringFieldUpdateOperationsInput | string
+    debet?: FloatFieldUpdateOperationsInput | number
+    kredit?: FloatFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    pesanan_pembelian?: PesananPembelianUpdateOneRequiredWithoutJurnalNestedInput
+    hutang?: SupplierUpdateOneRequiredWithoutJurnalNestedInput
+  }
+
+  export type JurnalUncheckedUpdateWithoutAkunInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    id_pesanan_pembelian?: StringFieldUpdateOperationsInput | string
+    id_hutang?: StringFieldUpdateOperationsInput | string
+    nama_jurnal_umum?: StringFieldUpdateOperationsInput | string
+    debet?: FloatFieldUpdateOperationsInput | number
+    kredit?: FloatFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type JurnalUncheckedUpdateManyWithoutAkunInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    id_pesanan_pembelian?: StringFieldUpdateOperationsInput | string
+    id_hutang?: StringFieldUpdateOperationsInput | string
+    nama_jurnal_umum?: StringFieldUpdateOperationsInput | string
+    debet?: FloatFieldUpdateOperationsInput | number
+    kredit?: FloatFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BukuBesarUpdateWithoutAkunInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nama_buku_besar?: StringFieldUpdateOperationsInput | string
+    debet?: FloatFieldUpdateOperationsInput | number
+    kredit?: FloatFieldUpdateOperationsInput | number
+    saldo?: FloatFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    pesanan_pembelian?: PesananPembelianUpdateOneRequiredWithoutBuku_besarNestedInput
+    hutang?: SupplierUpdateOneRequiredWithoutBuku_besarNestedInput
+  }
+
+  export type BukuBesarUncheckedUpdateWithoutAkunInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    id_pesanan_pembelian?: StringFieldUpdateOperationsInput | string
+    id_hutang?: StringFieldUpdateOperationsInput | string
+    nama_buku_besar?: StringFieldUpdateOperationsInput | string
+    debet?: FloatFieldUpdateOperationsInput | number
+    kredit?: FloatFieldUpdateOperationsInput | number
+    saldo?: FloatFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BukuBesarUncheckedUpdateManyWithoutAkunInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    id_pesanan_pembelian?: StringFieldUpdateOperationsInput | string
+    id_hutang?: StringFieldUpdateOperationsInput | string
+    nama_buku_besar?: StringFieldUpdateOperationsInput | string
+    debet?: FloatFieldUpdateOperationsInput | number
+    kredit?: FloatFieldUpdateOperationsInput | number
+    saldo?: FloatFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PesananPembelianCreateManyPermintaan_pembelianInput = {
+    id?: string
+    id_akun: string
+    id_supplier: string
+    invoice: string
+    nama_pesanan: string
+    total: number
+    tipe_pembayaran: $Enums.TipePembayaran
+    nominal_pembayaran: number
+    tanggal_jatuh_tempo: Date | string
+    created_at?: Date | string
+  }
+
+  export type PesananPembelianUpdateWithoutPermintaan_pembelianInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    invoice?: StringFieldUpdateOperationsInput | string
+    nama_pesanan?: StringFieldUpdateOperationsInput | string
+    total?: IntFieldUpdateOperationsInput | number
+    tipe_pembayaran?: EnumTipePembayaranFieldUpdateOperationsInput | $Enums.TipePembayaran
+    nominal_pembayaran?: IntFieldUpdateOperationsInput | number
+    tanggal_jatuh_tempo?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    akun?: AkunUpdateOneRequiredWithoutPesanan_pembelianNestedInput
+    supplier?: SupplierUpdateOneRequiredWithoutPesanan_pembelianNestedInput
+    penerimaan_barang?: PenerimaanBarangUpdateManyWithoutPesanan_pembelianNestedInput
+    pembayaran?: PembayaranUpdateManyWithoutPesanan_pembelianNestedInput
+    jurnal?: JurnalUpdateManyWithoutPesanan_pembelianNestedInput
+    buku_besar?: BukuBesarUpdateManyWithoutPesanan_pembelianNestedInput
+  }
+
+  export type PesananPembelianUncheckedUpdateWithoutPermintaan_pembelianInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    id_akun?: StringFieldUpdateOperationsInput | string
+    id_supplier?: StringFieldUpdateOperationsInput | string
+    invoice?: StringFieldUpdateOperationsInput | string
+    nama_pesanan?: StringFieldUpdateOperationsInput | string
+    total?: IntFieldUpdateOperationsInput | number
+    tipe_pembayaran?: EnumTipePembayaranFieldUpdateOperationsInput | $Enums.TipePembayaran
+    nominal_pembayaran?: IntFieldUpdateOperationsInput | number
+    tanggal_jatuh_tempo?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    penerimaan_barang?: PenerimaanBarangUncheckedUpdateManyWithoutPesanan_pembelianNestedInput
+    pembayaran?: PembayaranUncheckedUpdateManyWithoutPesanan_pembelianNestedInput
+    jurnal?: JurnalUncheckedUpdateManyWithoutPesanan_pembelianNestedInput
+    buku_besar?: BukuBesarUncheckedUpdateManyWithoutPesanan_pembelianNestedInput
+  }
+
+  export type PesananPembelianUncheckedUpdateManyWithoutPermintaan_pembelianInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    id_akun?: StringFieldUpdateOperationsInput | string
+    id_supplier?: StringFieldUpdateOperationsInput | string
+    invoice?: StringFieldUpdateOperationsInput | string
+    nama_pesanan?: StringFieldUpdateOperationsInput | string
+    total?: IntFieldUpdateOperationsInput | number
+    tipe_pembayaran?: EnumTipePembayaranFieldUpdateOperationsInput | $Enums.TipePembayaran
+    nominal_pembayaran?: IntFieldUpdateOperationsInput | number
+    tanggal_jatuh_tempo?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PesananPembelianCreateManySupplierInput = {
+    id?: string
+    id_akun: string
+    id_permintaan_pembelian: string
+    invoice: string
+    nama_pesanan: string
+    total: number
+    tipe_pembayaran: $Enums.TipePembayaran
+    nominal_pembayaran: number
+    tanggal_jatuh_tempo: Date | string
+    created_at?: Date | string
+  }
+
+  export type JurnalCreateManyHutangInput = {
+    id?: string
+    id_akun: string
+    id_pesanan_pembelian: string
+    nama_jurnal_umum: string
+    debet: number
+    kredit: number
+    created_at?: Date | string
+  }
+
+  export type BukuBesarCreateManyHutangInput = {
+    id?: string
+    id_akun: string
+    id_pesanan_pembelian: string
+    nama_buku_besar: string
+    debet: number
+    kredit: number
+    saldo: number
+    created_at?: Date | string
+  }
+
+  export type PesananPembelianUpdateWithoutSupplierInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    invoice?: StringFieldUpdateOperationsInput | string
+    nama_pesanan?: StringFieldUpdateOperationsInput | string
+    total?: IntFieldUpdateOperationsInput | number
+    tipe_pembayaran?: EnumTipePembayaranFieldUpdateOperationsInput | $Enums.TipePembayaran
+    nominal_pembayaran?: IntFieldUpdateOperationsInput | number
+    tanggal_jatuh_tempo?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    akun?: AkunUpdateOneRequiredWithoutPesanan_pembelianNestedInput
+    permintaan_pembelian?: PermintaanPembelianUpdateOneRequiredWithoutPesanan_pembelianNestedInput
+    penerimaan_barang?: PenerimaanBarangUpdateManyWithoutPesanan_pembelianNestedInput
+    pembayaran?: PembayaranUpdateManyWithoutPesanan_pembelianNestedInput
+    jurnal?: JurnalUpdateManyWithoutPesanan_pembelianNestedInput
+    buku_besar?: BukuBesarUpdateManyWithoutPesanan_pembelianNestedInput
+  }
+
+  export type PesananPembelianUncheckedUpdateWithoutSupplierInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    id_akun?: StringFieldUpdateOperationsInput | string
+    id_permintaan_pembelian?: StringFieldUpdateOperationsInput | string
+    invoice?: StringFieldUpdateOperationsInput | string
+    nama_pesanan?: StringFieldUpdateOperationsInput | string
+    total?: IntFieldUpdateOperationsInput | number
+    tipe_pembayaran?: EnumTipePembayaranFieldUpdateOperationsInput | $Enums.TipePembayaran
+    nominal_pembayaran?: IntFieldUpdateOperationsInput | number
+    tanggal_jatuh_tempo?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    penerimaan_barang?: PenerimaanBarangUncheckedUpdateManyWithoutPesanan_pembelianNestedInput
+    pembayaran?: PembayaranUncheckedUpdateManyWithoutPesanan_pembelianNestedInput
+    jurnal?: JurnalUncheckedUpdateManyWithoutPesanan_pembelianNestedInput
+    buku_besar?: BukuBesarUncheckedUpdateManyWithoutPesanan_pembelianNestedInput
+  }
+
+  export type PesananPembelianUncheckedUpdateManyWithoutSupplierInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    id_akun?: StringFieldUpdateOperationsInput | string
+    id_permintaan_pembelian?: StringFieldUpdateOperationsInput | string
+    invoice?: StringFieldUpdateOperationsInput | string
+    nama_pesanan?: StringFieldUpdateOperationsInput | string
+    total?: IntFieldUpdateOperationsInput | number
+    tipe_pembayaran?: EnumTipePembayaranFieldUpdateOperationsInput | $Enums.TipePembayaran
+    nominal_pembayaran?: IntFieldUpdateOperationsInput | number
+    tanggal_jatuh_tempo?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type JurnalUpdateWithoutHutangInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nama_jurnal_umum?: StringFieldUpdateOperationsInput | string
+    debet?: FloatFieldUpdateOperationsInput | number
+    kredit?: FloatFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    akun?: AkunUpdateOneRequiredWithoutJurnalNestedInput
+    pesanan_pembelian?: PesananPembelianUpdateOneRequiredWithoutJurnalNestedInput
+  }
+
+  export type JurnalUncheckedUpdateWithoutHutangInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    id_akun?: StringFieldUpdateOperationsInput | string
+    id_pesanan_pembelian?: StringFieldUpdateOperationsInput | string
+    nama_jurnal_umum?: StringFieldUpdateOperationsInput | string
+    debet?: FloatFieldUpdateOperationsInput | number
+    kredit?: FloatFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type JurnalUncheckedUpdateManyWithoutHutangInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    id_akun?: StringFieldUpdateOperationsInput | string
+    id_pesanan_pembelian?: StringFieldUpdateOperationsInput | string
+    nama_jurnal_umum?: StringFieldUpdateOperationsInput | string
+    debet?: FloatFieldUpdateOperationsInput | number
+    kredit?: FloatFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BukuBesarUpdateWithoutHutangInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nama_buku_besar?: StringFieldUpdateOperationsInput | string
+    debet?: FloatFieldUpdateOperationsInput | number
+    kredit?: FloatFieldUpdateOperationsInput | number
+    saldo?: FloatFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    akun?: AkunUpdateOneRequiredWithoutBuku_besarNestedInput
+    pesanan_pembelian?: PesananPembelianUpdateOneRequiredWithoutBuku_besarNestedInput
+  }
+
+  export type BukuBesarUncheckedUpdateWithoutHutangInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    id_akun?: StringFieldUpdateOperationsInput | string
+    id_pesanan_pembelian?: StringFieldUpdateOperationsInput | string
+    nama_buku_besar?: StringFieldUpdateOperationsInput | string
+    debet?: FloatFieldUpdateOperationsInput | number
+    kredit?: FloatFieldUpdateOperationsInput | number
+    saldo?: FloatFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BukuBesarUncheckedUpdateManyWithoutHutangInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    id_akun?: StringFieldUpdateOperationsInput | string
+    id_pesanan_pembelian?: StringFieldUpdateOperationsInput | string
+    nama_buku_besar?: StringFieldUpdateOperationsInput | string
+    debet?: FloatFieldUpdateOperationsInput | number
+    kredit?: FloatFieldUpdateOperationsInput | number
+    saldo?: FloatFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PenerimaanBarangCreateManyPesanan_pembelianInput = {
+    id?: string
+    tanggal_penerimaan: Date | string
+    invoice_no: string
+    nama_produk: string
+    kuantitas: number
+    status_pembayaran: $Enums.TipePembayaran
+    created_at?: Date | string
+  }
+
+  export type PembayaranCreateManyPesanan_pembelianInput = {
+    id?: string
+    invoice_pembayaran_hutang: string
+    nama_pembayaran_hutang: string
+    nominal_pembayaran_hutang: number
+    created_at?: Date | string
+  }
+
+  export type JurnalCreateManyPesanan_pembelianInput = {
+    id?: string
+    id_akun: string
+    id_hutang: string
+    nama_jurnal_umum: string
+    debet: number
+    kredit: number
+    created_at?: Date | string
+  }
+
+  export type BukuBesarCreateManyPesanan_pembelianInput = {
+    id?: string
+    id_akun: string
+    id_hutang: string
+    nama_buku_besar: string
+    debet: number
+    kredit: number
+    saldo: number
+    created_at?: Date | string
+  }
+
+  export type PenerimaanBarangUpdateWithoutPesanan_pembelianInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tanggal_penerimaan?: DateTimeFieldUpdateOperationsInput | Date | string
+    invoice_no?: StringFieldUpdateOperationsInput | string
+    nama_produk?: StringFieldUpdateOperationsInput | string
+    kuantitas?: IntFieldUpdateOperationsInput | number
+    status_pembayaran?: EnumTipePembayaranFieldUpdateOperationsInput | $Enums.TipePembayaran
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PenerimaanBarangUncheckedUpdateWithoutPesanan_pembelianInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tanggal_penerimaan?: DateTimeFieldUpdateOperationsInput | Date | string
+    invoice_no?: StringFieldUpdateOperationsInput | string
+    nama_produk?: StringFieldUpdateOperationsInput | string
+    kuantitas?: IntFieldUpdateOperationsInput | number
+    status_pembayaran?: EnumTipePembayaranFieldUpdateOperationsInput | $Enums.TipePembayaran
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PenerimaanBarangUncheckedUpdateManyWithoutPesanan_pembelianInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tanggal_penerimaan?: DateTimeFieldUpdateOperationsInput | Date | string
+    invoice_no?: StringFieldUpdateOperationsInput | string
+    nama_produk?: StringFieldUpdateOperationsInput | string
+    kuantitas?: IntFieldUpdateOperationsInput | number
+    status_pembayaran?: EnumTipePembayaranFieldUpdateOperationsInput | $Enums.TipePembayaran
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PembayaranUpdateWithoutPesanan_pembelianInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    invoice_pembayaran_hutang?: StringFieldUpdateOperationsInput | string
+    nama_pembayaran_hutang?: StringFieldUpdateOperationsInput | string
+    nominal_pembayaran_hutang?: FloatFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PembayaranUncheckedUpdateWithoutPesanan_pembelianInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    invoice_pembayaran_hutang?: StringFieldUpdateOperationsInput | string
+    nama_pembayaran_hutang?: StringFieldUpdateOperationsInput | string
+    nominal_pembayaran_hutang?: FloatFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PembayaranUncheckedUpdateManyWithoutPesanan_pembelianInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    invoice_pembayaran_hutang?: StringFieldUpdateOperationsInput | string
+    nama_pembayaran_hutang?: StringFieldUpdateOperationsInput | string
+    nominal_pembayaran_hutang?: FloatFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type JurnalUpdateWithoutPesanan_pembelianInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nama_jurnal_umum?: StringFieldUpdateOperationsInput | string
+    debet?: FloatFieldUpdateOperationsInput | number
+    kredit?: FloatFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    akun?: AkunUpdateOneRequiredWithoutJurnalNestedInput
+    hutang?: SupplierUpdateOneRequiredWithoutJurnalNestedInput
+  }
+
+  export type JurnalUncheckedUpdateWithoutPesanan_pembelianInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    id_akun?: StringFieldUpdateOperationsInput | string
+    id_hutang?: StringFieldUpdateOperationsInput | string
+    nama_jurnal_umum?: StringFieldUpdateOperationsInput | string
+    debet?: FloatFieldUpdateOperationsInput | number
+    kredit?: FloatFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type JurnalUncheckedUpdateManyWithoutPesanan_pembelianInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    id_akun?: StringFieldUpdateOperationsInput | string
+    id_hutang?: StringFieldUpdateOperationsInput | string
+    nama_jurnal_umum?: StringFieldUpdateOperationsInput | string
+    debet?: FloatFieldUpdateOperationsInput | number
+    kredit?: FloatFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BukuBesarUpdateWithoutPesanan_pembelianInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nama_buku_besar?: StringFieldUpdateOperationsInput | string
+    debet?: FloatFieldUpdateOperationsInput | number
+    kredit?: FloatFieldUpdateOperationsInput | number
+    saldo?: FloatFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    akun?: AkunUpdateOneRequiredWithoutBuku_besarNestedInput
+    hutang?: SupplierUpdateOneRequiredWithoutBuku_besarNestedInput
+  }
+
+  export type BukuBesarUncheckedUpdateWithoutPesanan_pembelianInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    id_akun?: StringFieldUpdateOperationsInput | string
+    id_hutang?: StringFieldUpdateOperationsInput | string
+    nama_buku_besar?: StringFieldUpdateOperationsInput | string
+    debet?: FloatFieldUpdateOperationsInput | number
+    kredit?: FloatFieldUpdateOperationsInput | number
+    saldo?: FloatFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BukuBesarUncheckedUpdateManyWithoutPesanan_pembelianInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    id_akun?: StringFieldUpdateOperationsInput | string
+    id_hutang?: StringFieldUpdateOperationsInput | string
+    nama_buku_besar?: StringFieldUpdateOperationsInput | string
+    debet?: FloatFieldUpdateOperationsInput | number
+    kredit?: FloatFieldUpdateOperationsInput | number
+    saldo?: FloatFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
 
