@@ -6,8 +6,16 @@ import prisma from '@/lib/prisma';
  * @returns {Promise<NextResponse>}
  */
 export async function GET() {
-    //    const data = await prisma.jurnal.findMany({ orderBy: { tanggal: 'desc' } }); 
-    return NextResponse.json(data);
+    try {
+        const data = await prisma.permintaanPembelian.findMany({
+            where: { deleted_at: null },
+            orderBy: { created_at: 'desc' },
+        });
+
+        return NextResponse.json(data);
+    } catch (error) {
+        return NextResponse.json({ error: error.message }, { status: 500 });
+    }
 }
 
 /**
@@ -15,11 +23,18 @@ export async function GET() {
  * @returns {Promise<NextResponse>}
  */
 export async function POST(req) {
-    const { permintaan } = await req.json();
-    const data = await prisma.jurnal.create({
-        data: {
-            ...permintaan,
-        },
-    });
-    return NextResponse.json(data);
+    try {
+        const { nama_produk, harga } = await req.json();
+
+        const data = await prisma.permintaanPembelian.create({
+            data: {
+                nama_produk,
+                harga,
+            },
+        });
+
+        return NextResponse.json(data);
+    } catch (error) {
+        return NextResponse.json({ error: error.message }, { status: 500 });
+    }
 }

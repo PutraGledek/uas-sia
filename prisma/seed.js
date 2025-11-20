@@ -1,17 +1,13 @@
-import { PrismaClient } from '../generated'
-import bcrypt from 'bcrypt'
+import { PrismaClient } from '../generated/index.js'
 
 const prisma = new PrismaClient()
 
 async function main() {
-  const hash = await bcrypt.hash('admin123', 10)
-  await prisma.user.createMany({
+  await prisma.role.createMany({
     data: [
-      { name: 'Owner', email: 'owner@uasia.com', password: hash, role: 'OWNER' },
-      { name: 'Manager', email: 'manager@uasia.com', password: hash, role: 'MANAGER' },
-      { name: 'Operator', email: 'op@uasia.com', password: hash, role: 'OPERATIONAL' }
+      { name: 'Owner' },
+      { name: 'User' }
     ],
-    skipDuplicates: true,
   })
 }
 

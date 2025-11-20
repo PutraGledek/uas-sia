@@ -1,47 +1,55 @@
 import { jwtDecode } from 'jwt-decode';
 import { NextRequest, NextResponse } from 'next/server';
 
-export async function middleware(NextRequest) {
-    const token = NextRequest.cookies.get('t')?.value;
-    const path = NextRequest.nextUrl.pathname;
+export async function middleware(request) {
+    const token = request.cookies.get('token')?.value;
+    const path = request.nextUrl.pathname;
 
-    const authPaths = ['/login', '/register'];
+    const allowPaths = ['/unauthorized'];
+    if (allowPaths.some(p => path.startsWith(p))) {
+        return NextResponse.next();
+    }
 
-    // Jika path adalah halaman auth
+    const authPaths = ['/auth/login', '/auth/register'];
     if (authPaths.some(p => path.startsWith(p))) {
         if (token) {
             try {
-                jwtDecode(token); // valid token
-                return NextResponse.redirect(new URL('/', NextRequest.url));
+                jwtDecode(token);
+                return NextResponse.redirect(new URL('/dashboard', request.url));
             } catch {
-                // token invalid, biarkan user akses halaman auth
                 return NextResponse.next();
             }
         }
         return NextResponse.next();
     }
 
-    // Jika path adalah halaman proteksi
     if (!token) {
-        return NextResponse.redirect(new URL('/', NextRequest.url));
+        return NextResponse.redirect(new URL('/auth/login', request.url));
     }
 
-    if (token) {
-        let decoded;
-        try {
-            decoded = jwtDecode(token);
-        } catch {
-            return NextResponse.redirect(new URL('/', NextRequest.url));
-        }
+    let decoded;
+    try {
+        decoded = jwtDecode(token);
+    } catch {
+        return NextResponse.redirect(new URL('/auth/login', request.url));
+    }
 
-        const role = decoded.role;
+    const role = decoded.role; // expects 'OWNER' | 'MANAGER' | 'OPERATIONAL'
 
-        if (path.startsWith('/owner') && role !== 'Owner') {
-            return NextResponse.redirect(new URL('/', NextRequest.url));
-        }
+    const accessMap = [
+        { prefix: '/dashboard', allowed: ['OWNER', 'OPERATIONAL'] },
+        { prefix: '/permintaan-pembelian', allowed: ['OWNER', 'OPERATIONAL'] },
+        { prefix: '/pembelian', allowed: ['OWNER', 'OPERATIONAL'] },
+        { prefix: '/penerimaan-barang', allowed: ['OWNER', 'OPERATIONAL'] },
+        { prefix: '/faktur', allowed: ['OWNER', 'OPERATIONAL'] },
+        { prefix: '/hutang-usaha', allowed: ['OWNER', 'OPERATIONAL'] },
+        { prefix: '/pembayaran', allowed: ['OWNER', 'OPERATIONAL'] },
+        { prefix: '/laporan', allowed: ['OWNER'] },
+    ];
 
-        if (path.startsWith('/operasional') && role !== 'User') {
-            return NextResponse.redirect(new URL('/', NextRequest.url));
+    for (const entry of accessMap) {
+        if (path.startsWith(entry.prefix) && !entry.allowed.includes(role)) {
+            return NextResponse.redirect(new URL('/unauthorized', request.url));
         }
     }
 
@@ -50,9 +58,15 @@ export async function middleware(NextRequest) {
 
 export const config = {
     matcher: [
-        '/owner/:path*',
-        '/operasional/:path*',
-        '/login',
-        '/register',
+        '/dashboard/:path*',
+        '/permintaan-pembelian/:path*',
+        '/pembelian/:path*',
+        '/penerimaan-barang/:path*',
+        '/faktur/:path*',
+        '/hutang-usaha/:path*',
+        '/pembayaran/:path*',
+        '/laporan/:path*',
+        '/auth/login',
+        '/auth/register',
     ],
 };

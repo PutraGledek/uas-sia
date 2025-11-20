@@ -3102,7 +3102,7 @@ export namespace Prisma {
     name: string
     email: string
     password: string
-    id_role: string
+    id_role: string | null
     created_at: Date
     _count: UserCountAggregateOutputType | null
     _min: UserMinAggregateOutputType | null
@@ -3130,7 +3130,7 @@ export namespace Prisma {
     password?: boolean
     id_role?: boolean
     created_at?: boolean
-    role?: boolean | RoleDefaultArgs<ExtArgs>
+    role?: boolean | User$roleArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
   export type UserSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -3140,7 +3140,7 @@ export namespace Prisma {
     password?: boolean
     id_role?: boolean
     created_at?: boolean
-    role?: boolean | RoleDefaultArgs<ExtArgs>
+    role?: boolean | User$roleArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
   export type UserSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -3150,7 +3150,7 @@ export namespace Prisma {
     password?: boolean
     id_role?: boolean
     created_at?: boolean
-    role?: boolean | RoleDefaultArgs<ExtArgs>
+    role?: boolean | User$roleArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
   export type UserSelectScalar = {
@@ -3164,26 +3164,26 @@ export namespace Prisma {
 
   export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "email" | "password" | "id_role" | "created_at", ExtArgs["result"]["user"]>
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    role?: boolean | RoleDefaultArgs<ExtArgs>
+    role?: boolean | User$roleArgs<ExtArgs>
   }
   export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    role?: boolean | RoleDefaultArgs<ExtArgs>
+    role?: boolean | User$roleArgs<ExtArgs>
   }
   export type UserIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    role?: boolean | RoleDefaultArgs<ExtArgs>
+    role?: boolean | User$roleArgs<ExtArgs>
   }
 
   export type $UserPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "User"
     objects: {
-      role: Prisma.$RolePayload<ExtArgs>
+      role: Prisma.$RolePayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
       name: string
       email: string
       password: string
-      id_role: string
+      id_role: string | null
       created_at: Date
     }, ExtArgs["result"]["user"]>
     composites: {}
@@ -3579,7 +3579,7 @@ export namespace Prisma {
    */
   export interface Prisma__UserClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    role<T extends RoleDefaultArgs<ExtArgs> = {}>(args?: Subset<T, RoleDefaultArgs<ExtArgs>>): Prisma__RoleClient<$Result.GetResult<Prisma.$RolePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    role<T extends User$roleArgs<ExtArgs> = {}>(args?: Subset<T, User$roleArgs<ExtArgs>>): Prisma__RoleClient<$Result.GetResult<Prisma.$RolePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4008,6 +4008,25 @@ export namespace Prisma {
      * Limit how many Users to delete.
      */
     limit?: number
+  }
+
+  /**
+   * User.role
+   */
+  export type User$roleArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Role
+     */
+    select?: RoleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Role
+     */
+    omit?: RoleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RoleInclude<ExtArgs> | null
+    where?: RoleWhereInput
   }
 
   /**
@@ -7690,9 +7709,9 @@ export namespace Prisma {
 
   export type PesananPembelianGroupByOutputType = {
     id: string
-    id_akun: string
-    id_supplier: string
-    id_permintaan_pembelian: string
+    id_akun: string | null
+    id_supplier: string | null
+    id_permintaan_pembelian: string | null
     invoice: string
     nama_pesanan: string
     total: number
@@ -7733,9 +7752,9 @@ export namespace Prisma {
     nominal_pembayaran?: boolean
     tanggal_jatuh_tempo?: boolean
     created_at?: boolean
-    akun?: boolean | AkunDefaultArgs<ExtArgs>
-    supplier?: boolean | SupplierDefaultArgs<ExtArgs>
-    permintaan_pembelian?: boolean | PermintaanPembelianDefaultArgs<ExtArgs>
+    akun?: boolean | PesananPembelian$akunArgs<ExtArgs>
+    supplier?: boolean | PesananPembelian$supplierArgs<ExtArgs>
+    permintaan_pembelian?: boolean | PesananPembelian$permintaan_pembelianArgs<ExtArgs>
     penerimaan_barang?: boolean | PesananPembelian$penerimaan_barangArgs<ExtArgs>
     pembayaran?: boolean | PesananPembelian$pembayaranArgs<ExtArgs>
     jurnal?: boolean | PesananPembelian$jurnalArgs<ExtArgs>
@@ -7755,9 +7774,9 @@ export namespace Prisma {
     nominal_pembayaran?: boolean
     tanggal_jatuh_tempo?: boolean
     created_at?: boolean
-    akun?: boolean | AkunDefaultArgs<ExtArgs>
-    supplier?: boolean | SupplierDefaultArgs<ExtArgs>
-    permintaan_pembelian?: boolean | PermintaanPembelianDefaultArgs<ExtArgs>
+    akun?: boolean | PesananPembelian$akunArgs<ExtArgs>
+    supplier?: boolean | PesananPembelian$supplierArgs<ExtArgs>
+    permintaan_pembelian?: boolean | PesananPembelian$permintaan_pembelianArgs<ExtArgs>
   }, ExtArgs["result"]["pesananPembelian"]>
 
   export type PesananPembelianSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -7772,9 +7791,9 @@ export namespace Prisma {
     nominal_pembayaran?: boolean
     tanggal_jatuh_tempo?: boolean
     created_at?: boolean
-    akun?: boolean | AkunDefaultArgs<ExtArgs>
-    supplier?: boolean | SupplierDefaultArgs<ExtArgs>
-    permintaan_pembelian?: boolean | PermintaanPembelianDefaultArgs<ExtArgs>
+    akun?: boolean | PesananPembelian$akunArgs<ExtArgs>
+    supplier?: boolean | PesananPembelian$supplierArgs<ExtArgs>
+    permintaan_pembelian?: boolean | PesananPembelian$permintaan_pembelianArgs<ExtArgs>
   }, ExtArgs["result"]["pesananPembelian"]>
 
   export type PesananPembelianSelectScalar = {
@@ -7793,9 +7812,9 @@ export namespace Prisma {
 
   export type PesananPembelianOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "id_akun" | "id_supplier" | "id_permintaan_pembelian" | "invoice" | "nama_pesanan" | "total" | "tipe_pembayaran" | "nominal_pembayaran" | "tanggal_jatuh_tempo" | "created_at", ExtArgs["result"]["pesananPembelian"]>
   export type PesananPembelianInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    akun?: boolean | AkunDefaultArgs<ExtArgs>
-    supplier?: boolean | SupplierDefaultArgs<ExtArgs>
-    permintaan_pembelian?: boolean | PermintaanPembelianDefaultArgs<ExtArgs>
+    akun?: boolean | PesananPembelian$akunArgs<ExtArgs>
+    supplier?: boolean | PesananPembelian$supplierArgs<ExtArgs>
+    permintaan_pembelian?: boolean | PesananPembelian$permintaan_pembelianArgs<ExtArgs>
     penerimaan_barang?: boolean | PesananPembelian$penerimaan_barangArgs<ExtArgs>
     pembayaran?: boolean | PesananPembelian$pembayaranArgs<ExtArgs>
     jurnal?: boolean | PesananPembelian$jurnalArgs<ExtArgs>
@@ -7803,22 +7822,22 @@ export namespace Prisma {
     _count?: boolean | PesananPembelianCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type PesananPembelianIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    akun?: boolean | AkunDefaultArgs<ExtArgs>
-    supplier?: boolean | SupplierDefaultArgs<ExtArgs>
-    permintaan_pembelian?: boolean | PermintaanPembelianDefaultArgs<ExtArgs>
+    akun?: boolean | PesananPembelian$akunArgs<ExtArgs>
+    supplier?: boolean | PesananPembelian$supplierArgs<ExtArgs>
+    permintaan_pembelian?: boolean | PesananPembelian$permintaan_pembelianArgs<ExtArgs>
   }
   export type PesananPembelianIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    akun?: boolean | AkunDefaultArgs<ExtArgs>
-    supplier?: boolean | SupplierDefaultArgs<ExtArgs>
-    permintaan_pembelian?: boolean | PermintaanPembelianDefaultArgs<ExtArgs>
+    akun?: boolean | PesananPembelian$akunArgs<ExtArgs>
+    supplier?: boolean | PesananPembelian$supplierArgs<ExtArgs>
+    permintaan_pembelian?: boolean | PesananPembelian$permintaan_pembelianArgs<ExtArgs>
   }
 
   export type $PesananPembelianPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "PesananPembelian"
     objects: {
-      akun: Prisma.$AkunPayload<ExtArgs>
-      supplier: Prisma.$SupplierPayload<ExtArgs>
-      permintaan_pembelian: Prisma.$PermintaanPembelianPayload<ExtArgs>
+      akun: Prisma.$AkunPayload<ExtArgs> | null
+      supplier: Prisma.$SupplierPayload<ExtArgs> | null
+      permintaan_pembelian: Prisma.$PermintaanPembelianPayload<ExtArgs> | null
       penerimaan_barang: Prisma.$PenerimaanBarangPayload<ExtArgs>[]
       pembayaran: Prisma.$PembayaranPayload<ExtArgs>[]
       jurnal: Prisma.$JurnalPayload<ExtArgs>[]
@@ -7826,9 +7845,9 @@ export namespace Prisma {
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
-      id_akun: string
-      id_supplier: string
-      id_permintaan_pembelian: string
+      id_akun: string | null
+      id_supplier: string | null
+      id_permintaan_pembelian: string | null
       invoice: string
       nama_pesanan: string
       total: number
@@ -8230,9 +8249,9 @@ export namespace Prisma {
    */
   export interface Prisma__PesananPembelianClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    akun<T extends AkunDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AkunDefaultArgs<ExtArgs>>): Prisma__AkunClient<$Result.GetResult<Prisma.$AkunPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-    supplier<T extends SupplierDefaultArgs<ExtArgs> = {}>(args?: Subset<T, SupplierDefaultArgs<ExtArgs>>): Prisma__SupplierClient<$Result.GetResult<Prisma.$SupplierPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-    permintaan_pembelian<T extends PermintaanPembelianDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PermintaanPembelianDefaultArgs<ExtArgs>>): Prisma__PermintaanPembelianClient<$Result.GetResult<Prisma.$PermintaanPembelianPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    akun<T extends PesananPembelian$akunArgs<ExtArgs> = {}>(args?: Subset<T, PesananPembelian$akunArgs<ExtArgs>>): Prisma__AkunClient<$Result.GetResult<Prisma.$AkunPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    supplier<T extends PesananPembelian$supplierArgs<ExtArgs> = {}>(args?: Subset<T, PesananPembelian$supplierArgs<ExtArgs>>): Prisma__SupplierClient<$Result.GetResult<Prisma.$SupplierPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    permintaan_pembelian<T extends PesananPembelian$permintaan_pembelianArgs<ExtArgs> = {}>(args?: Subset<T, PesananPembelian$permintaan_pembelianArgs<ExtArgs>>): Prisma__PermintaanPembelianClient<$Result.GetResult<Prisma.$PermintaanPembelianPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     penerimaan_barang<T extends PesananPembelian$penerimaan_barangArgs<ExtArgs> = {}>(args?: Subset<T, PesananPembelian$penerimaan_barangArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PenerimaanBarangPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     pembayaran<T extends PesananPembelian$pembayaranArgs<ExtArgs> = {}>(args?: Subset<T, PesananPembelian$pembayaranArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PembayaranPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     jurnal<T extends PesananPembelian$jurnalArgs<ExtArgs> = {}>(args?: Subset<T, PesananPembelian$jurnalArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$JurnalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -8673,6 +8692,63 @@ export namespace Prisma {
   }
 
   /**
+   * PesananPembelian.akun
+   */
+  export type PesananPembelian$akunArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Akun
+     */
+    select?: AkunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Akun
+     */
+    omit?: AkunOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AkunInclude<ExtArgs> | null
+    where?: AkunWhereInput
+  }
+
+  /**
+   * PesananPembelian.supplier
+   */
+  export type PesananPembelian$supplierArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Supplier
+     */
+    select?: SupplierSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Supplier
+     */
+    omit?: SupplierOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplierInclude<ExtArgs> | null
+    where?: SupplierWhereInput
+  }
+
+  /**
+   * PesananPembelian.permintaan_pembelian
+   */
+  export type PesananPembelian$permintaan_pembelianArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PermintaanPembelian
+     */
+    select?: PermintaanPembelianSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PermintaanPembelian
+     */
+    omit?: PermintaanPembelianOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PermintaanPembelianInclude<ExtArgs> | null
+    where?: PermintaanPembelianWhereInput
+  }
+
+  /**
    * PesananPembelian.penerimaan_barang
    */
   export type PesananPembelian$penerimaan_barangArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -8972,7 +9048,7 @@ export namespace Prisma {
 
   export type PenerimaanBarangGroupByOutputType = {
     id: string
-    id_pesanan_pembelian: string
+    id_pesanan_pembelian: string | null
     tanggal_penerimaan: Date
     invoice_no: string
     nama_produk: string
@@ -9009,7 +9085,7 @@ export namespace Prisma {
     kuantitas?: boolean
     status_pembayaran?: boolean
     created_at?: boolean
-    pesanan_pembelian?: boolean | PesananPembelianDefaultArgs<ExtArgs>
+    pesanan_pembelian?: boolean | PenerimaanBarang$pesanan_pembelianArgs<ExtArgs>
   }, ExtArgs["result"]["penerimaanBarang"]>
 
   export type PenerimaanBarangSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -9021,7 +9097,7 @@ export namespace Prisma {
     kuantitas?: boolean
     status_pembayaran?: boolean
     created_at?: boolean
-    pesanan_pembelian?: boolean | PesananPembelianDefaultArgs<ExtArgs>
+    pesanan_pembelian?: boolean | PenerimaanBarang$pesanan_pembelianArgs<ExtArgs>
   }, ExtArgs["result"]["penerimaanBarang"]>
 
   export type PenerimaanBarangSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -9033,7 +9109,7 @@ export namespace Prisma {
     kuantitas?: boolean
     status_pembayaran?: boolean
     created_at?: boolean
-    pesanan_pembelian?: boolean | PesananPembelianDefaultArgs<ExtArgs>
+    pesanan_pembelian?: boolean | PenerimaanBarang$pesanan_pembelianArgs<ExtArgs>
   }, ExtArgs["result"]["penerimaanBarang"]>
 
   export type PenerimaanBarangSelectScalar = {
@@ -9049,23 +9125,23 @@ export namespace Prisma {
 
   export type PenerimaanBarangOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "id_pesanan_pembelian" | "tanggal_penerimaan" | "invoice_no" | "nama_produk" | "kuantitas" | "status_pembayaran" | "created_at", ExtArgs["result"]["penerimaanBarang"]>
   export type PenerimaanBarangInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    pesanan_pembelian?: boolean | PesananPembelianDefaultArgs<ExtArgs>
+    pesanan_pembelian?: boolean | PenerimaanBarang$pesanan_pembelianArgs<ExtArgs>
   }
   export type PenerimaanBarangIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    pesanan_pembelian?: boolean | PesananPembelianDefaultArgs<ExtArgs>
+    pesanan_pembelian?: boolean | PenerimaanBarang$pesanan_pembelianArgs<ExtArgs>
   }
   export type PenerimaanBarangIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    pesanan_pembelian?: boolean | PesananPembelianDefaultArgs<ExtArgs>
+    pesanan_pembelian?: boolean | PenerimaanBarang$pesanan_pembelianArgs<ExtArgs>
   }
 
   export type $PenerimaanBarangPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "PenerimaanBarang"
     objects: {
-      pesanan_pembelian: Prisma.$PesananPembelianPayload<ExtArgs>
+      pesanan_pembelian: Prisma.$PesananPembelianPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
-      id_pesanan_pembelian: string
+      id_pesanan_pembelian: string | null
       tanggal_penerimaan: Date
       invoice_no: string
       nama_produk: string
@@ -9466,7 +9542,7 @@ export namespace Prisma {
    */
   export interface Prisma__PenerimaanBarangClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    pesanan_pembelian<T extends PesananPembelianDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PesananPembelianDefaultArgs<ExtArgs>>): Prisma__PesananPembelianClient<$Result.GetResult<Prisma.$PesananPembelianPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    pesanan_pembelian<T extends PenerimaanBarang$pesanan_pembelianArgs<ExtArgs> = {}>(args?: Subset<T, PenerimaanBarang$pesanan_pembelianArgs<ExtArgs>>): Prisma__PesananPembelianClient<$Result.GetResult<Prisma.$PesananPembelianPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -9900,6 +9976,25 @@ export namespace Prisma {
   }
 
   /**
+   * PenerimaanBarang.pesanan_pembelian
+   */
+  export type PenerimaanBarang$pesanan_pembelianArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PesananPembelian
+     */
+    select?: PesananPembelianSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PesananPembelian
+     */
+    omit?: PesananPembelianOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PesananPembelianInclude<ExtArgs> | null
+    where?: PesananPembelianWhereInput
+  }
+
+  /**
    * PenerimaanBarang without action
    */
   export type PenerimaanBarangDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -10091,7 +10186,7 @@ export namespace Prisma {
 
   export type PembayaranGroupByOutputType = {
     id: string
-    id_pesanan_pembelian: string
+    id_pesanan_pembelian: string | null
     invoice_pembayaran_hutang: string
     nama_pembayaran_hutang: string
     nominal_pembayaran_hutang: number
@@ -10124,7 +10219,7 @@ export namespace Prisma {
     nama_pembayaran_hutang?: boolean
     nominal_pembayaran_hutang?: boolean
     created_at?: boolean
-    pesanan_pembelian?: boolean | PesananPembelianDefaultArgs<ExtArgs>
+    pesanan_pembelian?: boolean | Pembayaran$pesanan_pembelianArgs<ExtArgs>
   }, ExtArgs["result"]["pembayaran"]>
 
   export type PembayaranSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -10134,7 +10229,7 @@ export namespace Prisma {
     nama_pembayaran_hutang?: boolean
     nominal_pembayaran_hutang?: boolean
     created_at?: boolean
-    pesanan_pembelian?: boolean | PesananPembelianDefaultArgs<ExtArgs>
+    pesanan_pembelian?: boolean | Pembayaran$pesanan_pembelianArgs<ExtArgs>
   }, ExtArgs["result"]["pembayaran"]>
 
   export type PembayaranSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -10144,7 +10239,7 @@ export namespace Prisma {
     nama_pembayaran_hutang?: boolean
     nominal_pembayaran_hutang?: boolean
     created_at?: boolean
-    pesanan_pembelian?: boolean | PesananPembelianDefaultArgs<ExtArgs>
+    pesanan_pembelian?: boolean | Pembayaran$pesanan_pembelianArgs<ExtArgs>
   }, ExtArgs["result"]["pembayaran"]>
 
   export type PembayaranSelectScalar = {
@@ -10158,23 +10253,23 @@ export namespace Prisma {
 
   export type PembayaranOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "id_pesanan_pembelian" | "invoice_pembayaran_hutang" | "nama_pembayaran_hutang" | "nominal_pembayaran_hutang" | "created_at", ExtArgs["result"]["pembayaran"]>
   export type PembayaranInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    pesanan_pembelian?: boolean | PesananPembelianDefaultArgs<ExtArgs>
+    pesanan_pembelian?: boolean | Pembayaran$pesanan_pembelianArgs<ExtArgs>
   }
   export type PembayaranIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    pesanan_pembelian?: boolean | PesananPembelianDefaultArgs<ExtArgs>
+    pesanan_pembelian?: boolean | Pembayaran$pesanan_pembelianArgs<ExtArgs>
   }
   export type PembayaranIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    pesanan_pembelian?: boolean | PesananPembelianDefaultArgs<ExtArgs>
+    pesanan_pembelian?: boolean | Pembayaran$pesanan_pembelianArgs<ExtArgs>
   }
 
   export type $PembayaranPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Pembayaran"
     objects: {
-      pesanan_pembelian: Prisma.$PesananPembelianPayload<ExtArgs>
+      pesanan_pembelian: Prisma.$PesananPembelianPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
-      id_pesanan_pembelian: string
+      id_pesanan_pembelian: string | null
       invoice_pembayaran_hutang: string
       nama_pembayaran_hutang: string
       nominal_pembayaran_hutang: number
@@ -10573,7 +10668,7 @@ export namespace Prisma {
    */
   export interface Prisma__PembayaranClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    pesanan_pembelian<T extends PesananPembelianDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PesananPembelianDefaultArgs<ExtArgs>>): Prisma__PesananPembelianClient<$Result.GetResult<Prisma.$PesananPembelianPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    pesanan_pembelian<T extends Pembayaran$pesanan_pembelianArgs<ExtArgs> = {}>(args?: Subset<T, Pembayaran$pesanan_pembelianArgs<ExtArgs>>): Prisma__PesananPembelianClient<$Result.GetResult<Prisma.$PesananPembelianPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -11005,6 +11100,25 @@ export namespace Prisma {
   }
 
   /**
+   * Pembayaran.pesanan_pembelian
+   */
+  export type Pembayaran$pesanan_pembelianArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PesananPembelian
+     */
+    select?: PesananPembelianSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PesananPembelian
+     */
+    omit?: PesananPembelianOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PesananPembelianInclude<ExtArgs> | null
+    where?: PesananPembelianWhereInput
+  }
+
+  /**
    * Pembayaran without action
    */
   export type PembayaranDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -11049,7 +11163,7 @@ export namespace Prisma {
     id: string | null
     id_akun: string | null
     id_pesanan_pembelian: string | null
-    id_hutang: string | null
+    id_supplier: string | null
     nama_jurnal_umum: string | null
     debet: number | null
     kredit: number | null
@@ -11060,7 +11174,7 @@ export namespace Prisma {
     id: string | null
     id_akun: string | null
     id_pesanan_pembelian: string | null
-    id_hutang: string | null
+    id_supplier: string | null
     nama_jurnal_umum: string | null
     debet: number | null
     kredit: number | null
@@ -11071,7 +11185,7 @@ export namespace Prisma {
     id: number
     id_akun: number
     id_pesanan_pembelian: number
-    id_hutang: number
+    id_supplier: number
     nama_jurnal_umum: number
     debet: number
     kredit: number
@@ -11094,7 +11208,7 @@ export namespace Prisma {
     id?: true
     id_akun?: true
     id_pesanan_pembelian?: true
-    id_hutang?: true
+    id_supplier?: true
     nama_jurnal_umum?: true
     debet?: true
     kredit?: true
@@ -11105,7 +11219,7 @@ export namespace Prisma {
     id?: true
     id_akun?: true
     id_pesanan_pembelian?: true
-    id_hutang?: true
+    id_supplier?: true
     nama_jurnal_umum?: true
     debet?: true
     kredit?: true
@@ -11116,7 +11230,7 @@ export namespace Prisma {
     id?: true
     id_akun?: true
     id_pesanan_pembelian?: true
-    id_hutang?: true
+    id_supplier?: true
     nama_jurnal_umum?: true
     debet?: true
     kredit?: true
@@ -11212,9 +11326,9 @@ export namespace Prisma {
 
   export type JurnalGroupByOutputType = {
     id: string
-    id_akun: string
-    id_pesanan_pembelian: string
-    id_hutang: string
+    id_akun: string | null
+    id_pesanan_pembelian: string | null
+    id_supplier: string | null
     nama_jurnal_umum: string
     debet: number
     kredit: number
@@ -11244,84 +11358,84 @@ export namespace Prisma {
     id?: boolean
     id_akun?: boolean
     id_pesanan_pembelian?: boolean
-    id_hutang?: boolean
+    id_supplier?: boolean
     nama_jurnal_umum?: boolean
     debet?: boolean
     kredit?: boolean
     created_at?: boolean
-    akun?: boolean | AkunDefaultArgs<ExtArgs>
-    pesanan_pembelian?: boolean | PesananPembelianDefaultArgs<ExtArgs>
-    hutang?: boolean | SupplierDefaultArgs<ExtArgs>
+    akun?: boolean | Jurnal$akunArgs<ExtArgs>
+    pesanan_pembelian?: boolean | Jurnal$pesanan_pembelianArgs<ExtArgs>
+    supplier?: boolean | Jurnal$supplierArgs<ExtArgs>
   }, ExtArgs["result"]["jurnal"]>
 
   export type JurnalSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     id_akun?: boolean
     id_pesanan_pembelian?: boolean
-    id_hutang?: boolean
+    id_supplier?: boolean
     nama_jurnal_umum?: boolean
     debet?: boolean
     kredit?: boolean
     created_at?: boolean
-    akun?: boolean | AkunDefaultArgs<ExtArgs>
-    pesanan_pembelian?: boolean | PesananPembelianDefaultArgs<ExtArgs>
-    hutang?: boolean | SupplierDefaultArgs<ExtArgs>
+    akun?: boolean | Jurnal$akunArgs<ExtArgs>
+    pesanan_pembelian?: boolean | Jurnal$pesanan_pembelianArgs<ExtArgs>
+    supplier?: boolean | Jurnal$supplierArgs<ExtArgs>
   }, ExtArgs["result"]["jurnal"]>
 
   export type JurnalSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     id_akun?: boolean
     id_pesanan_pembelian?: boolean
-    id_hutang?: boolean
+    id_supplier?: boolean
     nama_jurnal_umum?: boolean
     debet?: boolean
     kredit?: boolean
     created_at?: boolean
-    akun?: boolean | AkunDefaultArgs<ExtArgs>
-    pesanan_pembelian?: boolean | PesananPembelianDefaultArgs<ExtArgs>
-    hutang?: boolean | SupplierDefaultArgs<ExtArgs>
+    akun?: boolean | Jurnal$akunArgs<ExtArgs>
+    pesanan_pembelian?: boolean | Jurnal$pesanan_pembelianArgs<ExtArgs>
+    supplier?: boolean | Jurnal$supplierArgs<ExtArgs>
   }, ExtArgs["result"]["jurnal"]>
 
   export type JurnalSelectScalar = {
     id?: boolean
     id_akun?: boolean
     id_pesanan_pembelian?: boolean
-    id_hutang?: boolean
+    id_supplier?: boolean
     nama_jurnal_umum?: boolean
     debet?: boolean
     kredit?: boolean
     created_at?: boolean
   }
 
-  export type JurnalOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "id_akun" | "id_pesanan_pembelian" | "id_hutang" | "nama_jurnal_umum" | "debet" | "kredit" | "created_at", ExtArgs["result"]["jurnal"]>
+  export type JurnalOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "id_akun" | "id_pesanan_pembelian" | "id_supplier" | "nama_jurnal_umum" | "debet" | "kredit" | "created_at", ExtArgs["result"]["jurnal"]>
   export type JurnalInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    akun?: boolean | AkunDefaultArgs<ExtArgs>
-    pesanan_pembelian?: boolean | PesananPembelianDefaultArgs<ExtArgs>
-    hutang?: boolean | SupplierDefaultArgs<ExtArgs>
+    akun?: boolean | Jurnal$akunArgs<ExtArgs>
+    pesanan_pembelian?: boolean | Jurnal$pesanan_pembelianArgs<ExtArgs>
+    supplier?: boolean | Jurnal$supplierArgs<ExtArgs>
   }
   export type JurnalIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    akun?: boolean | AkunDefaultArgs<ExtArgs>
-    pesanan_pembelian?: boolean | PesananPembelianDefaultArgs<ExtArgs>
-    hutang?: boolean | SupplierDefaultArgs<ExtArgs>
+    akun?: boolean | Jurnal$akunArgs<ExtArgs>
+    pesanan_pembelian?: boolean | Jurnal$pesanan_pembelianArgs<ExtArgs>
+    supplier?: boolean | Jurnal$supplierArgs<ExtArgs>
   }
   export type JurnalIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    akun?: boolean | AkunDefaultArgs<ExtArgs>
-    pesanan_pembelian?: boolean | PesananPembelianDefaultArgs<ExtArgs>
-    hutang?: boolean | SupplierDefaultArgs<ExtArgs>
+    akun?: boolean | Jurnal$akunArgs<ExtArgs>
+    pesanan_pembelian?: boolean | Jurnal$pesanan_pembelianArgs<ExtArgs>
+    supplier?: boolean | Jurnal$supplierArgs<ExtArgs>
   }
 
   export type $JurnalPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Jurnal"
     objects: {
-      akun: Prisma.$AkunPayload<ExtArgs>
-      pesanan_pembelian: Prisma.$PesananPembelianPayload<ExtArgs>
-      hutang: Prisma.$SupplierPayload<ExtArgs>
+      akun: Prisma.$AkunPayload<ExtArgs> | null
+      pesanan_pembelian: Prisma.$PesananPembelianPayload<ExtArgs> | null
+      supplier: Prisma.$SupplierPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
-      id_akun: string
-      id_pesanan_pembelian: string
-      id_hutang: string
+      id_akun: string | null
+      id_pesanan_pembelian: string | null
+      id_supplier: string | null
       nama_jurnal_umum: string
       debet: number
       kredit: number
@@ -11720,9 +11834,9 @@ export namespace Prisma {
    */
   export interface Prisma__JurnalClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    akun<T extends AkunDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AkunDefaultArgs<ExtArgs>>): Prisma__AkunClient<$Result.GetResult<Prisma.$AkunPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-    pesanan_pembelian<T extends PesananPembelianDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PesananPembelianDefaultArgs<ExtArgs>>): Prisma__PesananPembelianClient<$Result.GetResult<Prisma.$PesananPembelianPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-    hutang<T extends SupplierDefaultArgs<ExtArgs> = {}>(args?: Subset<T, SupplierDefaultArgs<ExtArgs>>): Prisma__SupplierClient<$Result.GetResult<Prisma.$SupplierPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    akun<T extends Jurnal$akunArgs<ExtArgs> = {}>(args?: Subset<T, Jurnal$akunArgs<ExtArgs>>): Prisma__AkunClient<$Result.GetResult<Prisma.$AkunPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    pesanan_pembelian<T extends Jurnal$pesanan_pembelianArgs<ExtArgs> = {}>(args?: Subset<T, Jurnal$pesanan_pembelianArgs<ExtArgs>>): Prisma__PesananPembelianClient<$Result.GetResult<Prisma.$PesananPembelianPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    supplier<T extends Jurnal$supplierArgs<ExtArgs> = {}>(args?: Subset<T, Jurnal$supplierArgs<ExtArgs>>): Prisma__SupplierClient<$Result.GetResult<Prisma.$SupplierPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -11755,7 +11869,7 @@ export namespace Prisma {
     readonly id: FieldRef<"Jurnal", 'String'>
     readonly id_akun: FieldRef<"Jurnal", 'String'>
     readonly id_pesanan_pembelian: FieldRef<"Jurnal", 'String'>
-    readonly id_hutang: FieldRef<"Jurnal", 'String'>
+    readonly id_supplier: FieldRef<"Jurnal", 'String'>
     readonly nama_jurnal_umum: FieldRef<"Jurnal", 'String'>
     readonly debet: FieldRef<"Jurnal", 'Float'>
     readonly kredit: FieldRef<"Jurnal", 'Float'>
@@ -12156,6 +12270,63 @@ export namespace Prisma {
   }
 
   /**
+   * Jurnal.akun
+   */
+  export type Jurnal$akunArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Akun
+     */
+    select?: AkunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Akun
+     */
+    omit?: AkunOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AkunInclude<ExtArgs> | null
+    where?: AkunWhereInput
+  }
+
+  /**
+   * Jurnal.pesanan_pembelian
+   */
+  export type Jurnal$pesanan_pembelianArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PesananPembelian
+     */
+    select?: PesananPembelianSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PesananPembelian
+     */
+    omit?: PesananPembelianOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PesananPembelianInclude<ExtArgs> | null
+    where?: PesananPembelianWhereInput
+  }
+
+  /**
+   * Jurnal.supplier
+   */
+  export type Jurnal$supplierArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Supplier
+     */
+    select?: SupplierSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Supplier
+     */
+    omit?: SupplierOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplierInclude<ExtArgs> | null
+    where?: SupplierWhereInput
+  }
+
+  /**
    * Jurnal without action
    */
   export type JurnalDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -12202,7 +12373,7 @@ export namespace Prisma {
     id: string | null
     id_akun: string | null
     id_pesanan_pembelian: string | null
-    id_hutang: string | null
+    id_supplier: string | null
     nama_buku_besar: string | null
     debet: number | null
     kredit: number | null
@@ -12214,7 +12385,7 @@ export namespace Prisma {
     id: string | null
     id_akun: string | null
     id_pesanan_pembelian: string | null
-    id_hutang: string | null
+    id_supplier: string | null
     nama_buku_besar: string | null
     debet: number | null
     kredit: number | null
@@ -12226,7 +12397,7 @@ export namespace Prisma {
     id: number
     id_akun: number
     id_pesanan_pembelian: number
-    id_hutang: number
+    id_supplier: number
     nama_buku_besar: number
     debet: number
     kredit: number
@@ -12252,7 +12423,7 @@ export namespace Prisma {
     id?: true
     id_akun?: true
     id_pesanan_pembelian?: true
-    id_hutang?: true
+    id_supplier?: true
     nama_buku_besar?: true
     debet?: true
     kredit?: true
@@ -12264,7 +12435,7 @@ export namespace Prisma {
     id?: true
     id_akun?: true
     id_pesanan_pembelian?: true
-    id_hutang?: true
+    id_supplier?: true
     nama_buku_besar?: true
     debet?: true
     kredit?: true
@@ -12276,7 +12447,7 @@ export namespace Prisma {
     id?: true
     id_akun?: true
     id_pesanan_pembelian?: true
-    id_hutang?: true
+    id_supplier?: true
     nama_buku_besar?: true
     debet?: true
     kredit?: true
@@ -12373,9 +12544,9 @@ export namespace Prisma {
 
   export type BukuBesarGroupByOutputType = {
     id: string
-    id_akun: string
-    id_pesanan_pembelian: string
-    id_hutang: string
+    id_akun: string | null
+    id_pesanan_pembelian: string | null
+    id_supplier: string | null
     nama_buku_besar: string
     debet: number
     kredit: number
@@ -12406,52 +12577,52 @@ export namespace Prisma {
     id?: boolean
     id_akun?: boolean
     id_pesanan_pembelian?: boolean
-    id_hutang?: boolean
+    id_supplier?: boolean
     nama_buku_besar?: boolean
     debet?: boolean
     kredit?: boolean
     saldo?: boolean
     created_at?: boolean
-    akun?: boolean | AkunDefaultArgs<ExtArgs>
-    pesanan_pembelian?: boolean | PesananPembelianDefaultArgs<ExtArgs>
-    hutang?: boolean | SupplierDefaultArgs<ExtArgs>
+    akun?: boolean | BukuBesar$akunArgs<ExtArgs>
+    pesanan_pembelian?: boolean | BukuBesar$pesanan_pembelianArgs<ExtArgs>
+    supplier?: boolean | BukuBesar$supplierArgs<ExtArgs>
   }, ExtArgs["result"]["bukuBesar"]>
 
   export type BukuBesarSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     id_akun?: boolean
     id_pesanan_pembelian?: boolean
-    id_hutang?: boolean
+    id_supplier?: boolean
     nama_buku_besar?: boolean
     debet?: boolean
     kredit?: boolean
     saldo?: boolean
     created_at?: boolean
-    akun?: boolean | AkunDefaultArgs<ExtArgs>
-    pesanan_pembelian?: boolean | PesananPembelianDefaultArgs<ExtArgs>
-    hutang?: boolean | SupplierDefaultArgs<ExtArgs>
+    akun?: boolean | BukuBesar$akunArgs<ExtArgs>
+    pesanan_pembelian?: boolean | BukuBesar$pesanan_pembelianArgs<ExtArgs>
+    supplier?: boolean | BukuBesar$supplierArgs<ExtArgs>
   }, ExtArgs["result"]["bukuBesar"]>
 
   export type BukuBesarSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     id_akun?: boolean
     id_pesanan_pembelian?: boolean
-    id_hutang?: boolean
+    id_supplier?: boolean
     nama_buku_besar?: boolean
     debet?: boolean
     kredit?: boolean
     saldo?: boolean
     created_at?: boolean
-    akun?: boolean | AkunDefaultArgs<ExtArgs>
-    pesanan_pembelian?: boolean | PesananPembelianDefaultArgs<ExtArgs>
-    hutang?: boolean | SupplierDefaultArgs<ExtArgs>
+    akun?: boolean | BukuBesar$akunArgs<ExtArgs>
+    pesanan_pembelian?: boolean | BukuBesar$pesanan_pembelianArgs<ExtArgs>
+    supplier?: boolean | BukuBesar$supplierArgs<ExtArgs>
   }, ExtArgs["result"]["bukuBesar"]>
 
   export type BukuBesarSelectScalar = {
     id?: boolean
     id_akun?: boolean
     id_pesanan_pembelian?: boolean
-    id_hutang?: boolean
+    id_supplier?: boolean
     nama_buku_besar?: boolean
     debet?: boolean
     kredit?: boolean
@@ -12459,35 +12630,35 @@ export namespace Prisma {
     created_at?: boolean
   }
 
-  export type BukuBesarOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "id_akun" | "id_pesanan_pembelian" | "id_hutang" | "nama_buku_besar" | "debet" | "kredit" | "saldo" | "created_at", ExtArgs["result"]["bukuBesar"]>
+  export type BukuBesarOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "id_akun" | "id_pesanan_pembelian" | "id_supplier" | "nama_buku_besar" | "debet" | "kredit" | "saldo" | "created_at", ExtArgs["result"]["bukuBesar"]>
   export type BukuBesarInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    akun?: boolean | AkunDefaultArgs<ExtArgs>
-    pesanan_pembelian?: boolean | PesananPembelianDefaultArgs<ExtArgs>
-    hutang?: boolean | SupplierDefaultArgs<ExtArgs>
+    akun?: boolean | BukuBesar$akunArgs<ExtArgs>
+    pesanan_pembelian?: boolean | BukuBesar$pesanan_pembelianArgs<ExtArgs>
+    supplier?: boolean | BukuBesar$supplierArgs<ExtArgs>
   }
   export type BukuBesarIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    akun?: boolean | AkunDefaultArgs<ExtArgs>
-    pesanan_pembelian?: boolean | PesananPembelianDefaultArgs<ExtArgs>
-    hutang?: boolean | SupplierDefaultArgs<ExtArgs>
+    akun?: boolean | BukuBesar$akunArgs<ExtArgs>
+    pesanan_pembelian?: boolean | BukuBesar$pesanan_pembelianArgs<ExtArgs>
+    supplier?: boolean | BukuBesar$supplierArgs<ExtArgs>
   }
   export type BukuBesarIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    akun?: boolean | AkunDefaultArgs<ExtArgs>
-    pesanan_pembelian?: boolean | PesananPembelianDefaultArgs<ExtArgs>
-    hutang?: boolean | SupplierDefaultArgs<ExtArgs>
+    akun?: boolean | BukuBesar$akunArgs<ExtArgs>
+    pesanan_pembelian?: boolean | BukuBesar$pesanan_pembelianArgs<ExtArgs>
+    supplier?: boolean | BukuBesar$supplierArgs<ExtArgs>
   }
 
   export type $BukuBesarPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "BukuBesar"
     objects: {
-      akun: Prisma.$AkunPayload<ExtArgs>
-      pesanan_pembelian: Prisma.$PesananPembelianPayload<ExtArgs>
-      hutang: Prisma.$SupplierPayload<ExtArgs>
+      akun: Prisma.$AkunPayload<ExtArgs> | null
+      pesanan_pembelian: Prisma.$PesananPembelianPayload<ExtArgs> | null
+      supplier: Prisma.$SupplierPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
-      id_akun: string
-      id_pesanan_pembelian: string
-      id_hutang: string
+      id_akun: string | null
+      id_pesanan_pembelian: string | null
+      id_supplier: string | null
       nama_buku_besar: string
       debet: number
       kredit: number
@@ -12887,9 +13058,9 @@ export namespace Prisma {
    */
   export interface Prisma__BukuBesarClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    akun<T extends AkunDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AkunDefaultArgs<ExtArgs>>): Prisma__AkunClient<$Result.GetResult<Prisma.$AkunPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-    pesanan_pembelian<T extends PesananPembelianDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PesananPembelianDefaultArgs<ExtArgs>>): Prisma__PesananPembelianClient<$Result.GetResult<Prisma.$PesananPembelianPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-    hutang<T extends SupplierDefaultArgs<ExtArgs> = {}>(args?: Subset<T, SupplierDefaultArgs<ExtArgs>>): Prisma__SupplierClient<$Result.GetResult<Prisma.$SupplierPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    akun<T extends BukuBesar$akunArgs<ExtArgs> = {}>(args?: Subset<T, BukuBesar$akunArgs<ExtArgs>>): Prisma__AkunClient<$Result.GetResult<Prisma.$AkunPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    pesanan_pembelian<T extends BukuBesar$pesanan_pembelianArgs<ExtArgs> = {}>(args?: Subset<T, BukuBesar$pesanan_pembelianArgs<ExtArgs>>): Prisma__PesananPembelianClient<$Result.GetResult<Prisma.$PesananPembelianPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    supplier<T extends BukuBesar$supplierArgs<ExtArgs> = {}>(args?: Subset<T, BukuBesar$supplierArgs<ExtArgs>>): Prisma__SupplierClient<$Result.GetResult<Prisma.$SupplierPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -12922,7 +13093,7 @@ export namespace Prisma {
     readonly id: FieldRef<"BukuBesar", 'String'>
     readonly id_akun: FieldRef<"BukuBesar", 'String'>
     readonly id_pesanan_pembelian: FieldRef<"BukuBesar", 'String'>
-    readonly id_hutang: FieldRef<"BukuBesar", 'String'>
+    readonly id_supplier: FieldRef<"BukuBesar", 'String'>
     readonly nama_buku_besar: FieldRef<"BukuBesar", 'String'>
     readonly debet: FieldRef<"BukuBesar", 'Float'>
     readonly kredit: FieldRef<"BukuBesar", 'Float'>
@@ -13324,6 +13495,63 @@ export namespace Prisma {
   }
 
   /**
+   * BukuBesar.akun
+   */
+  export type BukuBesar$akunArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Akun
+     */
+    select?: AkunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Akun
+     */
+    omit?: AkunOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AkunInclude<ExtArgs> | null
+    where?: AkunWhereInput
+  }
+
+  /**
+   * BukuBesar.pesanan_pembelian
+   */
+  export type BukuBesar$pesanan_pembelianArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PesananPembelian
+     */
+    select?: PesananPembelianSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PesananPembelian
+     */
+    omit?: PesananPembelianOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PesananPembelianInclude<ExtArgs> | null
+    where?: PesananPembelianWhereInput
+  }
+
+  /**
+   * BukuBesar.supplier
+   */
+  export type BukuBesar$supplierArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Supplier
+     */
+    select?: SupplierSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Supplier
+     */
+    omit?: SupplierOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplierInclude<ExtArgs> | null
+    where?: SupplierWhereInput
+  }
+
+  /**
    * BukuBesar without action
    */
   export type BukuBesarDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -13459,7 +13687,7 @@ export namespace Prisma {
     id: 'id',
     id_akun: 'id_akun',
     id_pesanan_pembelian: 'id_pesanan_pembelian',
-    id_hutang: 'id_hutang',
+    id_supplier: 'id_supplier',
     nama_jurnal_umum: 'nama_jurnal_umum',
     debet: 'debet',
     kredit: 'kredit',
@@ -13473,7 +13701,7 @@ export namespace Prisma {
     id: 'id',
     id_akun: 'id_akun',
     id_pesanan_pembelian: 'id_pesanan_pembelian',
-    id_hutang: 'id_hutang',
+    id_supplier: 'id_supplier',
     nama_buku_besar: 'nama_buku_besar',
     debet: 'debet',
     kredit: 'kredit',
@@ -13605,13 +13833,13 @@ export namespace Prisma {
 
   export type RoleWhereUniqueInput = Prisma.AtLeast<{
     id?: string
+    name?: string
     AND?: RoleWhereInput | RoleWhereInput[]
     OR?: RoleWhereInput[]
     NOT?: RoleWhereInput | RoleWhereInput[]
-    name?: StringFilter<"Role"> | string
     created_at?: DateTimeFilter<"Role"> | Date | string
     users?: UserListRelationFilter
-  }, "id">
+  }, "id" | "name">
 
   export type RoleOrderByWithAggregationInput = {
     id?: SortOrder
@@ -13639,9 +13867,9 @@ export namespace Prisma {
     name?: StringFilter<"User"> | string
     email?: StringFilter<"User"> | string
     password?: StringFilter<"User"> | string
-    id_role?: StringFilter<"User"> | string
+    id_role?: StringNullableFilter<"User"> | string | null
     created_at?: DateTimeFilter<"User"> | Date | string
-    role?: XOR<RoleScalarRelationFilter, RoleWhereInput>
+    role?: XOR<RoleNullableScalarRelationFilter, RoleWhereInput> | null
   }
 
   export type UserOrderByWithRelationInput = {
@@ -13649,7 +13877,7 @@ export namespace Prisma {
     name?: SortOrder
     email?: SortOrder
     password?: SortOrder
-    id_role?: SortOrder
+    id_role?: SortOrderInput | SortOrder
     created_at?: SortOrder
     role?: RoleOrderByWithRelationInput
   }
@@ -13662,9 +13890,9 @@ export namespace Prisma {
     NOT?: UserWhereInput | UserWhereInput[]
     name?: StringFilter<"User"> | string
     password?: StringFilter<"User"> | string
-    id_role?: StringFilter<"User"> | string
+    id_role?: StringNullableFilter<"User"> | string | null
     created_at?: DateTimeFilter<"User"> | Date | string
-    role?: XOR<RoleScalarRelationFilter, RoleWhereInput>
+    role?: XOR<RoleNullableScalarRelationFilter, RoleWhereInput> | null
   }, "id" | "email">
 
   export type UserOrderByWithAggregationInput = {
@@ -13672,7 +13900,7 @@ export namespace Prisma {
     name?: SortOrder
     email?: SortOrder
     password?: SortOrder
-    id_role?: SortOrder
+    id_role?: SortOrderInput | SortOrder
     created_at?: SortOrder
     _count?: UserCountOrderByAggregateInput
     _max?: UserMaxOrderByAggregateInput
@@ -13687,7 +13915,7 @@ export namespace Prisma {
     name?: StringWithAggregatesFilter<"User"> | string
     email?: StringWithAggregatesFilter<"User"> | string
     password?: StringWithAggregatesFilter<"User"> | string
-    id_role?: StringWithAggregatesFilter<"User"> | string
+    id_role?: StringNullableWithAggregatesFilter<"User"> | string | null
     created_at?: DateTimeWithAggregatesFilter<"User"> | Date | string
   }
 
@@ -13889,9 +14117,9 @@ export namespace Prisma {
     OR?: PesananPembelianWhereInput[]
     NOT?: PesananPembelianWhereInput | PesananPembelianWhereInput[]
     id?: StringFilter<"PesananPembelian"> | string
-    id_akun?: StringFilter<"PesananPembelian"> | string
-    id_supplier?: StringFilter<"PesananPembelian"> | string
-    id_permintaan_pembelian?: StringFilter<"PesananPembelian"> | string
+    id_akun?: StringNullableFilter<"PesananPembelian"> | string | null
+    id_supplier?: StringNullableFilter<"PesananPembelian"> | string | null
+    id_permintaan_pembelian?: StringNullableFilter<"PesananPembelian"> | string | null
     invoice?: StringFilter<"PesananPembelian"> | string
     nama_pesanan?: StringFilter<"PesananPembelian"> | string
     total?: IntFilter<"PesananPembelian"> | number
@@ -13899,9 +14127,9 @@ export namespace Prisma {
     nominal_pembayaran?: IntFilter<"PesananPembelian"> | number
     tanggal_jatuh_tempo?: DateTimeFilter<"PesananPembelian"> | Date | string
     created_at?: DateTimeFilter<"PesananPembelian"> | Date | string
-    akun?: XOR<AkunScalarRelationFilter, AkunWhereInput>
-    supplier?: XOR<SupplierScalarRelationFilter, SupplierWhereInput>
-    permintaan_pembelian?: XOR<PermintaanPembelianScalarRelationFilter, PermintaanPembelianWhereInput>
+    akun?: XOR<AkunNullableScalarRelationFilter, AkunWhereInput> | null
+    supplier?: XOR<SupplierNullableScalarRelationFilter, SupplierWhereInput> | null
+    permintaan_pembelian?: XOR<PermintaanPembelianNullableScalarRelationFilter, PermintaanPembelianWhereInput> | null
     penerimaan_barang?: PenerimaanBarangListRelationFilter
     pembayaran?: PembayaranListRelationFilter
     jurnal?: JurnalListRelationFilter
@@ -13910,9 +14138,9 @@ export namespace Prisma {
 
   export type PesananPembelianOrderByWithRelationInput = {
     id?: SortOrder
-    id_akun?: SortOrder
-    id_supplier?: SortOrder
-    id_permintaan_pembelian?: SortOrder
+    id_akun?: SortOrderInput | SortOrder
+    id_supplier?: SortOrderInput | SortOrder
+    id_permintaan_pembelian?: SortOrderInput | SortOrder
     invoice?: SortOrder
     nama_pesanan?: SortOrder
     total?: SortOrder
@@ -13934,9 +14162,9 @@ export namespace Prisma {
     AND?: PesananPembelianWhereInput | PesananPembelianWhereInput[]
     OR?: PesananPembelianWhereInput[]
     NOT?: PesananPembelianWhereInput | PesananPembelianWhereInput[]
-    id_akun?: StringFilter<"PesananPembelian"> | string
-    id_supplier?: StringFilter<"PesananPembelian"> | string
-    id_permintaan_pembelian?: StringFilter<"PesananPembelian"> | string
+    id_akun?: StringNullableFilter<"PesananPembelian"> | string | null
+    id_supplier?: StringNullableFilter<"PesananPembelian"> | string | null
+    id_permintaan_pembelian?: StringNullableFilter<"PesananPembelian"> | string | null
     invoice?: StringFilter<"PesananPembelian"> | string
     nama_pesanan?: StringFilter<"PesananPembelian"> | string
     total?: IntFilter<"PesananPembelian"> | number
@@ -13944,9 +14172,9 @@ export namespace Prisma {
     nominal_pembayaran?: IntFilter<"PesananPembelian"> | number
     tanggal_jatuh_tempo?: DateTimeFilter<"PesananPembelian"> | Date | string
     created_at?: DateTimeFilter<"PesananPembelian"> | Date | string
-    akun?: XOR<AkunScalarRelationFilter, AkunWhereInput>
-    supplier?: XOR<SupplierScalarRelationFilter, SupplierWhereInput>
-    permintaan_pembelian?: XOR<PermintaanPembelianScalarRelationFilter, PermintaanPembelianWhereInput>
+    akun?: XOR<AkunNullableScalarRelationFilter, AkunWhereInput> | null
+    supplier?: XOR<SupplierNullableScalarRelationFilter, SupplierWhereInput> | null
+    permintaan_pembelian?: XOR<PermintaanPembelianNullableScalarRelationFilter, PermintaanPembelianWhereInput> | null
     penerimaan_barang?: PenerimaanBarangListRelationFilter
     pembayaran?: PembayaranListRelationFilter
     jurnal?: JurnalListRelationFilter
@@ -13955,9 +14183,9 @@ export namespace Prisma {
 
   export type PesananPembelianOrderByWithAggregationInput = {
     id?: SortOrder
-    id_akun?: SortOrder
-    id_supplier?: SortOrder
-    id_permintaan_pembelian?: SortOrder
+    id_akun?: SortOrderInput | SortOrder
+    id_supplier?: SortOrderInput | SortOrder
+    id_permintaan_pembelian?: SortOrderInput | SortOrder
     invoice?: SortOrder
     nama_pesanan?: SortOrder
     total?: SortOrder
@@ -13977,9 +14205,9 @@ export namespace Prisma {
     OR?: PesananPembelianScalarWhereWithAggregatesInput[]
     NOT?: PesananPembelianScalarWhereWithAggregatesInput | PesananPembelianScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"PesananPembelian"> | string
-    id_akun?: StringWithAggregatesFilter<"PesananPembelian"> | string
-    id_supplier?: StringWithAggregatesFilter<"PesananPembelian"> | string
-    id_permintaan_pembelian?: StringWithAggregatesFilter<"PesananPembelian"> | string
+    id_akun?: StringNullableWithAggregatesFilter<"PesananPembelian"> | string | null
+    id_supplier?: StringNullableWithAggregatesFilter<"PesananPembelian"> | string | null
+    id_permintaan_pembelian?: StringNullableWithAggregatesFilter<"PesananPembelian"> | string | null
     invoice?: StringWithAggregatesFilter<"PesananPembelian"> | string
     nama_pesanan?: StringWithAggregatesFilter<"PesananPembelian"> | string
     total?: IntWithAggregatesFilter<"PesananPembelian"> | number
@@ -13994,19 +14222,19 @@ export namespace Prisma {
     OR?: PenerimaanBarangWhereInput[]
     NOT?: PenerimaanBarangWhereInput | PenerimaanBarangWhereInput[]
     id?: StringFilter<"PenerimaanBarang"> | string
-    id_pesanan_pembelian?: StringFilter<"PenerimaanBarang"> | string
+    id_pesanan_pembelian?: StringNullableFilter<"PenerimaanBarang"> | string | null
     tanggal_penerimaan?: DateTimeFilter<"PenerimaanBarang"> | Date | string
     invoice_no?: StringFilter<"PenerimaanBarang"> | string
     nama_produk?: StringFilter<"PenerimaanBarang"> | string
     kuantitas?: IntFilter<"PenerimaanBarang"> | number
     status_pembayaran?: EnumTipePembayaranFilter<"PenerimaanBarang"> | $Enums.TipePembayaran
     created_at?: DateTimeFilter<"PenerimaanBarang"> | Date | string
-    pesanan_pembelian?: XOR<PesananPembelianScalarRelationFilter, PesananPembelianWhereInput>
+    pesanan_pembelian?: XOR<PesananPembelianNullableScalarRelationFilter, PesananPembelianWhereInput> | null
   }
 
   export type PenerimaanBarangOrderByWithRelationInput = {
     id?: SortOrder
-    id_pesanan_pembelian?: SortOrder
+    id_pesanan_pembelian?: SortOrderInput | SortOrder
     tanggal_penerimaan?: SortOrder
     invoice_no?: SortOrder
     nama_produk?: SortOrder
@@ -14021,19 +14249,19 @@ export namespace Prisma {
     AND?: PenerimaanBarangWhereInput | PenerimaanBarangWhereInput[]
     OR?: PenerimaanBarangWhereInput[]
     NOT?: PenerimaanBarangWhereInput | PenerimaanBarangWhereInput[]
-    id_pesanan_pembelian?: StringFilter<"PenerimaanBarang"> | string
+    id_pesanan_pembelian?: StringNullableFilter<"PenerimaanBarang"> | string | null
     tanggal_penerimaan?: DateTimeFilter<"PenerimaanBarang"> | Date | string
     invoice_no?: StringFilter<"PenerimaanBarang"> | string
     nama_produk?: StringFilter<"PenerimaanBarang"> | string
     kuantitas?: IntFilter<"PenerimaanBarang"> | number
     status_pembayaran?: EnumTipePembayaranFilter<"PenerimaanBarang"> | $Enums.TipePembayaran
     created_at?: DateTimeFilter<"PenerimaanBarang"> | Date | string
-    pesanan_pembelian?: XOR<PesananPembelianScalarRelationFilter, PesananPembelianWhereInput>
+    pesanan_pembelian?: XOR<PesananPembelianNullableScalarRelationFilter, PesananPembelianWhereInput> | null
   }, "id">
 
   export type PenerimaanBarangOrderByWithAggregationInput = {
     id?: SortOrder
-    id_pesanan_pembelian?: SortOrder
+    id_pesanan_pembelian?: SortOrderInput | SortOrder
     tanggal_penerimaan?: SortOrder
     invoice_no?: SortOrder
     nama_produk?: SortOrder
@@ -14052,7 +14280,7 @@ export namespace Prisma {
     OR?: PenerimaanBarangScalarWhereWithAggregatesInput[]
     NOT?: PenerimaanBarangScalarWhereWithAggregatesInput | PenerimaanBarangScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"PenerimaanBarang"> | string
-    id_pesanan_pembelian?: StringWithAggregatesFilter<"PenerimaanBarang"> | string
+    id_pesanan_pembelian?: StringNullableWithAggregatesFilter<"PenerimaanBarang"> | string | null
     tanggal_penerimaan?: DateTimeWithAggregatesFilter<"PenerimaanBarang"> | Date | string
     invoice_no?: StringWithAggregatesFilter<"PenerimaanBarang"> | string
     nama_produk?: StringWithAggregatesFilter<"PenerimaanBarang"> | string
@@ -14066,17 +14294,17 @@ export namespace Prisma {
     OR?: PembayaranWhereInput[]
     NOT?: PembayaranWhereInput | PembayaranWhereInput[]
     id?: StringFilter<"Pembayaran"> | string
-    id_pesanan_pembelian?: StringFilter<"Pembayaran"> | string
+    id_pesanan_pembelian?: StringNullableFilter<"Pembayaran"> | string | null
     invoice_pembayaran_hutang?: StringFilter<"Pembayaran"> | string
     nama_pembayaran_hutang?: StringFilter<"Pembayaran"> | string
     nominal_pembayaran_hutang?: FloatFilter<"Pembayaran"> | number
     created_at?: DateTimeFilter<"Pembayaran"> | Date | string
-    pesanan_pembelian?: XOR<PesananPembelianScalarRelationFilter, PesananPembelianWhereInput>
+    pesanan_pembelian?: XOR<PesananPembelianNullableScalarRelationFilter, PesananPembelianWhereInput> | null
   }
 
   export type PembayaranOrderByWithRelationInput = {
     id?: SortOrder
-    id_pesanan_pembelian?: SortOrder
+    id_pesanan_pembelian?: SortOrderInput | SortOrder
     invoice_pembayaran_hutang?: SortOrder
     nama_pembayaran_hutang?: SortOrder
     nominal_pembayaran_hutang?: SortOrder
@@ -14089,17 +14317,17 @@ export namespace Prisma {
     AND?: PembayaranWhereInput | PembayaranWhereInput[]
     OR?: PembayaranWhereInput[]
     NOT?: PembayaranWhereInput | PembayaranWhereInput[]
-    id_pesanan_pembelian?: StringFilter<"Pembayaran"> | string
+    id_pesanan_pembelian?: StringNullableFilter<"Pembayaran"> | string | null
     invoice_pembayaran_hutang?: StringFilter<"Pembayaran"> | string
     nama_pembayaran_hutang?: StringFilter<"Pembayaran"> | string
     nominal_pembayaran_hutang?: FloatFilter<"Pembayaran"> | number
     created_at?: DateTimeFilter<"Pembayaran"> | Date | string
-    pesanan_pembelian?: XOR<PesananPembelianScalarRelationFilter, PesananPembelianWhereInput>
+    pesanan_pembelian?: XOR<PesananPembelianNullableScalarRelationFilter, PesananPembelianWhereInput> | null
   }, "id">
 
   export type PembayaranOrderByWithAggregationInput = {
     id?: SortOrder
-    id_pesanan_pembelian?: SortOrder
+    id_pesanan_pembelian?: SortOrderInput | SortOrder
     invoice_pembayaran_hutang?: SortOrder
     nama_pembayaran_hutang?: SortOrder
     nominal_pembayaran_hutang?: SortOrder
@@ -14116,7 +14344,7 @@ export namespace Prisma {
     OR?: PembayaranScalarWhereWithAggregatesInput[]
     NOT?: PembayaranScalarWhereWithAggregatesInput | PembayaranScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"Pembayaran"> | string
-    id_pesanan_pembelian?: StringWithAggregatesFilter<"Pembayaran"> | string
+    id_pesanan_pembelian?: StringNullableWithAggregatesFilter<"Pembayaran"> | string | null
     invoice_pembayaran_hutang?: StringWithAggregatesFilter<"Pembayaran"> | string
     nama_pembayaran_hutang?: StringWithAggregatesFilter<"Pembayaran"> | string
     nominal_pembayaran_hutang?: FloatWithAggregatesFilter<"Pembayaran"> | number
@@ -14128,30 +14356,30 @@ export namespace Prisma {
     OR?: JurnalWhereInput[]
     NOT?: JurnalWhereInput | JurnalWhereInput[]
     id?: StringFilter<"Jurnal"> | string
-    id_akun?: StringFilter<"Jurnal"> | string
-    id_pesanan_pembelian?: StringFilter<"Jurnal"> | string
-    id_hutang?: StringFilter<"Jurnal"> | string
+    id_akun?: StringNullableFilter<"Jurnal"> | string | null
+    id_pesanan_pembelian?: StringNullableFilter<"Jurnal"> | string | null
+    id_supplier?: StringNullableFilter<"Jurnal"> | string | null
     nama_jurnal_umum?: StringFilter<"Jurnal"> | string
     debet?: FloatFilter<"Jurnal"> | number
     kredit?: FloatFilter<"Jurnal"> | number
     created_at?: DateTimeFilter<"Jurnal"> | Date | string
-    akun?: XOR<AkunScalarRelationFilter, AkunWhereInput>
-    pesanan_pembelian?: XOR<PesananPembelianScalarRelationFilter, PesananPembelianWhereInput>
-    hutang?: XOR<SupplierScalarRelationFilter, SupplierWhereInput>
+    akun?: XOR<AkunNullableScalarRelationFilter, AkunWhereInput> | null
+    pesanan_pembelian?: XOR<PesananPembelianNullableScalarRelationFilter, PesananPembelianWhereInput> | null
+    supplier?: XOR<SupplierNullableScalarRelationFilter, SupplierWhereInput> | null
   }
 
   export type JurnalOrderByWithRelationInput = {
     id?: SortOrder
-    id_akun?: SortOrder
-    id_pesanan_pembelian?: SortOrder
-    id_hutang?: SortOrder
+    id_akun?: SortOrderInput | SortOrder
+    id_pesanan_pembelian?: SortOrderInput | SortOrder
+    id_supplier?: SortOrderInput | SortOrder
     nama_jurnal_umum?: SortOrder
     debet?: SortOrder
     kredit?: SortOrder
     created_at?: SortOrder
     akun?: AkunOrderByWithRelationInput
     pesanan_pembelian?: PesananPembelianOrderByWithRelationInput
-    hutang?: SupplierOrderByWithRelationInput
+    supplier?: SupplierOrderByWithRelationInput
   }
 
   export type JurnalWhereUniqueInput = Prisma.AtLeast<{
@@ -14159,23 +14387,23 @@ export namespace Prisma {
     AND?: JurnalWhereInput | JurnalWhereInput[]
     OR?: JurnalWhereInput[]
     NOT?: JurnalWhereInput | JurnalWhereInput[]
-    id_akun?: StringFilter<"Jurnal"> | string
-    id_pesanan_pembelian?: StringFilter<"Jurnal"> | string
-    id_hutang?: StringFilter<"Jurnal"> | string
+    id_akun?: StringNullableFilter<"Jurnal"> | string | null
+    id_pesanan_pembelian?: StringNullableFilter<"Jurnal"> | string | null
+    id_supplier?: StringNullableFilter<"Jurnal"> | string | null
     nama_jurnal_umum?: StringFilter<"Jurnal"> | string
     debet?: FloatFilter<"Jurnal"> | number
     kredit?: FloatFilter<"Jurnal"> | number
     created_at?: DateTimeFilter<"Jurnal"> | Date | string
-    akun?: XOR<AkunScalarRelationFilter, AkunWhereInput>
-    pesanan_pembelian?: XOR<PesananPembelianScalarRelationFilter, PesananPembelianWhereInput>
-    hutang?: XOR<SupplierScalarRelationFilter, SupplierWhereInput>
+    akun?: XOR<AkunNullableScalarRelationFilter, AkunWhereInput> | null
+    pesanan_pembelian?: XOR<PesananPembelianNullableScalarRelationFilter, PesananPembelianWhereInput> | null
+    supplier?: XOR<SupplierNullableScalarRelationFilter, SupplierWhereInput> | null
   }, "id">
 
   export type JurnalOrderByWithAggregationInput = {
     id?: SortOrder
-    id_akun?: SortOrder
-    id_pesanan_pembelian?: SortOrder
-    id_hutang?: SortOrder
+    id_akun?: SortOrderInput | SortOrder
+    id_pesanan_pembelian?: SortOrderInput | SortOrder
+    id_supplier?: SortOrderInput | SortOrder
     nama_jurnal_umum?: SortOrder
     debet?: SortOrder
     kredit?: SortOrder
@@ -14192,9 +14420,9 @@ export namespace Prisma {
     OR?: JurnalScalarWhereWithAggregatesInput[]
     NOT?: JurnalScalarWhereWithAggregatesInput | JurnalScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"Jurnal"> | string
-    id_akun?: StringWithAggregatesFilter<"Jurnal"> | string
-    id_pesanan_pembelian?: StringWithAggregatesFilter<"Jurnal"> | string
-    id_hutang?: StringWithAggregatesFilter<"Jurnal"> | string
+    id_akun?: StringNullableWithAggregatesFilter<"Jurnal"> | string | null
+    id_pesanan_pembelian?: StringNullableWithAggregatesFilter<"Jurnal"> | string | null
+    id_supplier?: StringNullableWithAggregatesFilter<"Jurnal"> | string | null
     nama_jurnal_umum?: StringWithAggregatesFilter<"Jurnal"> | string
     debet?: FloatWithAggregatesFilter<"Jurnal"> | number
     kredit?: FloatWithAggregatesFilter<"Jurnal"> | number
@@ -14206,24 +14434,24 @@ export namespace Prisma {
     OR?: BukuBesarWhereInput[]
     NOT?: BukuBesarWhereInput | BukuBesarWhereInput[]
     id?: StringFilter<"BukuBesar"> | string
-    id_akun?: StringFilter<"BukuBesar"> | string
-    id_pesanan_pembelian?: StringFilter<"BukuBesar"> | string
-    id_hutang?: StringFilter<"BukuBesar"> | string
+    id_akun?: StringNullableFilter<"BukuBesar"> | string | null
+    id_pesanan_pembelian?: StringNullableFilter<"BukuBesar"> | string | null
+    id_supplier?: StringNullableFilter<"BukuBesar"> | string | null
     nama_buku_besar?: StringFilter<"BukuBesar"> | string
     debet?: FloatFilter<"BukuBesar"> | number
     kredit?: FloatFilter<"BukuBesar"> | number
     saldo?: FloatFilter<"BukuBesar"> | number
     created_at?: DateTimeFilter<"BukuBesar"> | Date | string
-    akun?: XOR<AkunScalarRelationFilter, AkunWhereInput>
-    pesanan_pembelian?: XOR<PesananPembelianScalarRelationFilter, PesananPembelianWhereInput>
-    hutang?: XOR<SupplierScalarRelationFilter, SupplierWhereInput>
+    akun?: XOR<AkunNullableScalarRelationFilter, AkunWhereInput> | null
+    pesanan_pembelian?: XOR<PesananPembelianNullableScalarRelationFilter, PesananPembelianWhereInput> | null
+    supplier?: XOR<SupplierNullableScalarRelationFilter, SupplierWhereInput> | null
   }
 
   export type BukuBesarOrderByWithRelationInput = {
     id?: SortOrder
-    id_akun?: SortOrder
-    id_pesanan_pembelian?: SortOrder
-    id_hutang?: SortOrder
+    id_akun?: SortOrderInput | SortOrder
+    id_pesanan_pembelian?: SortOrderInput | SortOrder
+    id_supplier?: SortOrderInput | SortOrder
     nama_buku_besar?: SortOrder
     debet?: SortOrder
     kredit?: SortOrder
@@ -14231,7 +14459,7 @@ export namespace Prisma {
     created_at?: SortOrder
     akun?: AkunOrderByWithRelationInput
     pesanan_pembelian?: PesananPembelianOrderByWithRelationInput
-    hutang?: SupplierOrderByWithRelationInput
+    supplier?: SupplierOrderByWithRelationInput
   }
 
   export type BukuBesarWhereUniqueInput = Prisma.AtLeast<{
@@ -14239,24 +14467,24 @@ export namespace Prisma {
     AND?: BukuBesarWhereInput | BukuBesarWhereInput[]
     OR?: BukuBesarWhereInput[]
     NOT?: BukuBesarWhereInput | BukuBesarWhereInput[]
-    id_akun?: StringFilter<"BukuBesar"> | string
-    id_pesanan_pembelian?: StringFilter<"BukuBesar"> | string
-    id_hutang?: StringFilter<"BukuBesar"> | string
+    id_akun?: StringNullableFilter<"BukuBesar"> | string | null
+    id_pesanan_pembelian?: StringNullableFilter<"BukuBesar"> | string | null
+    id_supplier?: StringNullableFilter<"BukuBesar"> | string | null
     nama_buku_besar?: StringFilter<"BukuBesar"> | string
     debet?: FloatFilter<"BukuBesar"> | number
     kredit?: FloatFilter<"BukuBesar"> | number
     saldo?: FloatFilter<"BukuBesar"> | number
     created_at?: DateTimeFilter<"BukuBesar"> | Date | string
-    akun?: XOR<AkunScalarRelationFilter, AkunWhereInput>
-    pesanan_pembelian?: XOR<PesananPembelianScalarRelationFilter, PesananPembelianWhereInput>
-    hutang?: XOR<SupplierScalarRelationFilter, SupplierWhereInput>
+    akun?: XOR<AkunNullableScalarRelationFilter, AkunWhereInput> | null
+    pesanan_pembelian?: XOR<PesananPembelianNullableScalarRelationFilter, PesananPembelianWhereInput> | null
+    supplier?: XOR<SupplierNullableScalarRelationFilter, SupplierWhereInput> | null
   }, "id">
 
   export type BukuBesarOrderByWithAggregationInput = {
     id?: SortOrder
-    id_akun?: SortOrder
-    id_pesanan_pembelian?: SortOrder
-    id_hutang?: SortOrder
+    id_akun?: SortOrderInput | SortOrder
+    id_pesanan_pembelian?: SortOrderInput | SortOrder
+    id_supplier?: SortOrderInput | SortOrder
     nama_buku_besar?: SortOrder
     debet?: SortOrder
     kredit?: SortOrder
@@ -14274,9 +14502,9 @@ export namespace Prisma {
     OR?: BukuBesarScalarWhereWithAggregatesInput[]
     NOT?: BukuBesarScalarWhereWithAggregatesInput | BukuBesarScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"BukuBesar"> | string
-    id_akun?: StringWithAggregatesFilter<"BukuBesar"> | string
-    id_pesanan_pembelian?: StringWithAggregatesFilter<"BukuBesar"> | string
-    id_hutang?: StringWithAggregatesFilter<"BukuBesar"> | string
+    id_akun?: StringNullableWithAggregatesFilter<"BukuBesar"> | string | null
+    id_pesanan_pembelian?: StringNullableWithAggregatesFilter<"BukuBesar"> | string | null
+    id_supplier?: StringNullableWithAggregatesFilter<"BukuBesar"> | string | null
     nama_buku_besar?: StringWithAggregatesFilter<"BukuBesar"> | string
     debet?: FloatWithAggregatesFilter<"BukuBesar"> | number
     kredit?: FloatWithAggregatesFilter<"BukuBesar"> | number
@@ -14336,7 +14564,7 @@ export namespace Prisma {
     email: string
     password: string
     created_at?: Date | string
-    role: RoleCreateNestedOneWithoutUsersInput
+    role?: RoleCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -14344,7 +14572,7 @@ export namespace Prisma {
     name: string
     email: string
     password: string
-    id_role: string
+    id_role?: string | null
     created_at?: Date | string
   }
 
@@ -14354,7 +14582,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
-    role?: RoleUpdateOneRequiredWithoutUsersNestedInput
+    role?: RoleUpdateOneWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -14362,7 +14590,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
-    id_role?: StringFieldUpdateOperationsInput | string
+    id_role?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -14371,7 +14599,7 @@ export namespace Prisma {
     name: string
     email: string
     password: string
-    id_role: string
+    id_role?: string | null
     created_at?: Date | string
   }
 
@@ -14388,7 +14616,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
-    id_role?: StringFieldUpdateOperationsInput | string
+    id_role?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -14535,8 +14763,8 @@ export namespace Prisma {
     created_at?: Date | string
     deleted_at?: Date | string | null
     pesanan_pembelian?: PesananPembelianCreateNestedManyWithoutSupplierInput
-    jurnal?: JurnalCreateNestedManyWithoutHutangInput
-    buku_besar?: BukuBesarCreateNestedManyWithoutHutangInput
+    jurnal?: JurnalCreateNestedManyWithoutSupplierInput
+    buku_besar?: BukuBesarCreateNestedManyWithoutSupplierInput
   }
 
   export type SupplierUncheckedCreateInput = {
@@ -14547,8 +14775,8 @@ export namespace Prisma {
     created_at?: Date | string
     deleted_at?: Date | string | null
     pesanan_pembelian?: PesananPembelianUncheckedCreateNestedManyWithoutSupplierInput
-    jurnal?: JurnalUncheckedCreateNestedManyWithoutHutangInput
-    buku_besar?: BukuBesarUncheckedCreateNestedManyWithoutHutangInput
+    jurnal?: JurnalUncheckedCreateNestedManyWithoutSupplierInput
+    buku_besar?: BukuBesarUncheckedCreateNestedManyWithoutSupplierInput
   }
 
   export type SupplierUpdateInput = {
@@ -14559,8 +14787,8 @@ export namespace Prisma {
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     pesanan_pembelian?: PesananPembelianUpdateManyWithoutSupplierNestedInput
-    jurnal?: JurnalUpdateManyWithoutHutangNestedInput
-    buku_besar?: BukuBesarUpdateManyWithoutHutangNestedInput
+    jurnal?: JurnalUpdateManyWithoutSupplierNestedInput
+    buku_besar?: BukuBesarUpdateManyWithoutSupplierNestedInput
   }
 
   export type SupplierUncheckedUpdateInput = {
@@ -14571,8 +14799,8 @@ export namespace Prisma {
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     pesanan_pembelian?: PesananPembelianUncheckedUpdateManyWithoutSupplierNestedInput
-    jurnal?: JurnalUncheckedUpdateManyWithoutHutangNestedInput
-    buku_besar?: BukuBesarUncheckedUpdateManyWithoutHutangNestedInput
+    jurnal?: JurnalUncheckedUpdateManyWithoutSupplierNestedInput
+    buku_besar?: BukuBesarUncheckedUpdateManyWithoutSupplierNestedInput
   }
 
   export type SupplierCreateManyInput = {
@@ -14611,9 +14839,9 @@ export namespace Prisma {
     nominal_pembayaran: number
     tanggal_jatuh_tempo: Date | string
     created_at?: Date | string
-    akun: AkunCreateNestedOneWithoutPesanan_pembelianInput
-    supplier: SupplierCreateNestedOneWithoutPesanan_pembelianInput
-    permintaan_pembelian: PermintaanPembelianCreateNestedOneWithoutPesanan_pembelianInput
+    akun?: AkunCreateNestedOneWithoutPesanan_pembelianInput
+    supplier?: SupplierCreateNestedOneWithoutPesanan_pembelianInput
+    permintaan_pembelian?: PermintaanPembelianCreateNestedOneWithoutPesanan_pembelianInput
     penerimaan_barang?: PenerimaanBarangCreateNestedManyWithoutPesanan_pembelianInput
     pembayaran?: PembayaranCreateNestedManyWithoutPesanan_pembelianInput
     jurnal?: JurnalCreateNestedManyWithoutPesanan_pembelianInput
@@ -14622,9 +14850,9 @@ export namespace Prisma {
 
   export type PesananPembelianUncheckedCreateInput = {
     id?: string
-    id_akun: string
-    id_supplier: string
-    id_permintaan_pembelian: string
+    id_akun?: string | null
+    id_supplier?: string | null
+    id_permintaan_pembelian?: string | null
     invoice: string
     nama_pesanan: string
     total: number
@@ -14647,9 +14875,9 @@ export namespace Prisma {
     nominal_pembayaran?: IntFieldUpdateOperationsInput | number
     tanggal_jatuh_tempo?: DateTimeFieldUpdateOperationsInput | Date | string
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
-    akun?: AkunUpdateOneRequiredWithoutPesanan_pembelianNestedInput
-    supplier?: SupplierUpdateOneRequiredWithoutPesanan_pembelianNestedInput
-    permintaan_pembelian?: PermintaanPembelianUpdateOneRequiredWithoutPesanan_pembelianNestedInput
+    akun?: AkunUpdateOneWithoutPesanan_pembelianNestedInput
+    supplier?: SupplierUpdateOneWithoutPesanan_pembelianNestedInput
+    permintaan_pembelian?: PermintaanPembelianUpdateOneWithoutPesanan_pembelianNestedInput
     penerimaan_barang?: PenerimaanBarangUpdateManyWithoutPesanan_pembelianNestedInput
     pembayaran?: PembayaranUpdateManyWithoutPesanan_pembelianNestedInput
     jurnal?: JurnalUpdateManyWithoutPesanan_pembelianNestedInput
@@ -14658,9 +14886,9 @@ export namespace Prisma {
 
   export type PesananPembelianUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    id_akun?: StringFieldUpdateOperationsInput | string
-    id_supplier?: StringFieldUpdateOperationsInput | string
-    id_permintaan_pembelian?: StringFieldUpdateOperationsInput | string
+    id_akun?: NullableStringFieldUpdateOperationsInput | string | null
+    id_supplier?: NullableStringFieldUpdateOperationsInput | string | null
+    id_permintaan_pembelian?: NullableStringFieldUpdateOperationsInput | string | null
     invoice?: StringFieldUpdateOperationsInput | string
     nama_pesanan?: StringFieldUpdateOperationsInput | string
     total?: IntFieldUpdateOperationsInput | number
@@ -14676,9 +14904,9 @@ export namespace Prisma {
 
   export type PesananPembelianCreateManyInput = {
     id?: string
-    id_akun: string
-    id_supplier: string
-    id_permintaan_pembelian: string
+    id_akun?: string | null
+    id_supplier?: string | null
+    id_permintaan_pembelian?: string | null
     invoice: string
     nama_pesanan: string
     total: number
@@ -14701,9 +14929,9 @@ export namespace Prisma {
 
   export type PesananPembelianUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
-    id_akun?: StringFieldUpdateOperationsInput | string
-    id_supplier?: StringFieldUpdateOperationsInput | string
-    id_permintaan_pembelian?: StringFieldUpdateOperationsInput | string
+    id_akun?: NullableStringFieldUpdateOperationsInput | string | null
+    id_supplier?: NullableStringFieldUpdateOperationsInput | string | null
+    id_permintaan_pembelian?: NullableStringFieldUpdateOperationsInput | string | null
     invoice?: StringFieldUpdateOperationsInput | string
     nama_pesanan?: StringFieldUpdateOperationsInput | string
     total?: IntFieldUpdateOperationsInput | number
@@ -14721,12 +14949,12 @@ export namespace Prisma {
     kuantitas: number
     status_pembayaran: $Enums.TipePembayaran
     created_at?: Date | string
-    pesanan_pembelian: PesananPembelianCreateNestedOneWithoutPenerimaan_barangInput
+    pesanan_pembelian?: PesananPembelianCreateNestedOneWithoutPenerimaan_barangInput
   }
 
   export type PenerimaanBarangUncheckedCreateInput = {
     id?: string
-    id_pesanan_pembelian: string
+    id_pesanan_pembelian?: string | null
     tanggal_penerimaan: Date | string
     invoice_no: string
     nama_produk: string
@@ -14743,12 +14971,12 @@ export namespace Prisma {
     kuantitas?: IntFieldUpdateOperationsInput | number
     status_pembayaran?: EnumTipePembayaranFieldUpdateOperationsInput | $Enums.TipePembayaran
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
-    pesanan_pembelian?: PesananPembelianUpdateOneRequiredWithoutPenerimaan_barangNestedInput
+    pesanan_pembelian?: PesananPembelianUpdateOneWithoutPenerimaan_barangNestedInput
   }
 
   export type PenerimaanBarangUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    id_pesanan_pembelian?: StringFieldUpdateOperationsInput | string
+    id_pesanan_pembelian?: NullableStringFieldUpdateOperationsInput | string | null
     tanggal_penerimaan?: DateTimeFieldUpdateOperationsInput | Date | string
     invoice_no?: StringFieldUpdateOperationsInput | string
     nama_produk?: StringFieldUpdateOperationsInput | string
@@ -14759,7 +14987,7 @@ export namespace Prisma {
 
   export type PenerimaanBarangCreateManyInput = {
     id?: string
-    id_pesanan_pembelian: string
+    id_pesanan_pembelian?: string | null
     tanggal_penerimaan: Date | string
     invoice_no: string
     nama_produk: string
@@ -14780,7 +15008,7 @@ export namespace Prisma {
 
   export type PenerimaanBarangUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
-    id_pesanan_pembelian?: StringFieldUpdateOperationsInput | string
+    id_pesanan_pembelian?: NullableStringFieldUpdateOperationsInput | string | null
     tanggal_penerimaan?: DateTimeFieldUpdateOperationsInput | Date | string
     invoice_no?: StringFieldUpdateOperationsInput | string
     nama_produk?: StringFieldUpdateOperationsInput | string
@@ -14795,12 +15023,12 @@ export namespace Prisma {
     nama_pembayaran_hutang: string
     nominal_pembayaran_hutang: number
     created_at?: Date | string
-    pesanan_pembelian: PesananPembelianCreateNestedOneWithoutPembayaranInput
+    pesanan_pembelian?: PesananPembelianCreateNestedOneWithoutPembayaranInput
   }
 
   export type PembayaranUncheckedCreateInput = {
     id?: string
-    id_pesanan_pembelian: string
+    id_pesanan_pembelian?: string | null
     invoice_pembayaran_hutang: string
     nama_pembayaran_hutang: string
     nominal_pembayaran_hutang: number
@@ -14813,12 +15041,12 @@ export namespace Prisma {
     nama_pembayaran_hutang?: StringFieldUpdateOperationsInput | string
     nominal_pembayaran_hutang?: FloatFieldUpdateOperationsInput | number
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
-    pesanan_pembelian?: PesananPembelianUpdateOneRequiredWithoutPembayaranNestedInput
+    pesanan_pembelian?: PesananPembelianUpdateOneWithoutPembayaranNestedInput
   }
 
   export type PembayaranUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    id_pesanan_pembelian?: StringFieldUpdateOperationsInput | string
+    id_pesanan_pembelian?: NullableStringFieldUpdateOperationsInput | string | null
     invoice_pembayaran_hutang?: StringFieldUpdateOperationsInput | string
     nama_pembayaran_hutang?: StringFieldUpdateOperationsInput | string
     nominal_pembayaran_hutang?: FloatFieldUpdateOperationsInput | number
@@ -14827,7 +15055,7 @@ export namespace Prisma {
 
   export type PembayaranCreateManyInput = {
     id?: string
-    id_pesanan_pembelian: string
+    id_pesanan_pembelian?: string | null
     invoice_pembayaran_hutang: string
     nama_pembayaran_hutang: string
     nominal_pembayaran_hutang: number
@@ -14844,7 +15072,7 @@ export namespace Prisma {
 
   export type PembayaranUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
-    id_pesanan_pembelian?: StringFieldUpdateOperationsInput | string
+    id_pesanan_pembelian?: NullableStringFieldUpdateOperationsInput | string | null
     invoice_pembayaran_hutang?: StringFieldUpdateOperationsInput | string
     nama_pembayaran_hutang?: StringFieldUpdateOperationsInput | string
     nominal_pembayaran_hutang?: FloatFieldUpdateOperationsInput | number
@@ -14857,16 +15085,16 @@ export namespace Prisma {
     debet: number
     kredit: number
     created_at?: Date | string
-    akun: AkunCreateNestedOneWithoutJurnalInput
-    pesanan_pembelian: PesananPembelianCreateNestedOneWithoutJurnalInput
-    hutang: SupplierCreateNestedOneWithoutJurnalInput
+    akun?: AkunCreateNestedOneWithoutJurnalInput
+    pesanan_pembelian?: PesananPembelianCreateNestedOneWithoutJurnalInput
+    supplier?: SupplierCreateNestedOneWithoutJurnalInput
   }
 
   export type JurnalUncheckedCreateInput = {
     id?: string
-    id_akun: string
-    id_pesanan_pembelian: string
-    id_hutang: string
+    id_akun?: string | null
+    id_pesanan_pembelian?: string | null
+    id_supplier?: string | null
     nama_jurnal_umum: string
     debet: number
     kredit: number
@@ -14879,16 +15107,16 @@ export namespace Prisma {
     debet?: FloatFieldUpdateOperationsInput | number
     kredit?: FloatFieldUpdateOperationsInput | number
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
-    akun?: AkunUpdateOneRequiredWithoutJurnalNestedInput
-    pesanan_pembelian?: PesananPembelianUpdateOneRequiredWithoutJurnalNestedInput
-    hutang?: SupplierUpdateOneRequiredWithoutJurnalNestedInput
+    akun?: AkunUpdateOneWithoutJurnalNestedInput
+    pesanan_pembelian?: PesananPembelianUpdateOneWithoutJurnalNestedInput
+    supplier?: SupplierUpdateOneWithoutJurnalNestedInput
   }
 
   export type JurnalUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    id_akun?: StringFieldUpdateOperationsInput | string
-    id_pesanan_pembelian?: StringFieldUpdateOperationsInput | string
-    id_hutang?: StringFieldUpdateOperationsInput | string
+    id_akun?: NullableStringFieldUpdateOperationsInput | string | null
+    id_pesanan_pembelian?: NullableStringFieldUpdateOperationsInput | string | null
+    id_supplier?: NullableStringFieldUpdateOperationsInput | string | null
     nama_jurnal_umum?: StringFieldUpdateOperationsInput | string
     debet?: FloatFieldUpdateOperationsInput | number
     kredit?: FloatFieldUpdateOperationsInput | number
@@ -14897,9 +15125,9 @@ export namespace Prisma {
 
   export type JurnalCreateManyInput = {
     id?: string
-    id_akun: string
-    id_pesanan_pembelian: string
-    id_hutang: string
+    id_akun?: string | null
+    id_pesanan_pembelian?: string | null
+    id_supplier?: string | null
     nama_jurnal_umum: string
     debet: number
     kredit: number
@@ -14916,9 +15144,9 @@ export namespace Prisma {
 
   export type JurnalUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
-    id_akun?: StringFieldUpdateOperationsInput | string
-    id_pesanan_pembelian?: StringFieldUpdateOperationsInput | string
-    id_hutang?: StringFieldUpdateOperationsInput | string
+    id_akun?: NullableStringFieldUpdateOperationsInput | string | null
+    id_pesanan_pembelian?: NullableStringFieldUpdateOperationsInput | string | null
+    id_supplier?: NullableStringFieldUpdateOperationsInput | string | null
     nama_jurnal_umum?: StringFieldUpdateOperationsInput | string
     debet?: FloatFieldUpdateOperationsInput | number
     kredit?: FloatFieldUpdateOperationsInput | number
@@ -14932,16 +15160,16 @@ export namespace Prisma {
     kredit: number
     saldo: number
     created_at?: Date | string
-    akun: AkunCreateNestedOneWithoutBuku_besarInput
-    pesanan_pembelian: PesananPembelianCreateNestedOneWithoutBuku_besarInput
-    hutang: SupplierCreateNestedOneWithoutBuku_besarInput
+    akun?: AkunCreateNestedOneWithoutBuku_besarInput
+    pesanan_pembelian?: PesananPembelianCreateNestedOneWithoutBuku_besarInput
+    supplier?: SupplierCreateNestedOneWithoutBuku_besarInput
   }
 
   export type BukuBesarUncheckedCreateInput = {
     id?: string
-    id_akun: string
-    id_pesanan_pembelian: string
-    id_hutang: string
+    id_akun?: string | null
+    id_pesanan_pembelian?: string | null
+    id_supplier?: string | null
     nama_buku_besar: string
     debet: number
     kredit: number
@@ -14956,16 +15184,16 @@ export namespace Prisma {
     kredit?: FloatFieldUpdateOperationsInput | number
     saldo?: FloatFieldUpdateOperationsInput | number
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
-    akun?: AkunUpdateOneRequiredWithoutBuku_besarNestedInput
-    pesanan_pembelian?: PesananPembelianUpdateOneRequiredWithoutBuku_besarNestedInput
-    hutang?: SupplierUpdateOneRequiredWithoutBuku_besarNestedInput
+    akun?: AkunUpdateOneWithoutBuku_besarNestedInput
+    pesanan_pembelian?: PesananPembelianUpdateOneWithoutBuku_besarNestedInput
+    supplier?: SupplierUpdateOneWithoutBuku_besarNestedInput
   }
 
   export type BukuBesarUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    id_akun?: StringFieldUpdateOperationsInput | string
-    id_pesanan_pembelian?: StringFieldUpdateOperationsInput | string
-    id_hutang?: StringFieldUpdateOperationsInput | string
+    id_akun?: NullableStringFieldUpdateOperationsInput | string | null
+    id_pesanan_pembelian?: NullableStringFieldUpdateOperationsInput | string | null
+    id_supplier?: NullableStringFieldUpdateOperationsInput | string | null
     nama_buku_besar?: StringFieldUpdateOperationsInput | string
     debet?: FloatFieldUpdateOperationsInput | number
     kredit?: FloatFieldUpdateOperationsInput | number
@@ -14975,9 +15203,9 @@ export namespace Prisma {
 
   export type BukuBesarCreateManyInput = {
     id?: string
-    id_akun: string
-    id_pesanan_pembelian: string
-    id_hutang: string
+    id_akun?: string | null
+    id_pesanan_pembelian?: string | null
+    id_supplier?: string | null
     nama_buku_besar: string
     debet: number
     kredit: number
@@ -14996,9 +15224,9 @@ export namespace Prisma {
 
   export type BukuBesarUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
-    id_akun?: StringFieldUpdateOperationsInput | string
-    id_pesanan_pembelian?: StringFieldUpdateOperationsInput | string
-    id_hutang?: StringFieldUpdateOperationsInput | string
+    id_akun?: NullableStringFieldUpdateOperationsInput | string | null
+    id_pesanan_pembelian?: NullableStringFieldUpdateOperationsInput | string | null
+    id_supplier?: NullableStringFieldUpdateOperationsInput | string | null
     nama_buku_besar?: StringFieldUpdateOperationsInput | string
     debet?: FloatFieldUpdateOperationsInput | number
     kredit?: FloatFieldUpdateOperationsInput | number
@@ -15092,9 +15320,29 @@ export namespace Prisma {
     _max?: NestedDateTimeFilter<$PrismaModel>
   }
 
-  export type RoleScalarRelationFilter = {
-    is?: RoleWhereInput
-    isNot?: RoleWhereInput
+  export type StringNullableFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedStringNullableFilter<$PrismaModel> | string | null
+  }
+
+  export type RoleNullableScalarRelationFilter = {
+    is?: RoleWhereInput | null
+    isNot?: RoleWhereInput | null
+  }
+
+  export type SortOrderInput = {
+    sort: SortOrder
+    nulls?: NullsOrder
   }
 
   export type UserCountOrderByAggregateInput = {
@@ -15122,6 +15370,24 @@ export namespace Prisma {
     password?: SortOrder
     id_role?: SortOrder
     created_at?: SortOrder
+  }
+
+  export type StringNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedStringNullableWithAggregatesFilter<$PrismaModel> | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedStringNullableFilter<$PrismaModel>
+    _max?: NestedStringNullableFilter<$PrismaModel>
   }
 
   export type FloatFilter<$PrismaModel = never> = {
@@ -15162,11 +15428,6 @@ export namespace Prisma {
     every?: BukuBesarWhereInput
     some?: BukuBesarWhereInput
     none?: BukuBesarWhereInput
-  }
-
-  export type SortOrderInput = {
-    sort: SortOrder
-    nulls?: NullsOrder
   }
 
   export type PesananPembelianOrderByRelationAggregateInput = {
@@ -15349,19 +15610,19 @@ export namespace Prisma {
     not?: NestedEnumTipePembayaranFilter<$PrismaModel> | $Enums.TipePembayaran
   }
 
-  export type AkunScalarRelationFilter = {
-    is?: AkunWhereInput
-    isNot?: AkunWhereInput
+  export type AkunNullableScalarRelationFilter = {
+    is?: AkunWhereInput | null
+    isNot?: AkunWhereInput | null
   }
 
-  export type SupplierScalarRelationFilter = {
-    is?: SupplierWhereInput
-    isNot?: SupplierWhereInput
+  export type SupplierNullableScalarRelationFilter = {
+    is?: SupplierWhereInput | null
+    isNot?: SupplierWhereInput | null
   }
 
-  export type PermintaanPembelianScalarRelationFilter = {
-    is?: PermintaanPembelianWhereInput
-    isNot?: PermintaanPembelianWhereInput
+  export type PermintaanPembelianNullableScalarRelationFilter = {
+    is?: PermintaanPembelianWhereInput | null
+    isNot?: PermintaanPembelianWhereInput | null
   }
 
   export type PenerimaanBarangListRelationFilter = {
@@ -15446,9 +15707,9 @@ export namespace Prisma {
     _max?: NestedEnumTipePembayaranFilter<$PrismaModel>
   }
 
-  export type PesananPembelianScalarRelationFilter = {
-    is?: PesananPembelianWhereInput
-    isNot?: PesananPembelianWhereInput
+  export type PesananPembelianNullableScalarRelationFilter = {
+    is?: PesananPembelianWhereInput | null
+    isNot?: PesananPembelianWhereInput | null
   }
 
   export type PenerimaanBarangCountOrderByAggregateInput = {
@@ -15531,7 +15792,7 @@ export namespace Prisma {
     id?: SortOrder
     id_akun?: SortOrder
     id_pesanan_pembelian?: SortOrder
-    id_hutang?: SortOrder
+    id_supplier?: SortOrder
     nama_jurnal_umum?: SortOrder
     debet?: SortOrder
     kredit?: SortOrder
@@ -15547,7 +15808,7 @@ export namespace Prisma {
     id?: SortOrder
     id_akun?: SortOrder
     id_pesanan_pembelian?: SortOrder
-    id_hutang?: SortOrder
+    id_supplier?: SortOrder
     nama_jurnal_umum?: SortOrder
     debet?: SortOrder
     kredit?: SortOrder
@@ -15558,7 +15819,7 @@ export namespace Prisma {
     id?: SortOrder
     id_akun?: SortOrder
     id_pesanan_pembelian?: SortOrder
-    id_hutang?: SortOrder
+    id_supplier?: SortOrder
     nama_jurnal_umum?: SortOrder
     debet?: SortOrder
     kredit?: SortOrder
@@ -15574,7 +15835,7 @@ export namespace Prisma {
     id?: SortOrder
     id_akun?: SortOrder
     id_pesanan_pembelian?: SortOrder
-    id_hutang?: SortOrder
+    id_supplier?: SortOrder
     nama_buku_besar?: SortOrder
     debet?: SortOrder
     kredit?: SortOrder
@@ -15592,7 +15853,7 @@ export namespace Prisma {
     id?: SortOrder
     id_akun?: SortOrder
     id_pesanan_pembelian?: SortOrder
-    id_hutang?: SortOrder
+    id_supplier?: SortOrder
     nama_buku_besar?: SortOrder
     debet?: SortOrder
     kredit?: SortOrder
@@ -15604,7 +15865,7 @@ export namespace Prisma {
     id?: SortOrder
     id_akun?: SortOrder
     id_pesanan_pembelian?: SortOrder
-    id_hutang?: SortOrder
+    id_supplier?: SortOrder
     nama_buku_besar?: SortOrder
     debet?: SortOrder
     kredit?: SortOrder
@@ -15674,12 +15935,18 @@ export namespace Prisma {
     connect?: RoleWhereUniqueInput
   }
 
-  export type RoleUpdateOneRequiredWithoutUsersNestedInput = {
+  export type RoleUpdateOneWithoutUsersNestedInput = {
     create?: XOR<RoleCreateWithoutUsersInput, RoleUncheckedCreateWithoutUsersInput>
     connectOrCreate?: RoleCreateOrConnectWithoutUsersInput
     upsert?: RoleUpsertWithoutUsersInput
+    disconnect?: RoleWhereInput | boolean
+    delete?: RoleWhereInput | boolean
     connect?: RoleWhereUniqueInput
     update?: XOR<XOR<RoleUpdateToOneWithWhereWithoutUsersInput, RoleUpdateWithoutUsersInput>, RoleUncheckedUpdateWithoutUsersInput>
+  }
+
+  export type NullableStringFieldUpdateOperationsInput = {
+    set?: string | null
   }
 
   export type PesananPembelianCreateNestedManyWithoutAkunInput = {
@@ -15877,17 +16144,17 @@ export namespace Prisma {
     connect?: PesananPembelianWhereUniqueInput | PesananPembelianWhereUniqueInput[]
   }
 
-  export type JurnalCreateNestedManyWithoutHutangInput = {
-    create?: XOR<JurnalCreateWithoutHutangInput, JurnalUncheckedCreateWithoutHutangInput> | JurnalCreateWithoutHutangInput[] | JurnalUncheckedCreateWithoutHutangInput[]
-    connectOrCreate?: JurnalCreateOrConnectWithoutHutangInput | JurnalCreateOrConnectWithoutHutangInput[]
-    createMany?: JurnalCreateManyHutangInputEnvelope
+  export type JurnalCreateNestedManyWithoutSupplierInput = {
+    create?: XOR<JurnalCreateWithoutSupplierInput, JurnalUncheckedCreateWithoutSupplierInput> | JurnalCreateWithoutSupplierInput[] | JurnalUncheckedCreateWithoutSupplierInput[]
+    connectOrCreate?: JurnalCreateOrConnectWithoutSupplierInput | JurnalCreateOrConnectWithoutSupplierInput[]
+    createMany?: JurnalCreateManySupplierInputEnvelope
     connect?: JurnalWhereUniqueInput | JurnalWhereUniqueInput[]
   }
 
-  export type BukuBesarCreateNestedManyWithoutHutangInput = {
-    create?: XOR<BukuBesarCreateWithoutHutangInput, BukuBesarUncheckedCreateWithoutHutangInput> | BukuBesarCreateWithoutHutangInput[] | BukuBesarUncheckedCreateWithoutHutangInput[]
-    connectOrCreate?: BukuBesarCreateOrConnectWithoutHutangInput | BukuBesarCreateOrConnectWithoutHutangInput[]
-    createMany?: BukuBesarCreateManyHutangInputEnvelope
+  export type BukuBesarCreateNestedManyWithoutSupplierInput = {
+    create?: XOR<BukuBesarCreateWithoutSupplierInput, BukuBesarUncheckedCreateWithoutSupplierInput> | BukuBesarCreateWithoutSupplierInput[] | BukuBesarUncheckedCreateWithoutSupplierInput[]
+    connectOrCreate?: BukuBesarCreateOrConnectWithoutSupplierInput | BukuBesarCreateOrConnectWithoutSupplierInput[]
+    createMany?: BukuBesarCreateManySupplierInputEnvelope
     connect?: BukuBesarWhereUniqueInput | BukuBesarWhereUniqueInput[]
   }
 
@@ -15898,17 +16165,17 @@ export namespace Prisma {
     connect?: PesananPembelianWhereUniqueInput | PesananPembelianWhereUniqueInput[]
   }
 
-  export type JurnalUncheckedCreateNestedManyWithoutHutangInput = {
-    create?: XOR<JurnalCreateWithoutHutangInput, JurnalUncheckedCreateWithoutHutangInput> | JurnalCreateWithoutHutangInput[] | JurnalUncheckedCreateWithoutHutangInput[]
-    connectOrCreate?: JurnalCreateOrConnectWithoutHutangInput | JurnalCreateOrConnectWithoutHutangInput[]
-    createMany?: JurnalCreateManyHutangInputEnvelope
+  export type JurnalUncheckedCreateNestedManyWithoutSupplierInput = {
+    create?: XOR<JurnalCreateWithoutSupplierInput, JurnalUncheckedCreateWithoutSupplierInput> | JurnalCreateWithoutSupplierInput[] | JurnalUncheckedCreateWithoutSupplierInput[]
+    connectOrCreate?: JurnalCreateOrConnectWithoutSupplierInput | JurnalCreateOrConnectWithoutSupplierInput[]
+    createMany?: JurnalCreateManySupplierInputEnvelope
     connect?: JurnalWhereUniqueInput | JurnalWhereUniqueInput[]
   }
 
-  export type BukuBesarUncheckedCreateNestedManyWithoutHutangInput = {
-    create?: XOR<BukuBesarCreateWithoutHutangInput, BukuBesarUncheckedCreateWithoutHutangInput> | BukuBesarCreateWithoutHutangInput[] | BukuBesarUncheckedCreateWithoutHutangInput[]
-    connectOrCreate?: BukuBesarCreateOrConnectWithoutHutangInput | BukuBesarCreateOrConnectWithoutHutangInput[]
-    createMany?: BukuBesarCreateManyHutangInputEnvelope
+  export type BukuBesarUncheckedCreateNestedManyWithoutSupplierInput = {
+    create?: XOR<BukuBesarCreateWithoutSupplierInput, BukuBesarUncheckedCreateWithoutSupplierInput> | BukuBesarCreateWithoutSupplierInput[] | BukuBesarUncheckedCreateWithoutSupplierInput[]
+    connectOrCreate?: BukuBesarCreateOrConnectWithoutSupplierInput | BukuBesarCreateOrConnectWithoutSupplierInput[]
+    createMany?: BukuBesarCreateManySupplierInputEnvelope
     connect?: BukuBesarWhereUniqueInput | BukuBesarWhereUniqueInput[]
   }
 
@@ -15926,31 +16193,31 @@ export namespace Prisma {
     deleteMany?: PesananPembelianScalarWhereInput | PesananPembelianScalarWhereInput[]
   }
 
-  export type JurnalUpdateManyWithoutHutangNestedInput = {
-    create?: XOR<JurnalCreateWithoutHutangInput, JurnalUncheckedCreateWithoutHutangInput> | JurnalCreateWithoutHutangInput[] | JurnalUncheckedCreateWithoutHutangInput[]
-    connectOrCreate?: JurnalCreateOrConnectWithoutHutangInput | JurnalCreateOrConnectWithoutHutangInput[]
-    upsert?: JurnalUpsertWithWhereUniqueWithoutHutangInput | JurnalUpsertWithWhereUniqueWithoutHutangInput[]
-    createMany?: JurnalCreateManyHutangInputEnvelope
+  export type JurnalUpdateManyWithoutSupplierNestedInput = {
+    create?: XOR<JurnalCreateWithoutSupplierInput, JurnalUncheckedCreateWithoutSupplierInput> | JurnalCreateWithoutSupplierInput[] | JurnalUncheckedCreateWithoutSupplierInput[]
+    connectOrCreate?: JurnalCreateOrConnectWithoutSupplierInput | JurnalCreateOrConnectWithoutSupplierInput[]
+    upsert?: JurnalUpsertWithWhereUniqueWithoutSupplierInput | JurnalUpsertWithWhereUniqueWithoutSupplierInput[]
+    createMany?: JurnalCreateManySupplierInputEnvelope
     set?: JurnalWhereUniqueInput | JurnalWhereUniqueInput[]
     disconnect?: JurnalWhereUniqueInput | JurnalWhereUniqueInput[]
     delete?: JurnalWhereUniqueInput | JurnalWhereUniqueInput[]
     connect?: JurnalWhereUniqueInput | JurnalWhereUniqueInput[]
-    update?: JurnalUpdateWithWhereUniqueWithoutHutangInput | JurnalUpdateWithWhereUniqueWithoutHutangInput[]
-    updateMany?: JurnalUpdateManyWithWhereWithoutHutangInput | JurnalUpdateManyWithWhereWithoutHutangInput[]
+    update?: JurnalUpdateWithWhereUniqueWithoutSupplierInput | JurnalUpdateWithWhereUniqueWithoutSupplierInput[]
+    updateMany?: JurnalUpdateManyWithWhereWithoutSupplierInput | JurnalUpdateManyWithWhereWithoutSupplierInput[]
     deleteMany?: JurnalScalarWhereInput | JurnalScalarWhereInput[]
   }
 
-  export type BukuBesarUpdateManyWithoutHutangNestedInput = {
-    create?: XOR<BukuBesarCreateWithoutHutangInput, BukuBesarUncheckedCreateWithoutHutangInput> | BukuBesarCreateWithoutHutangInput[] | BukuBesarUncheckedCreateWithoutHutangInput[]
-    connectOrCreate?: BukuBesarCreateOrConnectWithoutHutangInput | BukuBesarCreateOrConnectWithoutHutangInput[]
-    upsert?: BukuBesarUpsertWithWhereUniqueWithoutHutangInput | BukuBesarUpsertWithWhereUniqueWithoutHutangInput[]
-    createMany?: BukuBesarCreateManyHutangInputEnvelope
+  export type BukuBesarUpdateManyWithoutSupplierNestedInput = {
+    create?: XOR<BukuBesarCreateWithoutSupplierInput, BukuBesarUncheckedCreateWithoutSupplierInput> | BukuBesarCreateWithoutSupplierInput[] | BukuBesarUncheckedCreateWithoutSupplierInput[]
+    connectOrCreate?: BukuBesarCreateOrConnectWithoutSupplierInput | BukuBesarCreateOrConnectWithoutSupplierInput[]
+    upsert?: BukuBesarUpsertWithWhereUniqueWithoutSupplierInput | BukuBesarUpsertWithWhereUniqueWithoutSupplierInput[]
+    createMany?: BukuBesarCreateManySupplierInputEnvelope
     set?: BukuBesarWhereUniqueInput | BukuBesarWhereUniqueInput[]
     disconnect?: BukuBesarWhereUniqueInput | BukuBesarWhereUniqueInput[]
     delete?: BukuBesarWhereUniqueInput | BukuBesarWhereUniqueInput[]
     connect?: BukuBesarWhereUniqueInput | BukuBesarWhereUniqueInput[]
-    update?: BukuBesarUpdateWithWhereUniqueWithoutHutangInput | BukuBesarUpdateWithWhereUniqueWithoutHutangInput[]
-    updateMany?: BukuBesarUpdateManyWithWhereWithoutHutangInput | BukuBesarUpdateManyWithWhereWithoutHutangInput[]
+    update?: BukuBesarUpdateWithWhereUniqueWithoutSupplierInput | BukuBesarUpdateWithWhereUniqueWithoutSupplierInput[]
+    updateMany?: BukuBesarUpdateManyWithWhereWithoutSupplierInput | BukuBesarUpdateManyWithWhereWithoutSupplierInput[]
     deleteMany?: BukuBesarScalarWhereInput | BukuBesarScalarWhereInput[]
   }
 
@@ -15968,31 +16235,31 @@ export namespace Prisma {
     deleteMany?: PesananPembelianScalarWhereInput | PesananPembelianScalarWhereInput[]
   }
 
-  export type JurnalUncheckedUpdateManyWithoutHutangNestedInput = {
-    create?: XOR<JurnalCreateWithoutHutangInput, JurnalUncheckedCreateWithoutHutangInput> | JurnalCreateWithoutHutangInput[] | JurnalUncheckedCreateWithoutHutangInput[]
-    connectOrCreate?: JurnalCreateOrConnectWithoutHutangInput | JurnalCreateOrConnectWithoutHutangInput[]
-    upsert?: JurnalUpsertWithWhereUniqueWithoutHutangInput | JurnalUpsertWithWhereUniqueWithoutHutangInput[]
-    createMany?: JurnalCreateManyHutangInputEnvelope
+  export type JurnalUncheckedUpdateManyWithoutSupplierNestedInput = {
+    create?: XOR<JurnalCreateWithoutSupplierInput, JurnalUncheckedCreateWithoutSupplierInput> | JurnalCreateWithoutSupplierInput[] | JurnalUncheckedCreateWithoutSupplierInput[]
+    connectOrCreate?: JurnalCreateOrConnectWithoutSupplierInput | JurnalCreateOrConnectWithoutSupplierInput[]
+    upsert?: JurnalUpsertWithWhereUniqueWithoutSupplierInput | JurnalUpsertWithWhereUniqueWithoutSupplierInput[]
+    createMany?: JurnalCreateManySupplierInputEnvelope
     set?: JurnalWhereUniqueInput | JurnalWhereUniqueInput[]
     disconnect?: JurnalWhereUniqueInput | JurnalWhereUniqueInput[]
     delete?: JurnalWhereUniqueInput | JurnalWhereUniqueInput[]
     connect?: JurnalWhereUniqueInput | JurnalWhereUniqueInput[]
-    update?: JurnalUpdateWithWhereUniqueWithoutHutangInput | JurnalUpdateWithWhereUniqueWithoutHutangInput[]
-    updateMany?: JurnalUpdateManyWithWhereWithoutHutangInput | JurnalUpdateManyWithWhereWithoutHutangInput[]
+    update?: JurnalUpdateWithWhereUniqueWithoutSupplierInput | JurnalUpdateWithWhereUniqueWithoutSupplierInput[]
+    updateMany?: JurnalUpdateManyWithWhereWithoutSupplierInput | JurnalUpdateManyWithWhereWithoutSupplierInput[]
     deleteMany?: JurnalScalarWhereInput | JurnalScalarWhereInput[]
   }
 
-  export type BukuBesarUncheckedUpdateManyWithoutHutangNestedInput = {
-    create?: XOR<BukuBesarCreateWithoutHutangInput, BukuBesarUncheckedCreateWithoutHutangInput> | BukuBesarCreateWithoutHutangInput[] | BukuBesarUncheckedCreateWithoutHutangInput[]
-    connectOrCreate?: BukuBesarCreateOrConnectWithoutHutangInput | BukuBesarCreateOrConnectWithoutHutangInput[]
-    upsert?: BukuBesarUpsertWithWhereUniqueWithoutHutangInput | BukuBesarUpsertWithWhereUniqueWithoutHutangInput[]
-    createMany?: BukuBesarCreateManyHutangInputEnvelope
+  export type BukuBesarUncheckedUpdateManyWithoutSupplierNestedInput = {
+    create?: XOR<BukuBesarCreateWithoutSupplierInput, BukuBesarUncheckedCreateWithoutSupplierInput> | BukuBesarCreateWithoutSupplierInput[] | BukuBesarUncheckedCreateWithoutSupplierInput[]
+    connectOrCreate?: BukuBesarCreateOrConnectWithoutSupplierInput | BukuBesarCreateOrConnectWithoutSupplierInput[]
+    upsert?: BukuBesarUpsertWithWhereUniqueWithoutSupplierInput | BukuBesarUpsertWithWhereUniqueWithoutSupplierInput[]
+    createMany?: BukuBesarCreateManySupplierInputEnvelope
     set?: BukuBesarWhereUniqueInput | BukuBesarWhereUniqueInput[]
     disconnect?: BukuBesarWhereUniqueInput | BukuBesarWhereUniqueInput[]
     delete?: BukuBesarWhereUniqueInput | BukuBesarWhereUniqueInput[]
     connect?: BukuBesarWhereUniqueInput | BukuBesarWhereUniqueInput[]
-    update?: BukuBesarUpdateWithWhereUniqueWithoutHutangInput | BukuBesarUpdateWithWhereUniqueWithoutHutangInput[]
-    updateMany?: BukuBesarUpdateManyWithWhereWithoutHutangInput | BukuBesarUpdateManyWithWhereWithoutHutangInput[]
+    update?: BukuBesarUpdateWithWhereUniqueWithoutSupplierInput | BukuBesarUpdateWithWhereUniqueWithoutSupplierInput[]
+    updateMany?: BukuBesarUpdateManyWithWhereWithoutSupplierInput | BukuBesarUpdateManyWithWhereWithoutSupplierInput[]
     deleteMany?: BukuBesarScalarWhereInput | BukuBesarScalarWhereInput[]
   }
 
@@ -16074,26 +16341,32 @@ export namespace Prisma {
     set?: $Enums.TipePembayaran
   }
 
-  export type AkunUpdateOneRequiredWithoutPesanan_pembelianNestedInput = {
+  export type AkunUpdateOneWithoutPesanan_pembelianNestedInput = {
     create?: XOR<AkunCreateWithoutPesanan_pembelianInput, AkunUncheckedCreateWithoutPesanan_pembelianInput>
     connectOrCreate?: AkunCreateOrConnectWithoutPesanan_pembelianInput
     upsert?: AkunUpsertWithoutPesanan_pembelianInput
+    disconnect?: AkunWhereInput | boolean
+    delete?: AkunWhereInput | boolean
     connect?: AkunWhereUniqueInput
     update?: XOR<XOR<AkunUpdateToOneWithWhereWithoutPesanan_pembelianInput, AkunUpdateWithoutPesanan_pembelianInput>, AkunUncheckedUpdateWithoutPesanan_pembelianInput>
   }
 
-  export type SupplierUpdateOneRequiredWithoutPesanan_pembelianNestedInput = {
+  export type SupplierUpdateOneWithoutPesanan_pembelianNestedInput = {
     create?: XOR<SupplierCreateWithoutPesanan_pembelianInput, SupplierUncheckedCreateWithoutPesanan_pembelianInput>
     connectOrCreate?: SupplierCreateOrConnectWithoutPesanan_pembelianInput
     upsert?: SupplierUpsertWithoutPesanan_pembelianInput
+    disconnect?: SupplierWhereInput | boolean
+    delete?: SupplierWhereInput | boolean
     connect?: SupplierWhereUniqueInput
     update?: XOR<XOR<SupplierUpdateToOneWithWhereWithoutPesanan_pembelianInput, SupplierUpdateWithoutPesanan_pembelianInput>, SupplierUncheckedUpdateWithoutPesanan_pembelianInput>
   }
 
-  export type PermintaanPembelianUpdateOneRequiredWithoutPesanan_pembelianNestedInput = {
+  export type PermintaanPembelianUpdateOneWithoutPesanan_pembelianNestedInput = {
     create?: XOR<PermintaanPembelianCreateWithoutPesanan_pembelianInput, PermintaanPembelianUncheckedCreateWithoutPesanan_pembelianInput>
     connectOrCreate?: PermintaanPembelianCreateOrConnectWithoutPesanan_pembelianInput
     upsert?: PermintaanPembelianUpsertWithoutPesanan_pembelianInput
+    disconnect?: PermintaanPembelianWhereInput | boolean
+    delete?: PermintaanPembelianWhereInput | boolean
     connect?: PermintaanPembelianWhereUniqueInput
     update?: XOR<XOR<PermintaanPembelianUpdateToOneWithWhereWithoutPesanan_pembelianInput, PermintaanPembelianUpdateWithoutPesanan_pembelianInput>, PermintaanPembelianUncheckedUpdateWithoutPesanan_pembelianInput>
   }
@@ -16216,10 +16489,12 @@ export namespace Prisma {
     connect?: PesananPembelianWhereUniqueInput
   }
 
-  export type PesananPembelianUpdateOneRequiredWithoutPenerimaan_barangNestedInput = {
+  export type PesananPembelianUpdateOneWithoutPenerimaan_barangNestedInput = {
     create?: XOR<PesananPembelianCreateWithoutPenerimaan_barangInput, PesananPembelianUncheckedCreateWithoutPenerimaan_barangInput>
     connectOrCreate?: PesananPembelianCreateOrConnectWithoutPenerimaan_barangInput
     upsert?: PesananPembelianUpsertWithoutPenerimaan_barangInput
+    disconnect?: PesananPembelianWhereInput | boolean
+    delete?: PesananPembelianWhereInput | boolean
     connect?: PesananPembelianWhereUniqueInput
     update?: XOR<XOR<PesananPembelianUpdateToOneWithWhereWithoutPenerimaan_barangInput, PesananPembelianUpdateWithoutPenerimaan_barangInput>, PesananPembelianUncheckedUpdateWithoutPenerimaan_barangInput>
   }
@@ -16230,10 +16505,12 @@ export namespace Prisma {
     connect?: PesananPembelianWhereUniqueInput
   }
 
-  export type PesananPembelianUpdateOneRequiredWithoutPembayaranNestedInput = {
+  export type PesananPembelianUpdateOneWithoutPembayaranNestedInput = {
     create?: XOR<PesananPembelianCreateWithoutPembayaranInput, PesananPembelianUncheckedCreateWithoutPembayaranInput>
     connectOrCreate?: PesananPembelianCreateOrConnectWithoutPembayaranInput
     upsert?: PesananPembelianUpsertWithoutPembayaranInput
+    disconnect?: PesananPembelianWhereInput | boolean
+    delete?: PesananPembelianWhereInput | boolean
     connect?: PesananPembelianWhereUniqueInput
     update?: XOR<XOR<PesananPembelianUpdateToOneWithWhereWithoutPembayaranInput, PesananPembelianUpdateWithoutPembayaranInput>, PesananPembelianUncheckedUpdateWithoutPembayaranInput>
   }
@@ -16256,26 +16533,32 @@ export namespace Prisma {
     connect?: SupplierWhereUniqueInput
   }
 
-  export type AkunUpdateOneRequiredWithoutJurnalNestedInput = {
+  export type AkunUpdateOneWithoutJurnalNestedInput = {
     create?: XOR<AkunCreateWithoutJurnalInput, AkunUncheckedCreateWithoutJurnalInput>
     connectOrCreate?: AkunCreateOrConnectWithoutJurnalInput
     upsert?: AkunUpsertWithoutJurnalInput
+    disconnect?: AkunWhereInput | boolean
+    delete?: AkunWhereInput | boolean
     connect?: AkunWhereUniqueInput
     update?: XOR<XOR<AkunUpdateToOneWithWhereWithoutJurnalInput, AkunUpdateWithoutJurnalInput>, AkunUncheckedUpdateWithoutJurnalInput>
   }
 
-  export type PesananPembelianUpdateOneRequiredWithoutJurnalNestedInput = {
+  export type PesananPembelianUpdateOneWithoutJurnalNestedInput = {
     create?: XOR<PesananPembelianCreateWithoutJurnalInput, PesananPembelianUncheckedCreateWithoutJurnalInput>
     connectOrCreate?: PesananPembelianCreateOrConnectWithoutJurnalInput
     upsert?: PesananPembelianUpsertWithoutJurnalInput
+    disconnect?: PesananPembelianWhereInput | boolean
+    delete?: PesananPembelianWhereInput | boolean
     connect?: PesananPembelianWhereUniqueInput
     update?: XOR<XOR<PesananPembelianUpdateToOneWithWhereWithoutJurnalInput, PesananPembelianUpdateWithoutJurnalInput>, PesananPembelianUncheckedUpdateWithoutJurnalInput>
   }
 
-  export type SupplierUpdateOneRequiredWithoutJurnalNestedInput = {
+  export type SupplierUpdateOneWithoutJurnalNestedInput = {
     create?: XOR<SupplierCreateWithoutJurnalInput, SupplierUncheckedCreateWithoutJurnalInput>
     connectOrCreate?: SupplierCreateOrConnectWithoutJurnalInput
     upsert?: SupplierUpsertWithoutJurnalInput
+    disconnect?: SupplierWhereInput | boolean
+    delete?: SupplierWhereInput | boolean
     connect?: SupplierWhereUniqueInput
     update?: XOR<XOR<SupplierUpdateToOneWithWhereWithoutJurnalInput, SupplierUpdateWithoutJurnalInput>, SupplierUncheckedUpdateWithoutJurnalInput>
   }
@@ -16298,26 +16581,32 @@ export namespace Prisma {
     connect?: SupplierWhereUniqueInput
   }
 
-  export type AkunUpdateOneRequiredWithoutBuku_besarNestedInput = {
+  export type AkunUpdateOneWithoutBuku_besarNestedInput = {
     create?: XOR<AkunCreateWithoutBuku_besarInput, AkunUncheckedCreateWithoutBuku_besarInput>
     connectOrCreate?: AkunCreateOrConnectWithoutBuku_besarInput
     upsert?: AkunUpsertWithoutBuku_besarInput
+    disconnect?: AkunWhereInput | boolean
+    delete?: AkunWhereInput | boolean
     connect?: AkunWhereUniqueInput
     update?: XOR<XOR<AkunUpdateToOneWithWhereWithoutBuku_besarInput, AkunUpdateWithoutBuku_besarInput>, AkunUncheckedUpdateWithoutBuku_besarInput>
   }
 
-  export type PesananPembelianUpdateOneRequiredWithoutBuku_besarNestedInput = {
+  export type PesananPembelianUpdateOneWithoutBuku_besarNestedInput = {
     create?: XOR<PesananPembelianCreateWithoutBuku_besarInput, PesananPembelianUncheckedCreateWithoutBuku_besarInput>
     connectOrCreate?: PesananPembelianCreateOrConnectWithoutBuku_besarInput
     upsert?: PesananPembelianUpsertWithoutBuku_besarInput
+    disconnect?: PesananPembelianWhereInput | boolean
+    delete?: PesananPembelianWhereInput | boolean
     connect?: PesananPembelianWhereUniqueInput
     update?: XOR<XOR<PesananPembelianUpdateToOneWithWhereWithoutBuku_besarInput, PesananPembelianUpdateWithoutBuku_besarInput>, PesananPembelianUncheckedUpdateWithoutBuku_besarInput>
   }
 
-  export type SupplierUpdateOneRequiredWithoutBuku_besarNestedInput = {
+  export type SupplierUpdateOneWithoutBuku_besarNestedInput = {
     create?: XOR<SupplierCreateWithoutBuku_besarInput, SupplierUncheckedCreateWithoutBuku_besarInput>
     connectOrCreate?: SupplierCreateOrConnectWithoutBuku_besarInput
     upsert?: SupplierUpsertWithoutBuku_besarInput
+    disconnect?: SupplierWhereInput | boolean
+    delete?: SupplierWhereInput | boolean
     connect?: SupplierWhereUniqueInput
     update?: XOR<XOR<SupplierUpdateToOneWithWhereWithoutBuku_besarInput, SupplierUpdateWithoutBuku_besarInput>, SupplierUncheckedUpdateWithoutBuku_besarInput>
   }
@@ -16389,6 +16678,48 @@ export namespace Prisma {
     _max?: NestedDateTimeFilter<$PrismaModel>
   }
 
+  export type NestedStringNullableFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    not?: NestedStringNullableFilter<$PrismaModel> | string | null
+  }
+
+  export type NestedStringNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    not?: NestedStringNullableWithAggregatesFilter<$PrismaModel> | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedStringNullableFilter<$PrismaModel>
+    _max?: NestedStringNullableFilter<$PrismaModel>
+  }
+
+  export type NestedIntNullableFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableFilter<$PrismaModel> | number | null
+  }
+
   export type NestedFloatFilter<$PrismaModel = never> = {
     equals?: number | FloatFieldRefInput<$PrismaModel>
     in?: number[] | ListFloatFieldRefInput<$PrismaModel>
@@ -16439,17 +16770,6 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedDateTimeNullableFilter<$PrismaModel>
     _max?: NestedDateTimeNullableFilter<$PrismaModel>
-  }
-
-  export type NestedIntNullableFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntNullableFilter<$PrismaModel> | number | null
   }
 
   export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
@@ -16535,7 +16855,7 @@ export namespace Prisma {
     name?: StringFilter<"User"> | string
     email?: StringFilter<"User"> | string
     password?: StringFilter<"User"> | string
-    id_role?: StringFilter<"User"> | string
+    id_role?: StringNullableFilter<"User"> | string | null
     created_at?: DateTimeFilter<"User"> | Date | string
   }
 
@@ -16588,8 +16908,8 @@ export namespace Prisma {
     nominal_pembayaran: number
     tanggal_jatuh_tempo: Date | string
     created_at?: Date | string
-    supplier: SupplierCreateNestedOneWithoutPesanan_pembelianInput
-    permintaan_pembelian: PermintaanPembelianCreateNestedOneWithoutPesanan_pembelianInput
+    supplier?: SupplierCreateNestedOneWithoutPesanan_pembelianInput
+    permintaan_pembelian?: PermintaanPembelianCreateNestedOneWithoutPesanan_pembelianInput
     penerimaan_barang?: PenerimaanBarangCreateNestedManyWithoutPesanan_pembelianInput
     pembayaran?: PembayaranCreateNestedManyWithoutPesanan_pembelianInput
     jurnal?: JurnalCreateNestedManyWithoutPesanan_pembelianInput
@@ -16598,8 +16918,8 @@ export namespace Prisma {
 
   export type PesananPembelianUncheckedCreateWithoutAkunInput = {
     id?: string
-    id_supplier: string
-    id_permintaan_pembelian: string
+    id_supplier?: string | null
+    id_permintaan_pembelian?: string | null
     invoice: string
     nama_pesanan: string
     total: number
@@ -16629,14 +16949,14 @@ export namespace Prisma {
     debet: number
     kredit: number
     created_at?: Date | string
-    pesanan_pembelian: PesananPembelianCreateNestedOneWithoutJurnalInput
-    hutang: SupplierCreateNestedOneWithoutJurnalInput
+    pesanan_pembelian?: PesananPembelianCreateNestedOneWithoutJurnalInput
+    supplier?: SupplierCreateNestedOneWithoutJurnalInput
   }
 
   export type JurnalUncheckedCreateWithoutAkunInput = {
     id?: string
-    id_pesanan_pembelian: string
-    id_hutang: string
+    id_pesanan_pembelian?: string | null
+    id_supplier?: string | null
     nama_jurnal_umum: string
     debet: number
     kredit: number
@@ -16660,14 +16980,14 @@ export namespace Prisma {
     kredit: number
     saldo: number
     created_at?: Date | string
-    pesanan_pembelian: PesananPembelianCreateNestedOneWithoutBuku_besarInput
-    hutang: SupplierCreateNestedOneWithoutBuku_besarInput
+    pesanan_pembelian?: PesananPembelianCreateNestedOneWithoutBuku_besarInput
+    supplier?: SupplierCreateNestedOneWithoutBuku_besarInput
   }
 
   export type BukuBesarUncheckedCreateWithoutAkunInput = {
     id?: string
-    id_pesanan_pembelian: string
-    id_hutang: string
+    id_pesanan_pembelian?: string | null
+    id_supplier?: string | null
     nama_buku_besar: string
     debet: number
     kredit: number
@@ -16706,9 +17026,9 @@ export namespace Prisma {
     OR?: PesananPembelianScalarWhereInput[]
     NOT?: PesananPembelianScalarWhereInput | PesananPembelianScalarWhereInput[]
     id?: StringFilter<"PesananPembelian"> | string
-    id_akun?: StringFilter<"PesananPembelian"> | string
-    id_supplier?: StringFilter<"PesananPembelian"> | string
-    id_permintaan_pembelian?: StringFilter<"PesananPembelian"> | string
+    id_akun?: StringNullableFilter<"PesananPembelian"> | string | null
+    id_supplier?: StringNullableFilter<"PesananPembelian"> | string | null
+    id_permintaan_pembelian?: StringNullableFilter<"PesananPembelian"> | string | null
     invoice?: StringFilter<"PesananPembelian"> | string
     nama_pesanan?: StringFilter<"PesananPembelian"> | string
     total?: IntFilter<"PesananPembelian"> | number
@@ -16739,9 +17059,9 @@ export namespace Prisma {
     OR?: JurnalScalarWhereInput[]
     NOT?: JurnalScalarWhereInput | JurnalScalarWhereInput[]
     id?: StringFilter<"Jurnal"> | string
-    id_akun?: StringFilter<"Jurnal"> | string
-    id_pesanan_pembelian?: StringFilter<"Jurnal"> | string
-    id_hutang?: StringFilter<"Jurnal"> | string
+    id_akun?: StringNullableFilter<"Jurnal"> | string | null
+    id_pesanan_pembelian?: StringNullableFilter<"Jurnal"> | string | null
+    id_supplier?: StringNullableFilter<"Jurnal"> | string | null
     nama_jurnal_umum?: StringFilter<"Jurnal"> | string
     debet?: FloatFilter<"Jurnal"> | number
     kredit?: FloatFilter<"Jurnal"> | number
@@ -16769,9 +17089,9 @@ export namespace Prisma {
     OR?: BukuBesarScalarWhereInput[]
     NOT?: BukuBesarScalarWhereInput | BukuBesarScalarWhereInput[]
     id?: StringFilter<"BukuBesar"> | string
-    id_akun?: StringFilter<"BukuBesar"> | string
-    id_pesanan_pembelian?: StringFilter<"BukuBesar"> | string
-    id_hutang?: StringFilter<"BukuBesar"> | string
+    id_akun?: StringNullableFilter<"BukuBesar"> | string | null
+    id_pesanan_pembelian?: StringNullableFilter<"BukuBesar"> | string | null
+    id_supplier?: StringNullableFilter<"BukuBesar"> | string | null
     nama_buku_besar?: StringFilter<"BukuBesar"> | string
     debet?: FloatFilter<"BukuBesar"> | number
     kredit?: FloatFilter<"BukuBesar"> | number
@@ -16788,8 +17108,8 @@ export namespace Prisma {
     nominal_pembayaran: number
     tanggal_jatuh_tempo: Date | string
     created_at?: Date | string
-    akun: AkunCreateNestedOneWithoutPesanan_pembelianInput
-    supplier: SupplierCreateNestedOneWithoutPesanan_pembelianInput
+    akun?: AkunCreateNestedOneWithoutPesanan_pembelianInput
+    supplier?: SupplierCreateNestedOneWithoutPesanan_pembelianInput
     penerimaan_barang?: PenerimaanBarangCreateNestedManyWithoutPesanan_pembelianInput
     pembayaran?: PembayaranCreateNestedManyWithoutPesanan_pembelianInput
     jurnal?: JurnalCreateNestedManyWithoutPesanan_pembelianInput
@@ -16798,8 +17118,8 @@ export namespace Prisma {
 
   export type PesananPembelianUncheckedCreateWithoutPermintaan_pembelianInput = {
     id?: string
-    id_akun: string
-    id_supplier: string
+    id_akun?: string | null
+    id_supplier?: string | null
     invoice: string
     nama_pesanan: string
     total: number
@@ -16848,8 +17168,8 @@ export namespace Prisma {
     nominal_pembayaran: number
     tanggal_jatuh_tempo: Date | string
     created_at?: Date | string
-    akun: AkunCreateNestedOneWithoutPesanan_pembelianInput
-    permintaan_pembelian: PermintaanPembelianCreateNestedOneWithoutPesanan_pembelianInput
+    akun?: AkunCreateNestedOneWithoutPesanan_pembelianInput
+    permintaan_pembelian?: PermintaanPembelianCreateNestedOneWithoutPesanan_pembelianInput
     penerimaan_barang?: PenerimaanBarangCreateNestedManyWithoutPesanan_pembelianInput
     pembayaran?: PembayaranCreateNestedManyWithoutPesanan_pembelianInput
     jurnal?: JurnalCreateNestedManyWithoutPesanan_pembelianInput
@@ -16858,8 +17178,8 @@ export namespace Prisma {
 
   export type PesananPembelianUncheckedCreateWithoutSupplierInput = {
     id?: string
-    id_akun: string
-    id_permintaan_pembelian: string
+    id_akun?: string | null
+    id_permintaan_pembelian?: string | null
     invoice: string
     nama_pesanan: string
     total: number
@@ -16883,51 +17203,51 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
-  export type JurnalCreateWithoutHutangInput = {
+  export type JurnalCreateWithoutSupplierInput = {
     id?: string
     nama_jurnal_umum: string
     debet: number
     kredit: number
     created_at?: Date | string
-    akun: AkunCreateNestedOneWithoutJurnalInput
-    pesanan_pembelian: PesananPembelianCreateNestedOneWithoutJurnalInput
+    akun?: AkunCreateNestedOneWithoutJurnalInput
+    pesanan_pembelian?: PesananPembelianCreateNestedOneWithoutJurnalInput
   }
 
-  export type JurnalUncheckedCreateWithoutHutangInput = {
+  export type JurnalUncheckedCreateWithoutSupplierInput = {
     id?: string
-    id_akun: string
-    id_pesanan_pembelian: string
+    id_akun?: string | null
+    id_pesanan_pembelian?: string | null
     nama_jurnal_umum: string
     debet: number
     kredit: number
     created_at?: Date | string
   }
 
-  export type JurnalCreateOrConnectWithoutHutangInput = {
+  export type JurnalCreateOrConnectWithoutSupplierInput = {
     where: JurnalWhereUniqueInput
-    create: XOR<JurnalCreateWithoutHutangInput, JurnalUncheckedCreateWithoutHutangInput>
+    create: XOR<JurnalCreateWithoutSupplierInput, JurnalUncheckedCreateWithoutSupplierInput>
   }
 
-  export type JurnalCreateManyHutangInputEnvelope = {
-    data: JurnalCreateManyHutangInput | JurnalCreateManyHutangInput[]
+  export type JurnalCreateManySupplierInputEnvelope = {
+    data: JurnalCreateManySupplierInput | JurnalCreateManySupplierInput[]
     skipDuplicates?: boolean
   }
 
-  export type BukuBesarCreateWithoutHutangInput = {
+  export type BukuBesarCreateWithoutSupplierInput = {
     id?: string
     nama_buku_besar: string
     debet: number
     kredit: number
     saldo: number
     created_at?: Date | string
-    akun: AkunCreateNestedOneWithoutBuku_besarInput
-    pesanan_pembelian: PesananPembelianCreateNestedOneWithoutBuku_besarInput
+    akun?: AkunCreateNestedOneWithoutBuku_besarInput
+    pesanan_pembelian?: PesananPembelianCreateNestedOneWithoutBuku_besarInput
   }
 
-  export type BukuBesarUncheckedCreateWithoutHutangInput = {
+  export type BukuBesarUncheckedCreateWithoutSupplierInput = {
     id?: string
-    id_akun: string
-    id_pesanan_pembelian: string
+    id_akun?: string | null
+    id_pesanan_pembelian?: string | null
     nama_buku_besar: string
     debet: number
     kredit: number
@@ -16935,13 +17255,13 @@ export namespace Prisma {
     created_at?: Date | string
   }
 
-  export type BukuBesarCreateOrConnectWithoutHutangInput = {
+  export type BukuBesarCreateOrConnectWithoutSupplierInput = {
     where: BukuBesarWhereUniqueInput
-    create: XOR<BukuBesarCreateWithoutHutangInput, BukuBesarUncheckedCreateWithoutHutangInput>
+    create: XOR<BukuBesarCreateWithoutSupplierInput, BukuBesarUncheckedCreateWithoutSupplierInput>
   }
 
-  export type BukuBesarCreateManyHutangInputEnvelope = {
-    data: BukuBesarCreateManyHutangInput | BukuBesarCreateManyHutangInput[]
+  export type BukuBesarCreateManySupplierInputEnvelope = {
+    data: BukuBesarCreateManySupplierInput | BukuBesarCreateManySupplierInput[]
     skipDuplicates?: boolean
   }
 
@@ -16961,36 +17281,36 @@ export namespace Prisma {
     data: XOR<PesananPembelianUpdateManyMutationInput, PesananPembelianUncheckedUpdateManyWithoutSupplierInput>
   }
 
-  export type JurnalUpsertWithWhereUniqueWithoutHutangInput = {
+  export type JurnalUpsertWithWhereUniqueWithoutSupplierInput = {
     where: JurnalWhereUniqueInput
-    update: XOR<JurnalUpdateWithoutHutangInput, JurnalUncheckedUpdateWithoutHutangInput>
-    create: XOR<JurnalCreateWithoutHutangInput, JurnalUncheckedCreateWithoutHutangInput>
+    update: XOR<JurnalUpdateWithoutSupplierInput, JurnalUncheckedUpdateWithoutSupplierInput>
+    create: XOR<JurnalCreateWithoutSupplierInput, JurnalUncheckedCreateWithoutSupplierInput>
   }
 
-  export type JurnalUpdateWithWhereUniqueWithoutHutangInput = {
+  export type JurnalUpdateWithWhereUniqueWithoutSupplierInput = {
     where: JurnalWhereUniqueInput
-    data: XOR<JurnalUpdateWithoutHutangInput, JurnalUncheckedUpdateWithoutHutangInput>
+    data: XOR<JurnalUpdateWithoutSupplierInput, JurnalUncheckedUpdateWithoutSupplierInput>
   }
 
-  export type JurnalUpdateManyWithWhereWithoutHutangInput = {
+  export type JurnalUpdateManyWithWhereWithoutSupplierInput = {
     where: JurnalScalarWhereInput
-    data: XOR<JurnalUpdateManyMutationInput, JurnalUncheckedUpdateManyWithoutHutangInput>
+    data: XOR<JurnalUpdateManyMutationInput, JurnalUncheckedUpdateManyWithoutSupplierInput>
   }
 
-  export type BukuBesarUpsertWithWhereUniqueWithoutHutangInput = {
+  export type BukuBesarUpsertWithWhereUniqueWithoutSupplierInput = {
     where: BukuBesarWhereUniqueInput
-    update: XOR<BukuBesarUpdateWithoutHutangInput, BukuBesarUncheckedUpdateWithoutHutangInput>
-    create: XOR<BukuBesarCreateWithoutHutangInput, BukuBesarUncheckedCreateWithoutHutangInput>
+    update: XOR<BukuBesarUpdateWithoutSupplierInput, BukuBesarUncheckedUpdateWithoutSupplierInput>
+    create: XOR<BukuBesarCreateWithoutSupplierInput, BukuBesarUncheckedCreateWithoutSupplierInput>
   }
 
-  export type BukuBesarUpdateWithWhereUniqueWithoutHutangInput = {
+  export type BukuBesarUpdateWithWhereUniqueWithoutSupplierInput = {
     where: BukuBesarWhereUniqueInput
-    data: XOR<BukuBesarUpdateWithoutHutangInput, BukuBesarUncheckedUpdateWithoutHutangInput>
+    data: XOR<BukuBesarUpdateWithoutSupplierInput, BukuBesarUncheckedUpdateWithoutSupplierInput>
   }
 
-  export type BukuBesarUpdateManyWithWhereWithoutHutangInput = {
+  export type BukuBesarUpdateManyWithWhereWithoutSupplierInput = {
     where: BukuBesarScalarWhereInput
-    data: XOR<BukuBesarUpdateManyMutationInput, BukuBesarUncheckedUpdateManyWithoutHutangInput>
+    data: XOR<BukuBesarUpdateManyMutationInput, BukuBesarUncheckedUpdateManyWithoutSupplierInput>
   }
 
   export type AkunCreateWithoutPesanan_pembelianInput = {
@@ -17027,8 +17347,8 @@ export namespace Prisma {
     saldo_hutang: number
     created_at?: Date | string
     deleted_at?: Date | string | null
-    jurnal?: JurnalCreateNestedManyWithoutHutangInput
-    buku_besar?: BukuBesarCreateNestedManyWithoutHutangInput
+    jurnal?: JurnalCreateNestedManyWithoutSupplierInput
+    buku_besar?: BukuBesarCreateNestedManyWithoutSupplierInput
   }
 
   export type SupplierUncheckedCreateWithoutPesanan_pembelianInput = {
@@ -17038,8 +17358,8 @@ export namespace Prisma {
     saldo_hutang: number
     created_at?: Date | string
     deleted_at?: Date | string | null
-    jurnal?: JurnalUncheckedCreateNestedManyWithoutHutangInput
-    buku_besar?: BukuBesarUncheckedCreateNestedManyWithoutHutangInput
+    jurnal?: JurnalUncheckedCreateNestedManyWithoutSupplierInput
+    buku_besar?: BukuBesarUncheckedCreateNestedManyWithoutSupplierInput
   }
 
   export type SupplierCreateOrConnectWithoutPesanan_pembelianInput = {
@@ -17130,14 +17450,14 @@ export namespace Prisma {
     debet: number
     kredit: number
     created_at?: Date | string
-    akun: AkunCreateNestedOneWithoutJurnalInput
-    hutang: SupplierCreateNestedOneWithoutJurnalInput
+    akun?: AkunCreateNestedOneWithoutJurnalInput
+    supplier?: SupplierCreateNestedOneWithoutJurnalInput
   }
 
   export type JurnalUncheckedCreateWithoutPesanan_pembelianInput = {
     id?: string
-    id_akun: string
-    id_hutang: string
+    id_akun?: string | null
+    id_supplier?: string | null
     nama_jurnal_umum: string
     debet: number
     kredit: number
@@ -17161,14 +17481,14 @@ export namespace Prisma {
     kredit: number
     saldo: number
     created_at?: Date | string
-    akun: AkunCreateNestedOneWithoutBuku_besarInput
-    hutang: SupplierCreateNestedOneWithoutBuku_besarInput
+    akun?: AkunCreateNestedOneWithoutBuku_besarInput
+    supplier?: SupplierCreateNestedOneWithoutBuku_besarInput
   }
 
   export type BukuBesarUncheckedCreateWithoutPesanan_pembelianInput = {
     id?: string
-    id_akun: string
-    id_hutang: string
+    id_akun?: string | null
+    id_supplier?: string | null
     nama_buku_besar: string
     debet: number
     kredit: number
@@ -17237,8 +17557,8 @@ export namespace Prisma {
     saldo_hutang?: FloatFieldUpdateOperationsInput | number
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    jurnal?: JurnalUpdateManyWithoutHutangNestedInput
-    buku_besar?: BukuBesarUpdateManyWithoutHutangNestedInput
+    jurnal?: JurnalUpdateManyWithoutSupplierNestedInput
+    buku_besar?: BukuBesarUpdateManyWithoutSupplierNestedInput
   }
 
   export type SupplierUncheckedUpdateWithoutPesanan_pembelianInput = {
@@ -17248,8 +17568,8 @@ export namespace Prisma {
     saldo_hutang?: FloatFieldUpdateOperationsInput | number
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    jurnal?: JurnalUncheckedUpdateManyWithoutHutangNestedInput
-    buku_besar?: BukuBesarUncheckedUpdateManyWithoutHutangNestedInput
+    jurnal?: JurnalUncheckedUpdateManyWithoutSupplierNestedInput
+    buku_besar?: BukuBesarUncheckedUpdateManyWithoutSupplierNestedInput
   }
 
   export type PermintaanPembelianUpsertWithoutPesanan_pembelianInput = {
@@ -17300,7 +17620,7 @@ export namespace Prisma {
     OR?: PenerimaanBarangScalarWhereInput[]
     NOT?: PenerimaanBarangScalarWhereInput | PenerimaanBarangScalarWhereInput[]
     id?: StringFilter<"PenerimaanBarang"> | string
-    id_pesanan_pembelian?: StringFilter<"PenerimaanBarang"> | string
+    id_pesanan_pembelian?: StringNullableFilter<"PenerimaanBarang"> | string | null
     tanggal_penerimaan?: DateTimeFilter<"PenerimaanBarang"> | Date | string
     invoice_no?: StringFilter<"PenerimaanBarang"> | string
     nama_produk?: StringFilter<"PenerimaanBarang"> | string
@@ -17330,7 +17650,7 @@ export namespace Prisma {
     OR?: PembayaranScalarWhereInput[]
     NOT?: PembayaranScalarWhereInput | PembayaranScalarWhereInput[]
     id?: StringFilter<"Pembayaran"> | string
-    id_pesanan_pembelian?: StringFilter<"Pembayaran"> | string
+    id_pesanan_pembelian?: StringNullableFilter<"Pembayaran"> | string | null
     invoice_pembayaran_hutang?: StringFilter<"Pembayaran"> | string
     nama_pembayaran_hutang?: StringFilter<"Pembayaran"> | string
     nominal_pembayaran_hutang?: FloatFilter<"Pembayaran"> | number
@@ -17378,9 +17698,9 @@ export namespace Prisma {
     nominal_pembayaran: number
     tanggal_jatuh_tempo: Date | string
     created_at?: Date | string
-    akun: AkunCreateNestedOneWithoutPesanan_pembelianInput
-    supplier: SupplierCreateNestedOneWithoutPesanan_pembelianInput
-    permintaan_pembelian: PermintaanPembelianCreateNestedOneWithoutPesanan_pembelianInput
+    akun?: AkunCreateNestedOneWithoutPesanan_pembelianInput
+    supplier?: SupplierCreateNestedOneWithoutPesanan_pembelianInput
+    permintaan_pembelian?: PermintaanPembelianCreateNestedOneWithoutPesanan_pembelianInput
     pembayaran?: PembayaranCreateNestedManyWithoutPesanan_pembelianInput
     jurnal?: JurnalCreateNestedManyWithoutPesanan_pembelianInput
     buku_besar?: BukuBesarCreateNestedManyWithoutPesanan_pembelianInput
@@ -17388,9 +17708,9 @@ export namespace Prisma {
 
   export type PesananPembelianUncheckedCreateWithoutPenerimaan_barangInput = {
     id?: string
-    id_akun: string
-    id_supplier: string
-    id_permintaan_pembelian: string
+    id_akun?: string | null
+    id_supplier?: string | null
+    id_permintaan_pembelian?: string | null
     invoice: string
     nama_pesanan: string
     total: number
@@ -17428,9 +17748,9 @@ export namespace Prisma {
     nominal_pembayaran?: IntFieldUpdateOperationsInput | number
     tanggal_jatuh_tempo?: DateTimeFieldUpdateOperationsInput | Date | string
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
-    akun?: AkunUpdateOneRequiredWithoutPesanan_pembelianNestedInput
-    supplier?: SupplierUpdateOneRequiredWithoutPesanan_pembelianNestedInput
-    permintaan_pembelian?: PermintaanPembelianUpdateOneRequiredWithoutPesanan_pembelianNestedInput
+    akun?: AkunUpdateOneWithoutPesanan_pembelianNestedInput
+    supplier?: SupplierUpdateOneWithoutPesanan_pembelianNestedInput
+    permintaan_pembelian?: PermintaanPembelianUpdateOneWithoutPesanan_pembelianNestedInput
     pembayaran?: PembayaranUpdateManyWithoutPesanan_pembelianNestedInput
     jurnal?: JurnalUpdateManyWithoutPesanan_pembelianNestedInput
     buku_besar?: BukuBesarUpdateManyWithoutPesanan_pembelianNestedInput
@@ -17438,9 +17758,9 @@ export namespace Prisma {
 
   export type PesananPembelianUncheckedUpdateWithoutPenerimaan_barangInput = {
     id?: StringFieldUpdateOperationsInput | string
-    id_akun?: StringFieldUpdateOperationsInput | string
-    id_supplier?: StringFieldUpdateOperationsInput | string
-    id_permintaan_pembelian?: StringFieldUpdateOperationsInput | string
+    id_akun?: NullableStringFieldUpdateOperationsInput | string | null
+    id_supplier?: NullableStringFieldUpdateOperationsInput | string | null
+    id_permintaan_pembelian?: NullableStringFieldUpdateOperationsInput | string | null
     invoice?: StringFieldUpdateOperationsInput | string
     nama_pesanan?: StringFieldUpdateOperationsInput | string
     total?: IntFieldUpdateOperationsInput | number
@@ -17462,9 +17782,9 @@ export namespace Prisma {
     nominal_pembayaran: number
     tanggal_jatuh_tempo: Date | string
     created_at?: Date | string
-    akun: AkunCreateNestedOneWithoutPesanan_pembelianInput
-    supplier: SupplierCreateNestedOneWithoutPesanan_pembelianInput
-    permintaan_pembelian: PermintaanPembelianCreateNestedOneWithoutPesanan_pembelianInput
+    akun?: AkunCreateNestedOneWithoutPesanan_pembelianInput
+    supplier?: SupplierCreateNestedOneWithoutPesanan_pembelianInput
+    permintaan_pembelian?: PermintaanPembelianCreateNestedOneWithoutPesanan_pembelianInput
     penerimaan_barang?: PenerimaanBarangCreateNestedManyWithoutPesanan_pembelianInput
     jurnal?: JurnalCreateNestedManyWithoutPesanan_pembelianInput
     buku_besar?: BukuBesarCreateNestedManyWithoutPesanan_pembelianInput
@@ -17472,9 +17792,9 @@ export namespace Prisma {
 
   export type PesananPembelianUncheckedCreateWithoutPembayaranInput = {
     id?: string
-    id_akun: string
-    id_supplier: string
-    id_permintaan_pembelian: string
+    id_akun?: string | null
+    id_supplier?: string | null
+    id_permintaan_pembelian?: string | null
     invoice: string
     nama_pesanan: string
     total: number
@@ -17512,9 +17832,9 @@ export namespace Prisma {
     nominal_pembayaran?: IntFieldUpdateOperationsInput | number
     tanggal_jatuh_tempo?: DateTimeFieldUpdateOperationsInput | Date | string
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
-    akun?: AkunUpdateOneRequiredWithoutPesanan_pembelianNestedInput
-    supplier?: SupplierUpdateOneRequiredWithoutPesanan_pembelianNestedInput
-    permintaan_pembelian?: PermintaanPembelianUpdateOneRequiredWithoutPesanan_pembelianNestedInput
+    akun?: AkunUpdateOneWithoutPesanan_pembelianNestedInput
+    supplier?: SupplierUpdateOneWithoutPesanan_pembelianNestedInput
+    permintaan_pembelian?: PermintaanPembelianUpdateOneWithoutPesanan_pembelianNestedInput
     penerimaan_barang?: PenerimaanBarangUpdateManyWithoutPesanan_pembelianNestedInput
     jurnal?: JurnalUpdateManyWithoutPesanan_pembelianNestedInput
     buku_besar?: BukuBesarUpdateManyWithoutPesanan_pembelianNestedInput
@@ -17522,9 +17842,9 @@ export namespace Prisma {
 
   export type PesananPembelianUncheckedUpdateWithoutPembayaranInput = {
     id?: StringFieldUpdateOperationsInput | string
-    id_akun?: StringFieldUpdateOperationsInput | string
-    id_supplier?: StringFieldUpdateOperationsInput | string
-    id_permintaan_pembelian?: StringFieldUpdateOperationsInput | string
+    id_akun?: NullableStringFieldUpdateOperationsInput | string | null
+    id_supplier?: NullableStringFieldUpdateOperationsInput | string | null
+    id_permintaan_pembelian?: NullableStringFieldUpdateOperationsInput | string | null
     invoice?: StringFieldUpdateOperationsInput | string
     nama_pesanan?: StringFieldUpdateOperationsInput | string
     total?: IntFieldUpdateOperationsInput | number
@@ -17573,9 +17893,9 @@ export namespace Prisma {
     nominal_pembayaran: number
     tanggal_jatuh_tempo: Date | string
     created_at?: Date | string
-    akun: AkunCreateNestedOneWithoutPesanan_pembelianInput
-    supplier: SupplierCreateNestedOneWithoutPesanan_pembelianInput
-    permintaan_pembelian: PermintaanPembelianCreateNestedOneWithoutPesanan_pembelianInput
+    akun?: AkunCreateNestedOneWithoutPesanan_pembelianInput
+    supplier?: SupplierCreateNestedOneWithoutPesanan_pembelianInput
+    permintaan_pembelian?: PermintaanPembelianCreateNestedOneWithoutPesanan_pembelianInput
     penerimaan_barang?: PenerimaanBarangCreateNestedManyWithoutPesanan_pembelianInput
     pembayaran?: PembayaranCreateNestedManyWithoutPesanan_pembelianInput
     buku_besar?: BukuBesarCreateNestedManyWithoutPesanan_pembelianInput
@@ -17583,9 +17903,9 @@ export namespace Prisma {
 
   export type PesananPembelianUncheckedCreateWithoutJurnalInput = {
     id?: string
-    id_akun: string
-    id_supplier: string
-    id_permintaan_pembelian: string
+    id_akun?: string | null
+    id_supplier?: string | null
+    id_permintaan_pembelian?: string | null
     invoice: string
     nama_pesanan: string
     total: number
@@ -17611,7 +17931,7 @@ export namespace Prisma {
     created_at?: Date | string
     deleted_at?: Date | string | null
     pesanan_pembelian?: PesananPembelianCreateNestedManyWithoutSupplierInput
-    buku_besar?: BukuBesarCreateNestedManyWithoutHutangInput
+    buku_besar?: BukuBesarCreateNestedManyWithoutSupplierInput
   }
 
   export type SupplierUncheckedCreateWithoutJurnalInput = {
@@ -17622,7 +17942,7 @@ export namespace Prisma {
     created_at?: Date | string
     deleted_at?: Date | string | null
     pesanan_pembelian?: PesananPembelianUncheckedCreateNestedManyWithoutSupplierInput
-    buku_besar?: BukuBesarUncheckedCreateNestedManyWithoutHutangInput
+    buku_besar?: BukuBesarUncheckedCreateNestedManyWithoutSupplierInput
   }
 
   export type SupplierCreateOrConnectWithoutJurnalInput = {
@@ -17683,9 +18003,9 @@ export namespace Prisma {
     nominal_pembayaran?: IntFieldUpdateOperationsInput | number
     tanggal_jatuh_tempo?: DateTimeFieldUpdateOperationsInput | Date | string
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
-    akun?: AkunUpdateOneRequiredWithoutPesanan_pembelianNestedInput
-    supplier?: SupplierUpdateOneRequiredWithoutPesanan_pembelianNestedInput
-    permintaan_pembelian?: PermintaanPembelianUpdateOneRequiredWithoutPesanan_pembelianNestedInput
+    akun?: AkunUpdateOneWithoutPesanan_pembelianNestedInput
+    supplier?: SupplierUpdateOneWithoutPesanan_pembelianNestedInput
+    permintaan_pembelian?: PermintaanPembelianUpdateOneWithoutPesanan_pembelianNestedInput
     penerimaan_barang?: PenerimaanBarangUpdateManyWithoutPesanan_pembelianNestedInput
     pembayaran?: PembayaranUpdateManyWithoutPesanan_pembelianNestedInput
     buku_besar?: BukuBesarUpdateManyWithoutPesanan_pembelianNestedInput
@@ -17693,9 +18013,9 @@ export namespace Prisma {
 
   export type PesananPembelianUncheckedUpdateWithoutJurnalInput = {
     id?: StringFieldUpdateOperationsInput | string
-    id_akun?: StringFieldUpdateOperationsInput | string
-    id_supplier?: StringFieldUpdateOperationsInput | string
-    id_permintaan_pembelian?: StringFieldUpdateOperationsInput | string
+    id_akun?: NullableStringFieldUpdateOperationsInput | string | null
+    id_supplier?: NullableStringFieldUpdateOperationsInput | string | null
+    id_permintaan_pembelian?: NullableStringFieldUpdateOperationsInput | string | null
     invoice?: StringFieldUpdateOperationsInput | string
     nama_pesanan?: StringFieldUpdateOperationsInput | string
     total?: IntFieldUpdateOperationsInput | number
@@ -17727,7 +18047,7 @@ export namespace Prisma {
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     pesanan_pembelian?: PesananPembelianUpdateManyWithoutSupplierNestedInput
-    buku_besar?: BukuBesarUpdateManyWithoutHutangNestedInput
+    buku_besar?: BukuBesarUpdateManyWithoutSupplierNestedInput
   }
 
   export type SupplierUncheckedUpdateWithoutJurnalInput = {
@@ -17738,7 +18058,7 @@ export namespace Prisma {
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     pesanan_pembelian?: PesananPembelianUncheckedUpdateManyWithoutSupplierNestedInput
-    buku_besar?: BukuBesarUncheckedUpdateManyWithoutHutangNestedInput
+    buku_besar?: BukuBesarUncheckedUpdateManyWithoutSupplierNestedInput
   }
 
   export type AkunCreateWithoutBuku_besarInput = {
@@ -17777,9 +18097,9 @@ export namespace Prisma {
     nominal_pembayaran: number
     tanggal_jatuh_tempo: Date | string
     created_at?: Date | string
-    akun: AkunCreateNestedOneWithoutPesanan_pembelianInput
-    supplier: SupplierCreateNestedOneWithoutPesanan_pembelianInput
-    permintaan_pembelian: PermintaanPembelianCreateNestedOneWithoutPesanan_pembelianInput
+    akun?: AkunCreateNestedOneWithoutPesanan_pembelianInput
+    supplier?: SupplierCreateNestedOneWithoutPesanan_pembelianInput
+    permintaan_pembelian?: PermintaanPembelianCreateNestedOneWithoutPesanan_pembelianInput
     penerimaan_barang?: PenerimaanBarangCreateNestedManyWithoutPesanan_pembelianInput
     pembayaran?: PembayaranCreateNestedManyWithoutPesanan_pembelianInput
     jurnal?: JurnalCreateNestedManyWithoutPesanan_pembelianInput
@@ -17787,9 +18107,9 @@ export namespace Prisma {
 
   export type PesananPembelianUncheckedCreateWithoutBuku_besarInput = {
     id?: string
-    id_akun: string
-    id_supplier: string
-    id_permintaan_pembelian: string
+    id_akun?: string | null
+    id_supplier?: string | null
+    id_permintaan_pembelian?: string | null
     invoice: string
     nama_pesanan: string
     total: number
@@ -17815,7 +18135,7 @@ export namespace Prisma {
     created_at?: Date | string
     deleted_at?: Date | string | null
     pesanan_pembelian?: PesananPembelianCreateNestedManyWithoutSupplierInput
-    jurnal?: JurnalCreateNestedManyWithoutHutangInput
+    jurnal?: JurnalCreateNestedManyWithoutSupplierInput
   }
 
   export type SupplierUncheckedCreateWithoutBuku_besarInput = {
@@ -17826,7 +18146,7 @@ export namespace Prisma {
     created_at?: Date | string
     deleted_at?: Date | string | null
     pesanan_pembelian?: PesananPembelianUncheckedCreateNestedManyWithoutSupplierInput
-    jurnal?: JurnalUncheckedCreateNestedManyWithoutHutangInput
+    jurnal?: JurnalUncheckedCreateNestedManyWithoutSupplierInput
   }
 
   export type SupplierCreateOrConnectWithoutBuku_besarInput = {
@@ -17887,9 +18207,9 @@ export namespace Prisma {
     nominal_pembayaran?: IntFieldUpdateOperationsInput | number
     tanggal_jatuh_tempo?: DateTimeFieldUpdateOperationsInput | Date | string
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
-    akun?: AkunUpdateOneRequiredWithoutPesanan_pembelianNestedInput
-    supplier?: SupplierUpdateOneRequiredWithoutPesanan_pembelianNestedInput
-    permintaan_pembelian?: PermintaanPembelianUpdateOneRequiredWithoutPesanan_pembelianNestedInput
+    akun?: AkunUpdateOneWithoutPesanan_pembelianNestedInput
+    supplier?: SupplierUpdateOneWithoutPesanan_pembelianNestedInput
+    permintaan_pembelian?: PermintaanPembelianUpdateOneWithoutPesanan_pembelianNestedInput
     penerimaan_barang?: PenerimaanBarangUpdateManyWithoutPesanan_pembelianNestedInput
     pembayaran?: PembayaranUpdateManyWithoutPesanan_pembelianNestedInput
     jurnal?: JurnalUpdateManyWithoutPesanan_pembelianNestedInput
@@ -17897,9 +18217,9 @@ export namespace Prisma {
 
   export type PesananPembelianUncheckedUpdateWithoutBuku_besarInput = {
     id?: StringFieldUpdateOperationsInput | string
-    id_akun?: StringFieldUpdateOperationsInput | string
-    id_supplier?: StringFieldUpdateOperationsInput | string
-    id_permintaan_pembelian?: StringFieldUpdateOperationsInput | string
+    id_akun?: NullableStringFieldUpdateOperationsInput | string | null
+    id_supplier?: NullableStringFieldUpdateOperationsInput | string | null
+    id_permintaan_pembelian?: NullableStringFieldUpdateOperationsInput | string | null
     invoice?: StringFieldUpdateOperationsInput | string
     nama_pesanan?: StringFieldUpdateOperationsInput | string
     total?: IntFieldUpdateOperationsInput | number
@@ -17931,7 +18251,7 @@ export namespace Prisma {
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     pesanan_pembelian?: PesananPembelianUpdateManyWithoutSupplierNestedInput
-    jurnal?: JurnalUpdateManyWithoutHutangNestedInput
+    jurnal?: JurnalUpdateManyWithoutSupplierNestedInput
   }
 
   export type SupplierUncheckedUpdateWithoutBuku_besarInput = {
@@ -17942,7 +18262,7 @@ export namespace Prisma {
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     deleted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     pesanan_pembelian?: PesananPembelianUncheckedUpdateManyWithoutSupplierNestedInput
-    jurnal?: JurnalUncheckedUpdateManyWithoutHutangNestedInput
+    jurnal?: JurnalUncheckedUpdateManyWithoutSupplierNestedInput
   }
 
   export type UserCreateManyRoleInput = {
@@ -17979,8 +18299,8 @@ export namespace Prisma {
 
   export type PesananPembelianCreateManyAkunInput = {
     id?: string
-    id_supplier: string
-    id_permintaan_pembelian: string
+    id_supplier?: string | null
+    id_permintaan_pembelian?: string | null
     invoice: string
     nama_pesanan: string
     total: number
@@ -17992,8 +18312,8 @@ export namespace Prisma {
 
   export type JurnalCreateManyAkunInput = {
     id?: string
-    id_pesanan_pembelian: string
-    id_hutang: string
+    id_pesanan_pembelian?: string | null
+    id_supplier?: string | null
     nama_jurnal_umum: string
     debet: number
     kredit: number
@@ -18002,8 +18322,8 @@ export namespace Prisma {
 
   export type BukuBesarCreateManyAkunInput = {
     id?: string
-    id_pesanan_pembelian: string
-    id_hutang: string
+    id_pesanan_pembelian?: string | null
+    id_supplier?: string | null
     nama_buku_besar: string
     debet: number
     kredit: number
@@ -18020,8 +18340,8 @@ export namespace Prisma {
     nominal_pembayaran?: IntFieldUpdateOperationsInput | number
     tanggal_jatuh_tempo?: DateTimeFieldUpdateOperationsInput | Date | string
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
-    supplier?: SupplierUpdateOneRequiredWithoutPesanan_pembelianNestedInput
-    permintaan_pembelian?: PermintaanPembelianUpdateOneRequiredWithoutPesanan_pembelianNestedInput
+    supplier?: SupplierUpdateOneWithoutPesanan_pembelianNestedInput
+    permintaan_pembelian?: PermintaanPembelianUpdateOneWithoutPesanan_pembelianNestedInput
     penerimaan_barang?: PenerimaanBarangUpdateManyWithoutPesanan_pembelianNestedInput
     pembayaran?: PembayaranUpdateManyWithoutPesanan_pembelianNestedInput
     jurnal?: JurnalUpdateManyWithoutPesanan_pembelianNestedInput
@@ -18030,8 +18350,8 @@ export namespace Prisma {
 
   export type PesananPembelianUncheckedUpdateWithoutAkunInput = {
     id?: StringFieldUpdateOperationsInput | string
-    id_supplier?: StringFieldUpdateOperationsInput | string
-    id_permintaan_pembelian?: StringFieldUpdateOperationsInput | string
+    id_supplier?: NullableStringFieldUpdateOperationsInput | string | null
+    id_permintaan_pembelian?: NullableStringFieldUpdateOperationsInput | string | null
     invoice?: StringFieldUpdateOperationsInput | string
     nama_pesanan?: StringFieldUpdateOperationsInput | string
     total?: IntFieldUpdateOperationsInput | number
@@ -18047,8 +18367,8 @@ export namespace Prisma {
 
   export type PesananPembelianUncheckedUpdateManyWithoutAkunInput = {
     id?: StringFieldUpdateOperationsInput | string
-    id_supplier?: StringFieldUpdateOperationsInput | string
-    id_permintaan_pembelian?: StringFieldUpdateOperationsInput | string
+    id_supplier?: NullableStringFieldUpdateOperationsInput | string | null
+    id_permintaan_pembelian?: NullableStringFieldUpdateOperationsInput | string | null
     invoice?: StringFieldUpdateOperationsInput | string
     nama_pesanan?: StringFieldUpdateOperationsInput | string
     total?: IntFieldUpdateOperationsInput | number
@@ -18064,14 +18384,14 @@ export namespace Prisma {
     debet?: FloatFieldUpdateOperationsInput | number
     kredit?: FloatFieldUpdateOperationsInput | number
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
-    pesanan_pembelian?: PesananPembelianUpdateOneRequiredWithoutJurnalNestedInput
-    hutang?: SupplierUpdateOneRequiredWithoutJurnalNestedInput
+    pesanan_pembelian?: PesananPembelianUpdateOneWithoutJurnalNestedInput
+    supplier?: SupplierUpdateOneWithoutJurnalNestedInput
   }
 
   export type JurnalUncheckedUpdateWithoutAkunInput = {
     id?: StringFieldUpdateOperationsInput | string
-    id_pesanan_pembelian?: StringFieldUpdateOperationsInput | string
-    id_hutang?: StringFieldUpdateOperationsInput | string
+    id_pesanan_pembelian?: NullableStringFieldUpdateOperationsInput | string | null
+    id_supplier?: NullableStringFieldUpdateOperationsInput | string | null
     nama_jurnal_umum?: StringFieldUpdateOperationsInput | string
     debet?: FloatFieldUpdateOperationsInput | number
     kredit?: FloatFieldUpdateOperationsInput | number
@@ -18080,8 +18400,8 @@ export namespace Prisma {
 
   export type JurnalUncheckedUpdateManyWithoutAkunInput = {
     id?: StringFieldUpdateOperationsInput | string
-    id_pesanan_pembelian?: StringFieldUpdateOperationsInput | string
-    id_hutang?: StringFieldUpdateOperationsInput | string
+    id_pesanan_pembelian?: NullableStringFieldUpdateOperationsInput | string | null
+    id_supplier?: NullableStringFieldUpdateOperationsInput | string | null
     nama_jurnal_umum?: StringFieldUpdateOperationsInput | string
     debet?: FloatFieldUpdateOperationsInput | number
     kredit?: FloatFieldUpdateOperationsInput | number
@@ -18095,14 +18415,14 @@ export namespace Prisma {
     kredit?: FloatFieldUpdateOperationsInput | number
     saldo?: FloatFieldUpdateOperationsInput | number
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
-    pesanan_pembelian?: PesananPembelianUpdateOneRequiredWithoutBuku_besarNestedInput
-    hutang?: SupplierUpdateOneRequiredWithoutBuku_besarNestedInput
+    pesanan_pembelian?: PesananPembelianUpdateOneWithoutBuku_besarNestedInput
+    supplier?: SupplierUpdateOneWithoutBuku_besarNestedInput
   }
 
   export type BukuBesarUncheckedUpdateWithoutAkunInput = {
     id?: StringFieldUpdateOperationsInput | string
-    id_pesanan_pembelian?: StringFieldUpdateOperationsInput | string
-    id_hutang?: StringFieldUpdateOperationsInput | string
+    id_pesanan_pembelian?: NullableStringFieldUpdateOperationsInput | string | null
+    id_supplier?: NullableStringFieldUpdateOperationsInput | string | null
     nama_buku_besar?: StringFieldUpdateOperationsInput | string
     debet?: FloatFieldUpdateOperationsInput | number
     kredit?: FloatFieldUpdateOperationsInput | number
@@ -18112,8 +18432,8 @@ export namespace Prisma {
 
   export type BukuBesarUncheckedUpdateManyWithoutAkunInput = {
     id?: StringFieldUpdateOperationsInput | string
-    id_pesanan_pembelian?: StringFieldUpdateOperationsInput | string
-    id_hutang?: StringFieldUpdateOperationsInput | string
+    id_pesanan_pembelian?: NullableStringFieldUpdateOperationsInput | string | null
+    id_supplier?: NullableStringFieldUpdateOperationsInput | string | null
     nama_buku_besar?: StringFieldUpdateOperationsInput | string
     debet?: FloatFieldUpdateOperationsInput | number
     kredit?: FloatFieldUpdateOperationsInput | number
@@ -18123,8 +18443,8 @@ export namespace Prisma {
 
   export type PesananPembelianCreateManyPermintaan_pembelianInput = {
     id?: string
-    id_akun: string
-    id_supplier: string
+    id_akun?: string | null
+    id_supplier?: string | null
     invoice: string
     nama_pesanan: string
     total: number
@@ -18143,8 +18463,8 @@ export namespace Prisma {
     nominal_pembayaran?: IntFieldUpdateOperationsInput | number
     tanggal_jatuh_tempo?: DateTimeFieldUpdateOperationsInput | Date | string
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
-    akun?: AkunUpdateOneRequiredWithoutPesanan_pembelianNestedInput
-    supplier?: SupplierUpdateOneRequiredWithoutPesanan_pembelianNestedInput
+    akun?: AkunUpdateOneWithoutPesanan_pembelianNestedInput
+    supplier?: SupplierUpdateOneWithoutPesanan_pembelianNestedInput
     penerimaan_barang?: PenerimaanBarangUpdateManyWithoutPesanan_pembelianNestedInput
     pembayaran?: PembayaranUpdateManyWithoutPesanan_pembelianNestedInput
     jurnal?: JurnalUpdateManyWithoutPesanan_pembelianNestedInput
@@ -18153,8 +18473,8 @@ export namespace Prisma {
 
   export type PesananPembelianUncheckedUpdateWithoutPermintaan_pembelianInput = {
     id?: StringFieldUpdateOperationsInput | string
-    id_akun?: StringFieldUpdateOperationsInput | string
-    id_supplier?: StringFieldUpdateOperationsInput | string
+    id_akun?: NullableStringFieldUpdateOperationsInput | string | null
+    id_supplier?: NullableStringFieldUpdateOperationsInput | string | null
     invoice?: StringFieldUpdateOperationsInput | string
     nama_pesanan?: StringFieldUpdateOperationsInput | string
     total?: IntFieldUpdateOperationsInput | number
@@ -18170,8 +18490,8 @@ export namespace Prisma {
 
   export type PesananPembelianUncheckedUpdateManyWithoutPermintaan_pembelianInput = {
     id?: StringFieldUpdateOperationsInput | string
-    id_akun?: StringFieldUpdateOperationsInput | string
-    id_supplier?: StringFieldUpdateOperationsInput | string
+    id_akun?: NullableStringFieldUpdateOperationsInput | string | null
+    id_supplier?: NullableStringFieldUpdateOperationsInput | string | null
     invoice?: StringFieldUpdateOperationsInput | string
     nama_pesanan?: StringFieldUpdateOperationsInput | string
     total?: IntFieldUpdateOperationsInput | number
@@ -18183,8 +18503,8 @@ export namespace Prisma {
 
   export type PesananPembelianCreateManySupplierInput = {
     id?: string
-    id_akun: string
-    id_permintaan_pembelian: string
+    id_akun?: string | null
+    id_permintaan_pembelian?: string | null
     invoice: string
     nama_pesanan: string
     total: number
@@ -18194,20 +18514,20 @@ export namespace Prisma {
     created_at?: Date | string
   }
 
-  export type JurnalCreateManyHutangInput = {
+  export type JurnalCreateManySupplierInput = {
     id?: string
-    id_akun: string
-    id_pesanan_pembelian: string
+    id_akun?: string | null
+    id_pesanan_pembelian?: string | null
     nama_jurnal_umum: string
     debet: number
     kredit: number
     created_at?: Date | string
   }
 
-  export type BukuBesarCreateManyHutangInput = {
+  export type BukuBesarCreateManySupplierInput = {
     id?: string
-    id_akun: string
-    id_pesanan_pembelian: string
+    id_akun?: string | null
+    id_pesanan_pembelian?: string | null
     nama_buku_besar: string
     debet: number
     kredit: number
@@ -18224,8 +18544,8 @@ export namespace Prisma {
     nominal_pembayaran?: IntFieldUpdateOperationsInput | number
     tanggal_jatuh_tempo?: DateTimeFieldUpdateOperationsInput | Date | string
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
-    akun?: AkunUpdateOneRequiredWithoutPesanan_pembelianNestedInput
-    permintaan_pembelian?: PermintaanPembelianUpdateOneRequiredWithoutPesanan_pembelianNestedInput
+    akun?: AkunUpdateOneWithoutPesanan_pembelianNestedInput
+    permintaan_pembelian?: PermintaanPembelianUpdateOneWithoutPesanan_pembelianNestedInput
     penerimaan_barang?: PenerimaanBarangUpdateManyWithoutPesanan_pembelianNestedInput
     pembayaran?: PembayaranUpdateManyWithoutPesanan_pembelianNestedInput
     jurnal?: JurnalUpdateManyWithoutPesanan_pembelianNestedInput
@@ -18234,8 +18554,8 @@ export namespace Prisma {
 
   export type PesananPembelianUncheckedUpdateWithoutSupplierInput = {
     id?: StringFieldUpdateOperationsInput | string
-    id_akun?: StringFieldUpdateOperationsInput | string
-    id_permintaan_pembelian?: StringFieldUpdateOperationsInput | string
+    id_akun?: NullableStringFieldUpdateOperationsInput | string | null
+    id_permintaan_pembelian?: NullableStringFieldUpdateOperationsInput | string | null
     invoice?: StringFieldUpdateOperationsInput | string
     nama_pesanan?: StringFieldUpdateOperationsInput | string
     total?: IntFieldUpdateOperationsInput | number
@@ -18251,8 +18571,8 @@ export namespace Prisma {
 
   export type PesananPembelianUncheckedUpdateManyWithoutSupplierInput = {
     id?: StringFieldUpdateOperationsInput | string
-    id_akun?: StringFieldUpdateOperationsInput | string
-    id_permintaan_pembelian?: StringFieldUpdateOperationsInput | string
+    id_akun?: NullableStringFieldUpdateOperationsInput | string | null
+    id_permintaan_pembelian?: NullableStringFieldUpdateOperationsInput | string | null
     invoice?: StringFieldUpdateOperationsInput | string
     nama_pesanan?: StringFieldUpdateOperationsInput | string
     total?: IntFieldUpdateOperationsInput | number
@@ -18262,51 +18582,51 @@ export namespace Prisma {
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type JurnalUpdateWithoutHutangInput = {
+  export type JurnalUpdateWithoutSupplierInput = {
     id?: StringFieldUpdateOperationsInput | string
     nama_jurnal_umum?: StringFieldUpdateOperationsInput | string
     debet?: FloatFieldUpdateOperationsInput | number
     kredit?: FloatFieldUpdateOperationsInput | number
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
-    akun?: AkunUpdateOneRequiredWithoutJurnalNestedInput
-    pesanan_pembelian?: PesananPembelianUpdateOneRequiredWithoutJurnalNestedInput
+    akun?: AkunUpdateOneWithoutJurnalNestedInput
+    pesanan_pembelian?: PesananPembelianUpdateOneWithoutJurnalNestedInput
   }
 
-  export type JurnalUncheckedUpdateWithoutHutangInput = {
+  export type JurnalUncheckedUpdateWithoutSupplierInput = {
     id?: StringFieldUpdateOperationsInput | string
-    id_akun?: StringFieldUpdateOperationsInput | string
-    id_pesanan_pembelian?: StringFieldUpdateOperationsInput | string
-    nama_jurnal_umum?: StringFieldUpdateOperationsInput | string
-    debet?: FloatFieldUpdateOperationsInput | number
-    kredit?: FloatFieldUpdateOperationsInput | number
-    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type JurnalUncheckedUpdateManyWithoutHutangInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    id_akun?: StringFieldUpdateOperationsInput | string
-    id_pesanan_pembelian?: StringFieldUpdateOperationsInput | string
+    id_akun?: NullableStringFieldUpdateOperationsInput | string | null
+    id_pesanan_pembelian?: NullableStringFieldUpdateOperationsInput | string | null
     nama_jurnal_umum?: StringFieldUpdateOperationsInput | string
     debet?: FloatFieldUpdateOperationsInput | number
     kredit?: FloatFieldUpdateOperationsInput | number
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type BukuBesarUpdateWithoutHutangInput = {
+  export type JurnalUncheckedUpdateManyWithoutSupplierInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    id_akun?: NullableStringFieldUpdateOperationsInput | string | null
+    id_pesanan_pembelian?: NullableStringFieldUpdateOperationsInput | string | null
+    nama_jurnal_umum?: StringFieldUpdateOperationsInput | string
+    debet?: FloatFieldUpdateOperationsInput | number
+    kredit?: FloatFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BukuBesarUpdateWithoutSupplierInput = {
     id?: StringFieldUpdateOperationsInput | string
     nama_buku_besar?: StringFieldUpdateOperationsInput | string
     debet?: FloatFieldUpdateOperationsInput | number
     kredit?: FloatFieldUpdateOperationsInput | number
     saldo?: FloatFieldUpdateOperationsInput | number
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
-    akun?: AkunUpdateOneRequiredWithoutBuku_besarNestedInput
-    pesanan_pembelian?: PesananPembelianUpdateOneRequiredWithoutBuku_besarNestedInput
+    akun?: AkunUpdateOneWithoutBuku_besarNestedInput
+    pesanan_pembelian?: PesananPembelianUpdateOneWithoutBuku_besarNestedInput
   }
 
-  export type BukuBesarUncheckedUpdateWithoutHutangInput = {
+  export type BukuBesarUncheckedUpdateWithoutSupplierInput = {
     id?: StringFieldUpdateOperationsInput | string
-    id_akun?: StringFieldUpdateOperationsInput | string
-    id_pesanan_pembelian?: StringFieldUpdateOperationsInput | string
+    id_akun?: NullableStringFieldUpdateOperationsInput | string | null
+    id_pesanan_pembelian?: NullableStringFieldUpdateOperationsInput | string | null
     nama_buku_besar?: StringFieldUpdateOperationsInput | string
     debet?: FloatFieldUpdateOperationsInput | number
     kredit?: FloatFieldUpdateOperationsInput | number
@@ -18314,10 +18634,10 @@ export namespace Prisma {
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type BukuBesarUncheckedUpdateManyWithoutHutangInput = {
+  export type BukuBesarUncheckedUpdateManyWithoutSupplierInput = {
     id?: StringFieldUpdateOperationsInput | string
-    id_akun?: StringFieldUpdateOperationsInput | string
-    id_pesanan_pembelian?: StringFieldUpdateOperationsInput | string
+    id_akun?: NullableStringFieldUpdateOperationsInput | string | null
+    id_pesanan_pembelian?: NullableStringFieldUpdateOperationsInput | string | null
     nama_buku_besar?: StringFieldUpdateOperationsInput | string
     debet?: FloatFieldUpdateOperationsInput | number
     kredit?: FloatFieldUpdateOperationsInput | number
@@ -18345,8 +18665,8 @@ export namespace Prisma {
 
   export type JurnalCreateManyPesanan_pembelianInput = {
     id?: string
-    id_akun: string
-    id_hutang: string
+    id_akun?: string | null
+    id_supplier?: string | null
     nama_jurnal_umum: string
     debet: number
     kredit: number
@@ -18355,8 +18675,8 @@ export namespace Prisma {
 
   export type BukuBesarCreateManyPesanan_pembelianInput = {
     id?: string
-    id_akun: string
-    id_hutang: string
+    id_akun?: string | null
+    id_supplier?: string | null
     nama_buku_besar: string
     debet: number
     kredit: number
@@ -18424,14 +18744,14 @@ export namespace Prisma {
     debet?: FloatFieldUpdateOperationsInput | number
     kredit?: FloatFieldUpdateOperationsInput | number
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
-    akun?: AkunUpdateOneRequiredWithoutJurnalNestedInput
-    hutang?: SupplierUpdateOneRequiredWithoutJurnalNestedInput
+    akun?: AkunUpdateOneWithoutJurnalNestedInput
+    supplier?: SupplierUpdateOneWithoutJurnalNestedInput
   }
 
   export type JurnalUncheckedUpdateWithoutPesanan_pembelianInput = {
     id?: StringFieldUpdateOperationsInput | string
-    id_akun?: StringFieldUpdateOperationsInput | string
-    id_hutang?: StringFieldUpdateOperationsInput | string
+    id_akun?: NullableStringFieldUpdateOperationsInput | string | null
+    id_supplier?: NullableStringFieldUpdateOperationsInput | string | null
     nama_jurnal_umum?: StringFieldUpdateOperationsInput | string
     debet?: FloatFieldUpdateOperationsInput | number
     kredit?: FloatFieldUpdateOperationsInput | number
@@ -18440,8 +18760,8 @@ export namespace Prisma {
 
   export type JurnalUncheckedUpdateManyWithoutPesanan_pembelianInput = {
     id?: StringFieldUpdateOperationsInput | string
-    id_akun?: StringFieldUpdateOperationsInput | string
-    id_hutang?: StringFieldUpdateOperationsInput | string
+    id_akun?: NullableStringFieldUpdateOperationsInput | string | null
+    id_supplier?: NullableStringFieldUpdateOperationsInput | string | null
     nama_jurnal_umum?: StringFieldUpdateOperationsInput | string
     debet?: FloatFieldUpdateOperationsInput | number
     kredit?: FloatFieldUpdateOperationsInput | number
@@ -18455,14 +18775,14 @@ export namespace Prisma {
     kredit?: FloatFieldUpdateOperationsInput | number
     saldo?: FloatFieldUpdateOperationsInput | number
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
-    akun?: AkunUpdateOneRequiredWithoutBuku_besarNestedInput
-    hutang?: SupplierUpdateOneRequiredWithoutBuku_besarNestedInput
+    akun?: AkunUpdateOneWithoutBuku_besarNestedInput
+    supplier?: SupplierUpdateOneWithoutBuku_besarNestedInput
   }
 
   export type BukuBesarUncheckedUpdateWithoutPesanan_pembelianInput = {
     id?: StringFieldUpdateOperationsInput | string
-    id_akun?: StringFieldUpdateOperationsInput | string
-    id_hutang?: StringFieldUpdateOperationsInput | string
+    id_akun?: NullableStringFieldUpdateOperationsInput | string | null
+    id_supplier?: NullableStringFieldUpdateOperationsInput | string | null
     nama_buku_besar?: StringFieldUpdateOperationsInput | string
     debet?: FloatFieldUpdateOperationsInput | number
     kredit?: FloatFieldUpdateOperationsInput | number
@@ -18472,8 +18792,8 @@ export namespace Prisma {
 
   export type BukuBesarUncheckedUpdateManyWithoutPesanan_pembelianInput = {
     id?: StringFieldUpdateOperationsInput | string
-    id_akun?: StringFieldUpdateOperationsInput | string
-    id_hutang?: StringFieldUpdateOperationsInput | string
+    id_akun?: NullableStringFieldUpdateOperationsInput | string | null
+    id_supplier?: NullableStringFieldUpdateOperationsInput | string | null
     nama_buku_besar?: StringFieldUpdateOperationsInput | string
     debet?: FloatFieldUpdateOperationsInput | number
     kredit?: FloatFieldUpdateOperationsInput | number

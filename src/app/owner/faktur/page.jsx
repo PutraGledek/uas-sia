@@ -8,7 +8,7 @@ export default async function InvoicePage() {
   return (
     <div className="space-y-4">
       <div className="flex justify-between items-center">
-        <h1 className="text-xl font-semibold">Invoice</h1>
+        <h1 className="text-xl font-semibold">Invoice List</h1>
         <AddInvoiceForm />
       </div>
       <Table>

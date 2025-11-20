@@ -7,8 +7,8 @@ export default function PembayaranPage() {
 
   useEffect(() => {
     async function fetchData() {
-      const res = await fetch('/api/pembayaran');
-      const data = await res.json();
+      const res = await axios.get('/api/pembayaran');
+      const data = res.data;
       setPembelian(data);
     }
     fetchData();
@@ -17,7 +17,7 @@ export default function PembayaranPage() {
   return (
     <div className="p-8">
       <h1 className="text-3xl font-bold mb-8 text-foreground">Halaman Pembayaran</h1>
-      
+
       <div className="bg-card text-card-foreground rounded-lg shadow-md overflow-hidden mb-8">
         <table className="min-w-full">
           <thead className="bg-primary text-primary-foreground">

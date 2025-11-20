@@ -1,21 +1,27 @@
-import { Inter } from 'next/font/google'
-import '@/styles/globals.css'
+import "@/styles/globals.css";
+import Sidebar from "@/components/layout/Sidebar";
+import Navbar from "@/components/layout/Navbar";
 
-const inter = Inter({ subsets: ['latin'] })
-
-export const metadata = {
-  title: 'Sistem Akuntansi',
-  description: 'Sistem Akuntansi untuk Ujian Akhir',
-}
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.className} min-h-screen bg-white text-black`}>
-          <main className="flex-1">
-            {children}
-          </main>
+    <html lang="en">
+      <body className="bg-gray-50 text-gray-900">
+        <div className="flex h-screen w-full overflow-hidden">
+          {/* Sidebar */}
+          <Sidebar />
+
+
+          <div className="flex flex-1 flex-col">
+            {/* Navbar */}
+            <Navbar />
+
+
+            {/* Page Content */}
+            <main className="p-6 overflow-y-auto">{children}</main>
+          </div>
+        </div>
       </body>
     </html>
-  )
+  );
 }

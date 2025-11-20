@@ -13,8 +13,10 @@ export async function POST(req) {
     if (existing) return NextResponse.json({ error: "Email exists" }, { status: 409 });
     
     const hashed = await hashPassword(password);
+
+    const defaultRole = await prisma.role.findFirst({ where: { name: "User" } });
     
-    const user = await prisma.user.create({ data: { name, email, password: hashed, role: "User" } });
+    const user = await prisma.user.create({ data: { name, email, password: hashed, id_role: defaultRole?.id || "" } });
     
     return NextResponse.json({ id: user.id, email: user.email });
   } catch (error) {

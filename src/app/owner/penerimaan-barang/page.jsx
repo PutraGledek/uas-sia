@@ -1,5 +1,6 @@
 'use client';
 
+import axios from 'axios';
 import { useState, useEffect } from 'react';
 
 export default function PenerimaanBarangPage() {
@@ -7,8 +8,8 @@ export default function PenerimaanBarangPage() {
 
   useEffect(() => {
     async function fetchData() {
-      const res = await fetch('/api/penerimaan');
-      const data = await res.json();
+      const res = await axios.get('/api/penerimaan');
+      const data = res.data;
       setPembelian(data);
     }
     fetchData();
@@ -17,7 +18,7 @@ export default function PenerimaanBarangPage() {
   return (
     <div className="p-8">
       <h1 className="text-3xl font-bold mb-8 text-foreground">Penerimaan Barang</h1>
-      
+
       <div className="bg-card text-card-foreground rounded-lg shadow-md overflow-hidden mb-8">
         <table className="min-w-full">
           <thead className="bg-primary text-primary-foreground">

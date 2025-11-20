@@ -1,54 +1,58 @@
-import { NextResponse } from 'next/server';
-import prisma from '@/lib/prisma';
+import { NextResponse } from "next/server";
+import prisma from "@/lib/prisma";
 
-/**
- * Get a permintaan by id
- * @param {string} id - The id of the permintaan
- * @returns {Promise<NextResponse>}
- */
-export async function GET(req) {
-    const { id } = req.params;
-    const data = await prisma.jurnal.findUnique({
-        where: {
-            id: Number(id),
-        },
-    });
-    if (!data) {
-        return NextResponse.json({ error: 'Permintaan not found' }, { status: 404 });
+// GET DETAIL
+export async function GET(_, { params }) {
+    try {
+        const {id} = await params;
+
+        const data = await prisma.permintaanPembelian.findUnique({
+            where: { id },
+        });
+
+        if (!data || data.deleted_at) {
+            return NextResponse.json({ error: "Permintaan not found" }, { status: 404 });
+        }
+
+        return NextResponse.json(data);
+    } catch (error) {
+        console.error(error);
+        return NextResponse.json({ error: error.message }, { status: 500 });
     }
-    return NextResponse.json(data);
 }
 
-/**
- * Update a permintaan by id
- * @param {string} id - The id of the permintaan
- * @returns {Promise<NextResponse>}
- */
-export async function PUT(req) {
-    const { id } = req.params;
-    const { permintaan } = await req.json();
-    const data = await prisma.jurnal.update({
-        where: {
-            id: Number(id),
-        },
-        data: {
-            ...permintaan,
-        },
-    });
-    return NextResponse.json(data);
+// UPDATE
+export async function PUT(req, { params }) {
+    try {
+        const {id} = await params;
+        const { nama_produk, harga } = await req.json();
+
+        const data = await prisma.permintaanPembelian.update({
+            where: { id },
+            data: { nama_produk, harga },
+        });
+
+        return NextResponse.json(data);
+    } catch (error) {
+        return NextResponse.json({ error: error.message }, { status: 500 });
+    }
 }
 
-/**
- * Delete a permintaan by id
- * @param {string} id - The id of the permintaan
- * @returns {Promise<NextResponse>}
- */
-export async function DELETE(req) {
-    const { id } = req.params;
-    const data = await prisma.jurnal.delete({
-        where: {
-            id: Number(id),
-        },
-    });
-    return NextResponse.json(data);
+// SOFT DELETE
+export async function DELETE(_, { params }) {
+    try {
+        const {id} = await params;
+
+        const data = await prisma.permintaanPembelian.update({
+            where: { id },
+            data: { deleted_at: new Date() },
+        });
+
+        return NextResponse.json({
+            message: "Permintaan soft-deleted successfully",
+            data,
+        });
+    } catch (error) {
+        return NextResponse.json({ error: error.message }, { status: 500 });
+    }
 }

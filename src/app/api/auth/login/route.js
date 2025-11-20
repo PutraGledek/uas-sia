@@ -11,7 +11,7 @@ export async function POST(req) {
       return NextResponse.json({ error: "Invalid credentials" }, { status: 400 });
     }
 
-    const user = await prisma.user.findUnique({ where: { email } });
+    const user = await prisma.user.findUnique({ where: { email }, include: { role: true } });
     if (!user) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
@@ -21,7 +21,7 @@ export async function POST(req) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    const token = signToken({ sub: user.id, email: user.email, role: user.role });
+    const token = signToken({ sub: user.id, email: user.email, role: user.role.name });
 
     // ⬇ SET COOKIE DI ROUTE HANDLER
     const res = NextResponse.json({ ok: true, user });

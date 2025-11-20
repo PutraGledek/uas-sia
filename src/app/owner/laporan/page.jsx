@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import JournalTable from '../../components/JournalTable';
+import axios from 'axios';
 
 export default function LaporanPage() {
   const [activeTab, setActiveTab] = useState('jurnal');
@@ -9,8 +10,8 @@ export default function LaporanPage() {
 
   useEffect(() => {
     async function fetchData() {
-      const res = await fetch('/api/jurnal');
-      const data = await res.json();
+      const res = await axios.get('/api/jurnal');
+      const data = res.data;
       setEntries(data);
     }
     fetchData();
@@ -19,21 +20,20 @@ export default function LaporanPage() {
   return (
     <div className="p-8">
       <h1 className="text-3xl font-bold mb-8 text-foreground">Laporan</h1>
-      
+
       <div className="bg-card text-card-foreground rounded-lg shadow-md overflow-hidden">
         <div className="flex border-b border-border">
           <button
             onClick={() => setActiveTab('jurnal')}
-            className={`px-6 py-3 font-medium transition-colors duration-200 ${
-              activeTab === 'jurnal'
+            className={`px-6 py-3 font-medium transition-colors duration-200 ${activeTab === 'jurnal'
                 ? 'bg-primary text-primary-foreground border-b-2 border-primary'
                 : 'text-muted-foreground hover:text-foreground'
-            }`}
+              }`}
           >
             Jurnal Umum
           </button>
         </div>
-        
+
         <div className="p-6">
           {activeTab === 'jurnal' && (
             <div>

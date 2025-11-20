@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Input from "@/components/ui/input";
 import Button from "@/components/ui/button";
+import axios from "axios";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
@@ -13,20 +14,16 @@ export default function LoginPage() {
   async function onSubmit(e) {
     e.preventDefault();
     setError("");
-    const res = await fetch("/api/auth/login", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, password }),
-    });
+    const res = await axios.post("/api/auth/login", { email, password });
     if (res.ok) {
       res.json().then((data) => {
-        if (data.user.role === "Owner") {
+        if (data.user.role.name === "Owner") {
           router.push("/owner/dashboard");
         } else {
           router.push("/operasional/dashboard");
         }
       });
-    } else { 
+    } else {
       setError("Gagal login")
     };
   }

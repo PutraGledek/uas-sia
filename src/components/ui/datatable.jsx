@@ -1,0 +1,52 @@
+import { useState } from "react";
+
+export default function DataTable({ columns, data }) {
+    const [query, setQuery] = useState("");
+
+    const filtered = data.filter((row) => {
+        const searchableText = Object.values(row)
+            .filter((v) => typeof v === "string" || typeof v === "number")
+            .join(" ")
+            .toLowerCase();
+
+        return searchableText.includes(query.toLowerCase());
+    });
+
+    return (
+        <div className="bg-white p-4 shadow rounded-xl border">
+            <div className="mb-4">
+                <input
+                    type="text"
+                    placeholder="Search..."
+                    className="w-full p-2 rounded border"
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                />
+            </div>
+
+            <table className="w-full border-collapse">
+                <thead>
+                    <tr className="bg-blue-50">
+                        {columns.map((col) => (
+                            <th key={col.key} className="border p-2 text-left font-semibold">
+                                {col.label}
+                            </th>
+                        ))}
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {filtered.map((row, index) => (
+                        <tr key={index} className="hover:bg-blue-100">
+                            {columns.map((col) => (
+                                <td key={col.key} className="border p-2">
+                                    {row[col.key]}
+                                </td>
+                            ))}
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+        </div>
+    );
+}

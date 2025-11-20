@@ -1,8 +1,13 @@
+
 import { forwardRef } from "react";
 
 const styles = {
   default: "bg-neutral-900 text-white hover:opacity-90",
   secondary: "bg-neutral-200 text-black hover:opacity-90",
+
+  // ⭐ tema biru sesuai UI dashboard kamu
+  primary: "bg-blue-600 text-white hover:bg-blue-700",
+
   destructive: "bg-red-600 text-white hover:opacity-90",
 };
 
