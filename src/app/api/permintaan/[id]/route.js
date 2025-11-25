@@ -8,6 +8,7 @@ export async function GET(_, { params }) {
 
         const data = await prisma.permintaanPembelian.findUnique({
             where: { id },
+            include: { supplier: true },
         });
 
         if (!data || data.deleted_at) {
@@ -25,11 +26,15 @@ export async function GET(_, { params }) {
 export async function PUT(req, { params }) {
     try {
         const {id} = await params;
-        const { nama_produk, harga } = await req.json();
-
+        const { nama_produk, harga, id_supplier, qty } = await req.json();
+        
+        const hargaInt = Number(harga);
+        const qtyInt = Number(qty);
+        const total = hargaInt * qtyInt;
+        
         const data = await prisma.permintaanPembelian.update({
             where: { id },
-            data: { nama_produk, harga },
+            data: { nama_produk, harga: hargaInt, id_supplier, qty: qtyInt, total },
         });
 
         return NextResponse.json(data);

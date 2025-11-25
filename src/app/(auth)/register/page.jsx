@@ -15,11 +15,15 @@ export default function RegisterPage() {
   async function onSubmit(e) {
     e.preventDefault();
     setError("");
-    const res = await axios.post("/api/auth/register", { name, email, password });
-    if (res.ok) {
-      router.push("/login")
-    } else {
-      setError("Gagal register")
+
+    try {
+      const res = await axios.post("/api/auth/register", { name, email, password });
+
+      if (res.status === 200) {
+        router.push("/login");
+      }
+    } catch (err) {
+      setError(err.response?.data?.error || "Gagal register");
     }
   }
 

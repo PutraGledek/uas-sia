@@ -1,6 +1,9 @@
+// =========================================================
+// GENERATOR & DATASOURCE
+// =========================================================
 generator client {
   provider = "prisma-client-js"
-  output   = "../generated"
+  output   = "../generated/prisma"
 }
 
 datasource db {
@@ -8,6 +11,9 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+// =========================================================
+// ROLE & USER
+// =========================================================
 model Role {
   id         String   @id @default(cuid())
   name       String   @unique
@@ -26,11 +32,14 @@ model User {
   id_role    String?
   created_at DateTime @default(now())
 
-  role Role? @relation(fields: [id_role], references: [id], onDelete: SetNull)
+  role Role? @relation(fields: [id_role], references: [id])
 
   @@map("users")
 }
 
+// =========================================================
+// AKUN - JURNAL - BUKU BESAR
+// =========================================================
 model Akun {
   id         String    @id @default(cuid())
   kode       String    @unique
@@ -39,25 +48,58 @@ model Akun {
   created_at DateTime  @default(now())
   deleted_at DateTime?
 
+  buku_besar BukuBesar[]
+  jurnal     Jurnal[]
+
   pesanan_pembelian PesananPembelian[]
-  jurnal            Jurnal[]
-  buku_besar        BukuBesar[]
 
   @@map("akuns")
 }
 
-model PermintaanPembelian {
-  id          String    @id @default(cuid())
-  nama_produk String
-  harga       Int
-  created_at  DateTime  @default(now())
-  deleted_at  DateTime?
+model Jurnal {
+  id                   String  @id @default(cuid())
+  id_akun              String?
+  id_pesanan_pembelian String?
+  id_hutang            String?
+  id_faktur            String?
 
-  pesanan_pembelian PesananPembelian[]
+  nama_jurnal_umum String
+  debet            Float
+  kredit           Float
+  created_at       DateTime @default(now())
 
-  @@map("permintaan_pembelians")
+  akun              Akun?             @relation(fields: [id_akun], references: [id])
+  suppliers         Supplier?         @relation(fields: [id_hutang], references: [id])
+  pesanan_pembelian PesananPembelian? @relation(fields: [id_pesanan_pembelian], references: [id])
+  faktur            Faktur?           @relation(fields: [id_faktur], references: [id])
+
+  @@map("jurnals")
 }
 
+model BukuBesar {
+  id                   String  @id @default(cuid())
+  id_akun              String?
+  id_pesanan_pembelian String?
+  id_hutang            String?
+  id_faktur            String?
+
+  nama_buku_besar String
+  debet           Float
+  kredit          Float
+  saldo           Float
+  created_at      DateTime @default(now())
+
+  akun              Akun?             @relation(fields: [id_akun], references: [id])
+  suppliers         Supplier?         @relation(fields: [id_hutang], references: [id])
+  pesanan_pembelian PesananPembelian? @relation(fields: [id_pesanan_pembelian], references: [id])
+  faktur            Faktur?           @relation(fields: [id_faktur], references: [id])
+
+  @@map("buku_besars")
+}
+
+// =========================================================
+// SUPPLIER
+// =========================================================
 model Supplier {
   id           String    @id @default(cuid())
   nama         String
@@ -66,37 +108,69 @@ model Supplier {
   created_at   DateTime  @default(now())
   deleted_at   DateTime?
 
-  pesanan_pembelian PesananPembelian[]
-  jurnal            Jurnal[]
-  buku_besar        BukuBesar[]
+  buku_besars         BukuBesar[]
+  jurnals             Jurnal[]
+  pesanan_pembelian   PesananPembelian[]
+  permintaanPembelian PermintaanPembelian[]
+  faktur              Faktur[]
+  pembayaran          Pembayaran[]
 
   @@map("suppliers")
 }
 
+// =========================================================
+// PERMINTAAN PEMBELIAN
+// =========================================================
+model PermintaanPembelian {
+  id          String    @id @default(cuid())
+  nama_produk String
+  harga       Int
+  qty         Int
+  total       Int
+  id_supplier String?
+  created_at  DateTime  @default(now())
+  deleted_at  DateTime?
+
+  pesanan_pembelian PesananPembelian[]
+
+  supplier Supplier? @relation(fields: [id_supplier], references: [id])
+
+  @@map("permintaan_pembelians")
+}
+
+// =========================================================
+// PESANAN PEMBELIAN
+// =========================================================
 model PesananPembelian {
-  id                      String         @id @default(cuid())
+  id                      String  @id @default(cuid())
   id_akun                 String?
   id_supplier             String?
   id_permintaan_pembelian String?
-  invoice                 String
-  nama_pesanan            String
-  total                   Int
-  tipe_pembayaran         TipePembayaran
-  nominal_pembayaran      Int
-  tanggal_jatuh_tempo     DateTime
-  created_at              DateTime       @default(now())
 
-  akun                 Akun?                @relation(fields: [id_akun], references: [id], onDelete: SetNull)
-  supplier             Supplier?            @relation(fields: [id_supplier], references: [id], onDelete: SetNull)
-  permintaan_pembelian PermintaanPembelian? @relation(fields: [id_permintaan_pembelian], references: [id], onDelete: SetNull)
-  penerimaan_barang    PenerimaanBarang[]
-  pembayaran           Pembayaran[]
-  jurnal               Jurnal[]
-  buku_besar           BukuBesar[]
+  invoice             String
+  nama_pesanan        String
+  total               Int
+  tipe_pembayaran     TipePembayaran
+  nominal_pembayaran  Int
+  tanggal_jatuh_tempo DateTime
+  created_at          DateTime       @default(now())
+
+  akun                 Akun?                @relation(fields: [id_akun], references: [id])
+  supplier             Supplier?            @relation(fields: [id_supplier], references: [id])
+  permintaan_pembelian PermintaanPembelian? @relation(fields: [id_permintaan_pembelian], references: [id])
+
+  buku_besar        BukuBesar[]
+  jurnal            Jurnal[]
+  pembayaran        Pembayaran[]
+  penerimaan_barang PenerimaanBarang[]
+  faktur            Faktur[]
 
   @@map("pesanan_pembelians")
 }
 
+// =========================================================
+// PENERIMAAN BARANG
+// =========================================================
 model PenerimaanBarang {
   id                   String         @id @default(cuid())
   id_pesanan_pembelian String?
@@ -107,60 +181,93 @@ model PenerimaanBarang {
   status_pembayaran    TipePembayaran
   created_at           DateTime       @default(now())
 
-  pesanan_pembelian PesananPembelian? @relation(fields: [id_pesanan_pembelian], references: [id], onDelete: SetNull)
+  pesanan_pembelian PesananPembelian? @relation(fields: [id_pesanan_pembelian], references: [id])
+  faktur            Faktur[]
 
   @@map("penerimaan_barangs")
 }
 
+// =========================================================
+// FAKTUR (INVOICE)
+// =========================================================
+model Faktur {
+  id                   String  @id @default(cuid())
+  nomor_faktur         String  @unique
+  id_pesanan_pembelian String?
+  id_penerimaan_barang String?
+  id_supplier          String?
+
+  total_tagihan Float
+  status_faktur StatusFaktur
+  created_at    DateTime     @default(now())
+
+  pesanan_pembelian PesananPembelian? @relation(fields: [id_pesanan_pembelian], references: [id])
+  penerimaan_barang PenerimaanBarang? @relation(fields: [id_penerimaan_barang], references: [id])
+  supplier          Supplier?         @relation(fields: [id_supplier], references: [id])
+
+  pembayaran Pembayaran[]
+  jurnal     Jurnal[]
+  buku_besar BukuBesar[]
+
+  @@map("fakturs")
+}
+
+// =========================================================
+// PEMBAYARAN (UNTUK MELUNASI FAKTUR)
+// =========================================================
 model Pembayaran {
-  id                        String   @id @default(cuid())
-  id_pesanan_pembelian      String?
+  id                   String  @id @default(cuid())
+  id_pesanan_pembelian String?
+  id_faktur            String?
+  id_supplier          String?
+
   invoice_pembayaran_hutang String
   nama_pembayaran_hutang    String
   nominal_pembayaran_hutang Float
   created_at                DateTime @default(now())
 
-  pesanan_pembelian PesananPembelian? @relation(fields: [id_pesanan_pembelian], references: [id], onDelete: SetNull)
+  pesanan_pembelian PesananPembelian? @relation(fields: [id_pesanan_pembelian], references: [id])
+  faktur            Faktur?           @relation(fields: [id_faktur], references: [id])
+  supplier          Supplier?         @relation(fields: [id_supplier], references: [id])
 
   @@map("pembayarans")
 }
 
-model Jurnal {
-  id                   String   @id @default(cuid())
-  id_akun              String?
-  id_pesanan_pembelian String?
-  id_supplier          String?
-  nama_jurnal_umum     String
-  debet                Float
-  kredit               Float
-  created_at           DateTime @default(now())
+// =========================================================
+// ACTIVITY LOG
+// =========================================================
+model ActivityLog {
+  id           String    @id @default(cuid())
+  module       String
+  reference_id String
+  action       LogAction
+  description  String?
+  created_by   String
+  created_at   DateTime  @default(now())
 
-  akun              Akun?             @relation(fields: [id_akun], references: [id], onDelete: SetNull)
-  pesanan_pembelian PesananPembelian? @relation(fields: [id_pesanan_pembelian], references: [id], onDelete: SetNull)
-  supplier          Supplier?         @relation(fields: [id_supplier], references: [id], onDelete: SetNull)
-
-  @@map("jurnals")
+  @@map("activity_logs")
 }
 
-model BukuBesar {
-  id                   String   @id @default(cuid())
-  id_akun              String?
-  id_pesanan_pembelian String?
-  id_supplier          String?
-  nama_buku_besar      String
-  debet                Float
-  kredit               Float
-  saldo                Float
-  created_at           DateTime @default(now())
-
-  akun              Akun?             @relation(fields: [id_akun], references: [id], onDelete: SetNull)
-  pesanan_pembelian PesananPembelian? @relation(fields: [id_pesanan_pembelian], references: [id], onDelete: SetNull)
-  supplier          Supplier?         @relation(fields: [id_supplier], references: [id], onDelete: SetNull)
-
-  @@map("buku_besars")
-}
-
+// =========================================================
+// ENUM
+// =========================================================
 enum TipePembayaran {
-  Tunai
-  Kredit
+  TUNAI
+  KREDIT
+}
+
+enum StatusFaktur {
+  DRAFT
+  OPEN
+  PAID
+  CANCELED
+}
+
+enum LogAction {
+  CREATED
+  APPROVED
+  REJECTED
+  CANCELED
+  PENDING
+  ACCEPTED
 }

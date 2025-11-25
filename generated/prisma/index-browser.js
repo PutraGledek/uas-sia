@@ -145,12 +145,29 @@ exports.Prisma.AkunScalarFieldEnum = {
   deleted_at: 'deleted_at'
 };
 
-exports.Prisma.PermintaanPembelianScalarFieldEnum = {
+exports.Prisma.JurnalScalarFieldEnum = {
   id: 'id',
-  nama_produk: 'nama_produk',
-  harga: 'harga',
-  created_at: 'created_at',
-  deleted_at: 'deleted_at'
+  id_akun: 'id_akun',
+  id_pesanan_pembelian: 'id_pesanan_pembelian',
+  id_hutang: 'id_hutang',
+  id_faktur: 'id_faktur',
+  nama_jurnal_umum: 'nama_jurnal_umum',
+  debet: 'debet',
+  kredit: 'kredit',
+  created_at: 'created_at'
+};
+
+exports.Prisma.BukuBesarScalarFieldEnum = {
+  id: 'id',
+  id_akun: 'id_akun',
+  id_pesanan_pembelian: 'id_pesanan_pembelian',
+  id_hutang: 'id_hutang',
+  id_faktur: 'id_faktur',
+  nama_buku_besar: 'nama_buku_besar',
+  debet: 'debet',
+  kredit: 'kredit',
+  saldo: 'saldo',
+  created_at: 'created_at'
 };
 
 exports.Prisma.SupplierScalarFieldEnum = {
@@ -158,6 +175,17 @@ exports.Prisma.SupplierScalarFieldEnum = {
   nama: 'nama',
   telp: 'telp',
   saldo_hutang: 'saldo_hutang',
+  created_at: 'created_at',
+  deleted_at: 'deleted_at'
+};
+
+exports.Prisma.PermintaanPembelianScalarFieldEnum = {
+  id: 'id',
+  nama_produk: 'nama_produk',
+  harga: 'harga',
+  qty: 'qty',
+  total: 'total',
+  id_supplier: 'id_supplier',
   created_at: 'created_at',
   deleted_at: 'deleted_at'
 };
@@ -187,35 +215,35 @@ exports.Prisma.PenerimaanBarangScalarFieldEnum = {
   created_at: 'created_at'
 };
 
+exports.Prisma.FakturScalarFieldEnum = {
+  id: 'id',
+  nomor_faktur: 'nomor_faktur',
+  id_pesanan_pembelian: 'id_pesanan_pembelian',
+  id_penerimaan_barang: 'id_penerimaan_barang',
+  id_supplier: 'id_supplier',
+  total_tagihan: 'total_tagihan',
+  status_faktur: 'status_faktur',
+  created_at: 'created_at'
+};
+
 exports.Prisma.PembayaranScalarFieldEnum = {
   id: 'id',
   id_pesanan_pembelian: 'id_pesanan_pembelian',
+  id_faktur: 'id_faktur',
+  id_supplier: 'id_supplier',
   invoice_pembayaran_hutang: 'invoice_pembayaran_hutang',
   nama_pembayaran_hutang: 'nama_pembayaran_hutang',
   nominal_pembayaran_hutang: 'nominal_pembayaran_hutang',
   created_at: 'created_at'
 };
 
-exports.Prisma.JurnalScalarFieldEnum = {
+exports.Prisma.ActivityLogScalarFieldEnum = {
   id: 'id',
-  id_akun: 'id_akun',
-  id_pesanan_pembelian: 'id_pesanan_pembelian',
-  id_supplier: 'id_supplier',
-  nama_jurnal_umum: 'nama_jurnal_umum',
-  debet: 'debet',
-  kredit: 'kredit',
-  created_at: 'created_at'
-};
-
-exports.Prisma.BukuBesarScalarFieldEnum = {
-  id: 'id',
-  id_akun: 'id_akun',
-  id_pesanan_pembelian: 'id_pesanan_pembelian',
-  id_supplier: 'id_supplier',
-  nama_buku_besar: 'nama_buku_besar',
-  debet: 'debet',
-  kredit: 'kredit',
-  saldo: 'saldo',
+  module: 'module',
+  reference_id: 'reference_id',
+  action: 'action',
+  description: 'description',
+  created_by: 'created_by',
   created_at: 'created_at'
 };
 
@@ -234,21 +262,39 @@ exports.Prisma.NullsOrder = {
   last: 'last'
 };
 exports.TipePembayaran = exports.$Enums.TipePembayaran = {
-  Tunai: 'Tunai',
-  Kredit: 'Kredit'
+  TUNAI: 'TUNAI',
+  KREDIT: 'KREDIT'
+};
+
+exports.StatusFaktur = exports.$Enums.StatusFaktur = {
+  DRAFT: 'DRAFT',
+  OPEN: 'OPEN',
+  PAID: 'PAID',
+  CANCELED: 'CANCELED'
+};
+
+exports.LogAction = exports.$Enums.LogAction = {
+  CREATED: 'CREATED',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  CANCELED: 'CANCELED',
+  PENDING: 'PENDING',
+  ACCEPTED: 'ACCEPTED'
 };
 
 exports.Prisma.ModelName = {
   Role: 'Role',
   User: 'User',
   Akun: 'Akun',
-  PermintaanPembelian: 'PermintaanPembelian',
+  Jurnal: 'Jurnal',
+  BukuBesar: 'BukuBesar',
   Supplier: 'Supplier',
+  PermintaanPembelian: 'PermintaanPembelian',
   PesananPembelian: 'PesananPembelian',
   PenerimaanBarang: 'PenerimaanBarang',
+  Faktur: 'Faktur',
   Pembayaran: 'Pembayaran',
-  Jurnal: 'Jurnal',
-  BukuBesar: 'BukuBesar'
+  ActivityLog: 'ActivityLog'
 };
 
 /**

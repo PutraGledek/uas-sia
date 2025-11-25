@@ -1,64 +1,70 @@
-'use client';
+/* eslint-disable react-hooks/set-state-in-effect */
+"use client";
 
-import axios from 'axios';
-import { useState, useEffect } from 'react';
+import { useCallback, useEffect, useState } from "react";
+import axios from "axios";
+import Button from "@/components/ui/button";
+import moment from "moment";
+import DataTable from "@/components/ui/datatable";
 
-export default function PenerimaanBarangPage() {
-  const [pembelian, setPembelian] = useState([]);
+export default function PenerimaanPage() {
+  const [data, setData] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  const fetchData = useCallback(async () => {
+    try {
+      const res = await axios.get("/api/penerimaan");
+      setData(res.data || []);
+      setLoading(false);
+    } catch (error) {
+      setLoading(false);
+    }
+  }, [])
+
+  async function handleAccept(id) {
+    await axios.post(`/api/penerimaan/${id}`, { status: "ACCEPT" });
+    // fetchData();
+  }
+
+  async function handleReject(id) {
+    const alasan = prompt("Masukkan alasan penolakan:");
+    await axios.post(`/api/penerimaan/${id}`, { status: "REJECT", alasan });
+    // fetchData();
+  }
+
+  const columns = [
+    { key: "invoice", label: "Invoice" },
+    { key: "nama_produk", label: "Nama Produk" },
+    { key: "supplier", label: "Supplier" },
+    { key: "kuantitas", label: "Qty" },
+    { key: "tanggal", label: "Tanggal" },
+    { key: "aksi", label: "Aksi" },
+  ];
+
+  const rows = data.map((r) => ({
+    invoice: r.invoice_no,
+    nama_produk: r.nama_produk,
+    supplier: r.pesanan_pembelian?.supplier?.nama || "-",
+    kuantitas: r.kuantitas,
+    tanggal: moment(r.created_at).format("DD/MM/YYYY"),
+    aksi: (
+      <div className="flex gap-2 justify-center">
+        <Button variant="primary" onClick={() => handleAccept(r.id)}>Accept</Button>
+        <Button variant="destructive" onClick={() => handleReject(r.id)}>Reject</Button>
+      </div>
+    ),
+  }));
 
   useEffect(() => {
-    async function fetchData() {
-      const res = await axios.get('/api/penerimaan');
-      const data = res.data;
-      setPembelian(data);
-    }
     fetchData();
-  }, []);
+  }, [fetchData]);
 
   return (
-    <div className="p-8">
-      <h1 className="text-3xl font-bold mb-8 text-foreground">Penerimaan Barang</h1>
-
-      <div className="bg-card text-card-foreground rounded-lg shadow-md overflow-hidden mb-8">
-        <table className="min-w-full">
-          <thead className="bg-primary text-primary-foreground">
-            <tr>
-              <th className="py-3 px-4 text-left">ID</th>
-              <th className="py-3 px-4 text-left">Item</th>
-              <th className="py-3 px-4 text-left">Status</th>
-              <th className="py-3 px-4 text-left">Nominal</th>
-              <th className="py-3 px-4 text-left">Aksi</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-border">
-            {/* {pembelian.map((item) => (
-              <tr key={item.id} className="hover:bg-muted">
-                <td className="py-3 px-4">{item.id}</td>
-                <td className="py-3 px-4">{item.item}</td>
-                <td className="py-3 px-4">
-                  <span className={`px-2 py-1 rounded-full text-xs font-medium ${
-                    item.status === 'Diterima'
-                      ? 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200'
-                      : 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200'
-                  }`}>
-                    {item.status}
-                  </span>
-                </td>
-                <td className="py-3 px-4">{`Rp ${item.total.toLocaleString()}`}</td>
-                <td className="py-3 px-4">
-                  {item.status === 'Belum Diterima' && (
-                    <button 
-                      className="bg-primary text-primary-foreground px-3 py-1 rounded-md hover:opacity-90 transition-opacity duration-200 text-sm"
-                    >
-                      Terima
-                    </button>
-                  )}
-                </td>
-              </tr>
-            ))} */}
-          </tbody>
-        </table>
-      </div>
+    <div className="p-6">
+      <h1 className="text-xl font-semibold mb-4 text-blue-700">
+        Penerimaan Barang
+      </h1>
+      {loading ? <div>Loading...</div> : <DataTable columns={columns} data={rows} center />}
     </div>
   );
 }

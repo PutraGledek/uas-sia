@@ -10,6 +10,7 @@ export async function GET() {
         const data = await prisma.permintaanPembelian.findMany({
             where: { deleted_at: null },
             orderBy: { created_at: 'desc' },
+            include: { supplier: true },
         });
 
         return NextResponse.json(data);
@@ -23,18 +24,19 @@ export async function GET() {
  * @returns {Promise<NextResponse>}
  */
 export async function POST(req) {
-    try {
-        const { nama_produk, harga } = await req.json();
+  try {
+    const { nama_produk, harga, id_supplier, qty } = await req.json();
 
-        const data = await prisma.permintaanPembelian.create({
-            data: {
-                nama_produk,
-                harga,
-            },
-        });
+    const hargaInt = Number(harga);
+    const qtyInt = Number(qty);
+    const total = hargaInt * qtyInt;
 
-        return NextResponse.json(data);
-    } catch (error) {
-        return NextResponse.json({ error: error.message }, { status: 500 });
-    }
+    const data = await prisma.permintaanPembelian.create({
+      data: { nama_produk, harga: hargaInt, id_supplier, qty: qtyInt, total },
+    });
+
+    return NextResponse.json(data);
+  } catch (error) {
+    return NextResponse.json({ error: error.message }, { status: 500 });
+  }
 }

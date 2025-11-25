@@ -1,13 +1,17 @@
+"use client";
+
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const menu = [
-    { name: "Dashboard", path: "/" },
+    { name: "Dashboard", path: "/owner/dashboard" },
     { name: "Permintaan Pembelian", path: "/owner/permintaan-pembelian" },
     { name: "Pembelian (PO)", path: "/owner/pembelian" },
-    { name: "Penerimaan Barang", path: "/owner/penerimaan" },
-    { name: "Pembayaran Hutang", path: "/owner/pembayaran" },
-    { name: "Jurnal & Buku Besar", path: "/owner/reports" },
+    { name: "Penerimaan Barang", path: "/owner/penerimaan-barang" },
+    { name: "Invoices", path: "/owner/faktur" },
+    { name: "Pembayaran", path: "/owner/pembayaran" },
+    { name: "Add Supplier", path: "/owner/supplier" },
+    { name: "Reports", path: "/owner/laporan" },
 ];
 
 export default function Sidebar() {
