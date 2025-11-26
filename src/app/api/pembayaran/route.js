@@ -8,6 +8,8 @@ export async function GET() {
       orderBy: { created_at: 'desc' },
       include: {
         pesanan_pembelian: true,
+        faktur: true,
+        supplier: true,
       },
     });
 

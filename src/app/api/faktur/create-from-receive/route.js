@@ -20,7 +20,7 @@ export async function POST(req) {
     const penerimaan = await prisma.penerimaanBarang.findUnique({
       where: { id: id_penerimaan },
       include: {
-        pesanan_pembelian: true,
+        pesanan_pembelian: { include: { supplier: true, permintaan_pembelian: true } },
       }
     });
 
@@ -69,7 +69,35 @@ export async function POST(req) {
       }
     });
 
-    return NextResponse.json(faktur);
+    // Ambil approver dari riwayat pembelian (APPROVED di permintaan terkait)
+    let approvedLog = null;
+    if (penerimaan.pesanan_pembelian?.id_permintaan_pembelian) {
+      approvedLog = await prisma.activityLog.findFirst({
+        where: {
+          module: 'pembelian',
+          action: 'APPROVED',
+          reference_id: penerimaan.pesanan_pembelian.id_permintaan_pembelian,
+        },
+        orderBy: { created_at: 'desc' },
+      });
+    }
+
+    const details = {
+      nomor_faktur: faktur.nomor_faktur,
+      no_penerimaan: penerimaan.id,
+      nama_supplier: penerimaan.pesanan_pembelian?.supplier?.nama || null,
+      approved_by: approvedLog?.created_by || null,
+      approved_desc: approvedLog?.description || null,
+      tanggal_faktur: faktur.created_at,
+      id_pesanan_pembelian: penerimaan.pesanan_pembelian?.id || null,
+      nama_produk: penerimaan.pesanan_pembelian?.permintaan_pembelian?.nama_produk || penerimaan.nama_produk,
+      harga_satuan: penerimaan.pesanan_pembelian?.permintaan_pembelian?.harga || null,
+      qty: penerimaan.pesanan_pembelian?.permintaan_pembelian?.qty || penerimaan.kuantitas,
+      total_harga: faktur.total_tagihan,
+      tipe_pembayaran: penerimaan.status_pembayaran,
+    };
+
+    return NextResponse.json({ ...faktur, details });
 
   } catch (error) {
     console.error(error);

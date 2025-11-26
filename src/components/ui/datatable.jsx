@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-export default function DataTable({ columns, data }) {
+export default function DataTable({ columns, data, footer }) {
     const [query, setQuery] = useState("");
 
     const filtered = data.filter((row) => {
@@ -46,6 +46,17 @@ export default function DataTable({ columns, data }) {
                         </tr>
                     ))}
                 </tbody>
+                {footer && (
+                    <tfoot>
+                        <tr className="bg-blue-50">
+                            {columns.map((col) => (
+                                <td key={col.key} className="border p-2 font-semibold">
+                                    {footer[col.key] ?? ''}
+                                </td>
+                            ))}
+                        </tr>
+                    </tfoot>
+                )}
             </table>
         </div>
     );

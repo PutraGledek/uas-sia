@@ -12,7 +12,7 @@ export default function LaporanPage() {
   useEffect(() => {
     async function fetchData() {
       const resJurnal = await axios.get('/api/jurnal');
-      const resLedger = await axios.get('/api/buku-besar');
+      const resLedger = await axios.get('/api/bukubesar');
 
       setEntries(resJurnal.data);
       setLedger(resLedger.data);
@@ -25,20 +25,25 @@ export default function LaporanPage() {
    *  DEFINISI KOLOM UNTUK DATATABLE
    *  ------------------------------- */
   const jurnalColumns = [
-    { key: 'created_at', label: 'Tanggal' },
-    { key: 'nama_jurnal_umum', label: 'Nama Jurnal' },
-    { key: 'debet', label: 'Debet' },
-    { key: 'kredit', label: 'Kredit' },
-    { key: 'id_akun', label: 'Akun' },
+    { key: 'id', label: 'ID' },
+    { key: 'date', label: 'Tanggal' },
+    { key: 'account_number', label: 'No Akun' },
+    { key: 'account_name', label: 'Nama Akun' },
+    { key: 'name', label: 'Nama Transaksi' },
+    { key: 'debit', label: 'Debit' },
+    { key: 'credit', label: 'Kredit' },
   ];
 
   const bukuBesarColumns = [
-    { key: 'created_at', label: 'Tanggal' },
-    { key: 'nama_buku_besar', label: 'Nama Buku Besar' },
-    { key: 'debet', label: 'Debet' },
-    { key: 'kredit', label: 'Kredit' },
+    { key: 'id', label: 'ID' },
+    { key: 'date', label: 'Tanggal' },
+    { key: 'account_number', label: 'No Akun' },
+    { key: 'account_name', label: 'Nama Akun' },
+    { key: 'name', label: 'Uraian Transaksi' },
+    { key: 'customer_name', label: 'Nama Pelanggan' },
+    { key: 'debit', label: 'Debit' },
+    { key: 'credit', label: 'Kredit' },
     { key: 'saldo', label: 'Saldo' },
-    { key: 'id_akun', label: 'Akun' },
   ];
 
   return (
@@ -75,18 +80,58 @@ export default function LaporanPage() {
 
           {/* TAB JURNAL */}
           {activeTab === 'jurnal' && (
-            <>
-              <h2 className="text-xl font-semibold mb-4 text-foreground">Jurnal Umum</h2>
-              <DataTable columns={jurnalColumns} data={entries} />
-            </>
+            (() => {
+              const rows = entries.map(e => ({
+                id: e.id,
+                date: new Date(e.created_at).toLocaleDateString('id-ID'),
+                account_number: e.akun?.kode ?? '-',
+                account_name: e.akun?.nama ?? '-',
+                name: e.nama_jurnal_umum ?? '-',
+                debit: `Rp ${Number(e.debet || 0).toLocaleString('id-ID')}`,
+                credit: `Rp ${Number(e.kredit || 0).toLocaleString('id-ID')}`,
+              }));
+              const debitTotal = entries.reduce((sum, e) => sum + Number(e.debet || 0), 0);
+              const creditTotal = entries.reduce((sum, e) => sum + Number(e.kredit || 0), 0);
+              const footer = {
+                account_name: 'Total',
+                debit: `Rp ${debitTotal.toLocaleString('id-ID')}`,
+                credit: `Rp ${creditTotal.toLocaleString('id-ID')}`,
+              };
+              return (
+                <>
+                  <h2 className="text-xl font-semibold mb-4 text-foreground">Jurnal Umum</h2>
+                  <DataTable columns={jurnalColumns} data={rows} footer={footer} />
+                </>
+              );
+            })()
           )}
 
           {/* TAB BUKU BESAR */}
           {activeTab === 'buku-besar' && (
-            <>
-              <h2 className="text-xl font-semibold mb-4 text-foreground">Buku Besar</h2>
-              <DataTable columns={bukuBesarColumns} data={ledger} />
-            </>
+            (() => {
+              const rows = ledger.map(e => ({
+                id: e.id,
+                date: new Date(e.created_at).toLocaleDateString('id-ID'),
+                account_number: e.akun?.kode ?? '-',
+                account_name: e.akun?.nama ?? '-',
+                name: e.nama_buku_besar ?? '-',
+                customer_name: e.suppliers?.nama ?? '-',
+                debit: `Rp ${Number(e.debet || 0).toLocaleString('id-ID')}`,
+                credit: `Rp ${Number(e.kredit || 0).toLocaleString('id-ID')}`,
+                saldo: `Rp ${Number(e.saldo || 0).toLocaleString('id-ID')}`,
+              }));
+              const saldoTotal = ledger.reduce((sum, e) => sum + Number(e.saldo || 0), 0);
+              const footer = {
+                customer_name: 'Total',
+                saldo: `Rp ${saldoTotal.toLocaleString('id-ID')}`,
+              };
+              return (
+                <>
+                  <h2 className="text-xl font-semibold mb-4 text-foreground">Buku Besar</h2>
+                  <DataTable columns={bukuBesarColumns} data={rows} footer={footer} />
+                </>
+              );
+            })()
           )}
 
         </div>

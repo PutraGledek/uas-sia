@@ -15,13 +15,23 @@ export async function GET() {
         let total = null;
 
         if (h.action === "APPROVED") {
-          const po = await prisma.pesananPembelian.findUnique({
-            where: { id: h.reference_id },
+          const po = await prisma.pesananPembelian.findFirst({
+            where: { id_permintaan_pembelian: h.reference_id },
             include: { supplier: true, permintaan_pembelian: true },
           });
-          supplier = po?.supplier?.nama ?? null;
-          nama_produk = po?.permintaan_pembelian?.nama_produk ?? po?.nama_pesanan ?? null;
-          total = po?.permintaan_pembelian?.total ?? po?.total ?? null;
+          if (po) {
+            supplier = po.supplier?.nama ?? null;
+            nama_produk = po.permintaan_pembelian?.nama_produk ?? po.nama_pesanan ?? null;
+            total = po.permintaan_pembelian?.total ?? po.total ?? null;
+          } else {
+            const req = await prisma.permintaanPembelian.findUnique({
+              where: { id: h.reference_id },
+              include: { supplier: true },
+            });
+            supplier = req?.supplier?.nama ?? null;
+            nama_produk = req?.nama_produk ?? null;
+            total = req?.total ?? null;
+          }
         } else if (h.action === "REJECTED") {
           const req = await prisma.permintaanPembelian.findUnique({
             where: { id: h.reference_id },
