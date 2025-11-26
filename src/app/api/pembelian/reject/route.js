@@ -15,6 +15,10 @@ export async function POST(req) {
         created_by: userId,
       },
     });
+    await prisma.permintaanPembelian.update({
+      where: { id: id_permintaan },
+      data: { deleted_at: new Date() },
+    });
   
     return NextResponse.json({ success: true });
   } catch (error) {

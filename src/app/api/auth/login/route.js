@@ -26,12 +26,12 @@ export async function POST(req) {
     // ⬇ SET COOKIE DI ROUTE HANDLER
     const res = NextResponse.json({ ok: true, user });
 
-    res.cookies.set("t", token, {
+    res.cookies.set("token", token, {
       httpOnly: true,
       path: "/",
       sameSite: "lax",
-      secure: true,
-      maxAge: 60 * 60 * 24 * 7, // 7 hari
+      secure: process.env.NODE_ENV === "production",
+      maxAge: 60 * 60 * 24 * 7,
     });
 
     return res;

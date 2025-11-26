@@ -7,7 +7,7 @@ import prisma from '@/lib/prisma';
  */
 export async function GET() {
     try {
-        const data = await prisma.user.findMany({ orderBy: { tanggal: 'desc' } }); 
+        const data = await prisma.user.findMany({ orderBy: { created_at: 'desc' } }); 
         return NextResponse.json(data);
     } catch (error) {
         return NextResponse.json({ error: error.message }, { status: 500 });

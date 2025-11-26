@@ -15,37 +15,24 @@ export default function InvoicePage() {
   const [loading, setLoading] = useState(false);
 
   async function loadAcceptReceipts() {
-    setLoading(true);
     const res = await axios.get("/api/penerimaan?status=accepted");
     setReceipts(res.data);
-    setLoading(false);
   }
 
   async function createInvoice(receiptId) {
     setLoading(true);
-    const res = await axios.post("/api/faktur", { penerimaan_id: receiptId });
+    const res = await axios.post("/api/faktur/create-from-receive", { id_penerimaan: receiptId });
     setInvoice(res.data);
     setLoading(false);
   }
 
   useEffect(() => {
     let cancelled = false;
-
-    async function fetch() {
-      setLoading(true);
+    (async () => {
       const res = await axios.get("/api/penerimaan?status=accepted");
-
-      if (!cancelled) {
-        setReceipts(res.data);
-        setLoading(false);
-      }
-    }
-
-    fetch();
-
-    return () => {
-      cancelled = true;
-    };
+      if (!cancelled) setReceipts(res.data);
+    })();
+    return () => { cancelled = true; };
   }, []);
 
 
@@ -62,7 +49,7 @@ export default function InvoicePage() {
             {receipts.map((r) => (
               <Card key={r.id} className="p-4 border rounded-xl shadow">
                 <p>No Penerimaan: {r.id}</p>
-                <p>Tanggal: {r.tanggal}</p>
+                <p>Tanggal: {new Date(r.tanggal_penerimaan).toLocaleDateString('id-ID')}</p>
                 <Button className="mt-2" onClick={() => createInvoice(r.id)}>
                   Buat Faktur
                 </Button>

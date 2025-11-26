@@ -4,9 +4,9 @@ import prisma from '@/lib/prisma';
 /**
  * GET /api/penerimaan/:id
  */
-export async function GET(req) {
+export async function GET(req, { params }) {
   try {
-    const { id } = req.params;
+    const { id } = params;
 
     const data = await prisma.penerimaanBarang.findUnique({
       where: { id },
@@ -27,9 +27,9 @@ export async function GET(req) {
  * PUT /api/penerimaan/:id
  * Body: same shape as POST (top-level)
  */
-export async function PUT(req) {
+export async function PUT(req, { params }) {
   try {
-    const { id } = req.params;  
+    const { id } = params;  
     const {
       id_pesanan_pembelian,
       invoice_no,
@@ -75,9 +75,9 @@ export async function PUT(req) {
 /**
  * DELETE /api/penerimaan/:id
  */
-export async function DELETE(req) {
+export async function DELETE(req, { params }) {
   try {
-    const { id } = req.params;
+    const { id } = params;
 
     const exists = await prisma.penerimaanBarang.findUnique({ where: { id } });
     if (!exists) {
@@ -98,3 +98,36 @@ export async function DELETE(req) {
 }
 
 
+export async function POST(req, { params }) {
+  try {
+    const url = new URL(req.url);
+    const pathParts = url.pathname.split('/');
+    const idFromPath = pathParts[pathParts.length - 1];
+    const { id: idParam } = params || {};
+    const id = idParam || idFromPath;
+    const { status, alasan } = await req.json();
+
+    if (!id || !status) {
+      return NextResponse.json({ error: 'id and status required' }, { status: 400 });
+    }
+
+    const exists = await prisma.penerimaanBarang.findUnique({ where: { id } });
+    if (!exists) {
+      return NextResponse.json({ error: 'Penerimaan not found' }, { status: 404 });
+    }
+
+    await prisma.activityLog.create({
+      data: {
+        module: 'penerimaan',
+        reference_id: id,
+        action: status === 'ACCEPT' ? 'ACCEPTED' : status === 'REJECT' ? 'REJECTED' : 'PENDING',
+        description: alasan || null,
+        created_by: 'system',
+      },
+    });
+
+    return NextResponse.json({ ok: true });
+  } catch (error) {
+    return NextResponse.json({ error: error.message }, { status: 500 });
+  }
+}

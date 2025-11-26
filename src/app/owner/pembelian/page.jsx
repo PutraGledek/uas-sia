@@ -49,8 +49,8 @@ export default function PembelianPage() {
       userId: "owner",
       alasan,
     });
-    setData((prev) => prev.filter((item) => item.id !== id));
-    fetchHistory();
+    await fetchData();
+    await fetchHistory();
   }
 
   const columns = [
@@ -79,12 +79,18 @@ export default function PembelianPage() {
   // ⭐ kolom tabel riwayat
   const historyRows = history.map((h) => ({
     status: h.action === "APPROVED" ? "✔ Disetujui" : "✖ Ditolak",
+    supplier: h.supplier || "-",
+    nama_produk: h.nama_produk || "-",
+    total: h.total != null ? `Rp ${Number(h.total).toLocaleString()}` : "-",
     keterangan: h.description || "-",
     tanggal: moment(h.created_at).format("DD/MM/YYYY HH:mm"),
   }));
 
   const historyColumns = [
     { key: "status", label: "Status", className: "text-center" },
+    { key: "supplier", label: "Supplier", className: "text-center" },
+    { key: "nama_produk", label: "Nama Produk", className: "text-center" },
+    { key: "total", label: "Total", className: "text-center" },
     { key: "keterangan", label: "Keterangan", className: "text-center" },
     { key: "tanggal", label: "Tanggal", className: "text-center" },
   ];

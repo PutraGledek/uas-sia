@@ -4,7 +4,7 @@ import prisma from "@/lib/prisma";
 // GET DETAIL
 export async function GET(_, { params }) {
     try {
-        const {id} = await params;
+        const { id } = params;
 
         const data = await prisma.permintaanPembelian.findUnique({
             where: { id },
@@ -25,7 +25,7 @@ export async function GET(_, { params }) {
 // UPDATE
 export async function PUT(req, { params }) {
     try {
-        const {id} = await params;
+        const { id } = params;
         const { nama_produk, harga, id_supplier, qty } = await req.json();
         
         const hargaInt = Number(harga);
@@ -46,7 +46,7 @@ export async function PUT(req, { params }) {
 // SOFT DELETE
 export async function DELETE(_, { params }) {
     try {
-        const {id} = await params;
+        const { id } = params;
 
         const data = await prisma.permintaanPembelian.update({
             where: { id },

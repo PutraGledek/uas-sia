@@ -1,35 +1,36 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 
-export async function GET(req) {
+export async function GET(req, { params }) {
     try {
-        const supplierId = req.params.id;
+        const supplierId = params.id;
 
-        // Ambil penerimaan barang (menambah hutang)
-        const penerimaan = await prisma.penerimaanBarang.findMany({
-            where: { pesanan_pembelian: { id_supplier: supplierId } },
-            include: { pesanan_pembelian: true },
+        const faktur = await prisma.faktur.findMany({
+            where: { id_supplier: supplierId },
         });
 
-        // Ambil pembayaran hutang (mengurangi hutang)
         const pembayaran = await prisma.pembayaran.findMany({
-            where: { pesanan_pembelian: { id_supplier: supplierId } },
+            where: {
+                OR: [
+                    { id_supplier: supplierId },
+                    { pesanan_pembelian: { id_supplier: supplierId } },
+                ],
+            },
             include: { pesanan_pembelian: true },
         });
 
-        // Susun ledger
         const ledger = [
-            ...penerimaan.map((p) => ({
-                tanggal: p.tanggal_penerimaan,
-                jenis: "Penerimaan Barang",
-                debit: p.nominal_pembayaran || 0,
+            ...faktur.map((f) => ({
+                tanggal: f.created_at,
+                jenis: 'Faktur',
+                debit: f.total_tagihan || 0,
                 credit: 0,
             })),
             ...pembayaran.map((b) => ({
                 tanggal: b.created_at,
-                jenis: "Pembayaran Hutang",
+                jenis: 'Pembayaran Hutang',
                 debit: 0,
-                credit: b.nominal_pembayaran_hutang,
+                credit: b.nominal_pembayaran_hutang || 0,
             })),
         ].sort((a, b) => new Date(a.tanggal) - new Date(b.tanggal));
 

@@ -5,6 +5,17 @@ export async function POST(req) {
   try {
     const { id_penerimaan } = await req.json();
 
+    const accepted = await prisma.activityLog.findFirst({
+      where: { module: 'penerimaan', action: 'ACCEPTED', reference_id: id_penerimaan },
+    });
+
+    if (!accepted) {
+      return NextResponse.json(
+        { message: 'Penerimaan belum di-accept' },
+        { status: 400 }
+      );
+    }
+
     // Ambil data penerimaan barang
     const penerimaan = await prisma.penerimaanBarang.findUnique({
       where: { id: id_penerimaan },

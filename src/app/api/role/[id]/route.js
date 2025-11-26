@@ -6,18 +6,16 @@ import prisma from '@/lib/prisma';
  * @param {string} id - The id of the role
  * @returns {Promise<NextResponse>}
  */
-export async function GET(req) {
+export async function GET(req, { params }) {
     try {
-        const { id } = req.params;
+        const { id } = params;
 
         if (!id) {
             return NextResponse.json({ error: 'ID is required' }, { status: 400 });
         }
         
         const data = await prisma.role.findUnique({
-            where: {
-                id: Number(id),
-            },
+            where: { id },
         });
     
         if (!data) {
@@ -35,9 +33,9 @@ export async function GET(req) {
  * @param {string} id - The id of the role
  * @returns {Promise<NextResponse>}
  */
-export async function PUT(req) {
+export async function PUT(req, { params }) {
     try {
-        const { id } = req.params;
+        const { id } = params;
 
         if (!id) {
             return NextResponse.json({ error: 'ID is required' }, { status: 400 });
@@ -50,9 +48,7 @@ export async function PUT(req) {
         }
         
         const checkRole = await prisma.role.findUnique({
-            where: {
-                id: Number(id),
-            },
+            where: { id },
         });
         
         if (!checkRole) {
@@ -70,12 +66,8 @@ export async function PUT(req) {
         }
         
         const data = await prisma.role.update({
-            where: {
-                id: Number(id),
-            },
-            data: {
-                name: name,
-            },
+            where: { id },
+            data: { name },
         });
 
         return NextResponse.json(data);
@@ -89,18 +81,16 @@ export async function PUT(req) {
  * @param {string} id - The id of the role
  * @returns {Promise<NextResponse>}
  */
-export async function DELETE(req) {
+export async function DELETE(req, { params }) {
     try {
-        const { id } = req.params;
+        const { id } = params;
 
         if (!id) {
             return NextResponse.json({ error: 'ID is required' }, { status: 400 });
         }
 
         const checkRole = await prisma.role.findUnique({
-            where: {
-                id: Number(id),
-            },
+            where: { id },
         });
         
         if (!checkRole) {
@@ -108,9 +98,7 @@ export async function DELETE(req) {
         }
 
         await prisma.role.delete({
-            where: {
-                id: Number(id),
-            },
+            where: { id },
         });
         
         return NextResponse.json({ message: 'Role deleted successfully' });
