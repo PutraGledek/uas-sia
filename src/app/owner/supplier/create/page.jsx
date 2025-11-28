@@ -7,7 +7,7 @@ import axios from "axios";
 
 export default function SupplierCreatePage() {
     const router = useRouter();
-    const [form, setForm] = useState({ nama: "", telp: "", saldo_hutang: "" });
+  const [form, setForm] = useState({ nama: "", telp: "" });
     const [error, setError] = useState("");
 
     function onChange(e) {
@@ -17,10 +17,9 @@ export default function SupplierCreatePage() {
     async function submit() {
         try {
             setError("");
-            await axios.post("/api/supplier", {
+    await axios.post("/api/supplier", {
                 nama: form.nama,
                 telp: Number(form.telp),
-                saldo_hutang: Number(form.saldo_hutang),
             });
             router.push("/owner/supplier");
         } catch (err) {
@@ -40,9 +39,6 @@ export default function SupplierCreatePage() {
 
                 <input type="number" name="telp" placeholder="No Telepon" className="border p-2 rounded"
                     value={form.telp} onChange={onChange} />
-
-                <input type="number" name="saldo_hutang" placeholder="Saldo Hutang awal"
-                    className="border p-2 rounded" value={form.saldo_hutang} onChange={onChange} />
             </div>
 
             <div className="flex gap-2 mt-6">

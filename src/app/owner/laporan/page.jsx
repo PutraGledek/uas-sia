@@ -1,6 +1,9 @@
+
 'use client';
 
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
+import Button from '@/components/ui/button';
 import DataTable from '@/components/ui/datatable';
 import axios from 'axios';
 
@@ -38,12 +41,12 @@ export default function LaporanPage() {
     { key: 'id', label: 'ID' },
     { key: 'date', label: 'Tanggal' },
     { key: 'account_number', label: 'No Akun' },
-    { key: 'account_name', label: 'Nama Akun' },
     { key: 'name', label: 'Uraian Transaksi' },
     { key: 'customer_name', label: 'Nama Pelanggan' },
     { key: 'debit', label: 'Debit' },
     { key: 'credit', label: 'Kredit' },
     { key: 'saldo', label: 'Saldo' },
+    { key: 'action', label: 'Kartu Hutang' },
   ];
 
   return (
@@ -81,15 +84,25 @@ export default function LaporanPage() {
           {/* TAB JURNAL */}
           {activeTab === 'jurnal' && (
             (() => {
-              const rows = entries.map(e => ({
-                id: e.id,
-                date: new Date(e.created_at).toLocaleDateString('id-ID'),
-                account_number: e.akun?.kode ?? '-',
-                account_name: e.akun?.nama ?? '-',
-                name: e.nama_jurnal_umum ?? '-',
-                debit: `Rp ${Number(e.debet || 0).toLocaleString('id-ID')}`,
-                credit: `Rp ${Number(e.kredit || 0).toLocaleString('id-ID')}`,
-              }));
+              const seqByDate = {};
+              const rows = entries.map(e => {
+                const dt = new Date(e.created_at);
+                const y = String(dt.getFullYear());
+                const m = String(dt.getMonth() + 1).padStart(2, '0');
+                const d = String(dt.getDate()).padStart(2, '0');
+                const key = `${y}${m}${d}`;
+                seqByDate[key] = (seqByDate[key] || 0) + 1;
+                const label = `JU-${key}-${String(seqByDate[key]).padStart(3, '0')}`;
+                return {
+                  id: label,
+                  date: dt.toLocaleDateString('id-ID'),
+                  account_number: e.akun?.kode ?? '-',
+                  account_name: e.akun?.nama ?? '-',
+                  name: e.nama_jurnal_umum ?? '-',
+                  debit: `Rp ${Number(e.debet || 0).toLocaleString('id-ID')}`,
+                  credit: `Rp ${Number(e.kredit || 0).toLocaleString('id-ID')}`,
+                };
+              });
               const debitTotal = entries.reduce((sum, e) => sum + Number(e.debet || 0), 0);
               const creditTotal = entries.reduce((sum, e) => sum + Number(e.kredit || 0), 0);
               const footer = {
@@ -109,26 +122,48 @@ export default function LaporanPage() {
           {/* TAB BUKU BESAR */}
           {activeTab === 'buku-besar' && (
             (() => {
-              const rows = ledger.map(e => ({
-                id: e.id,
-                date: new Date(e.created_at).toLocaleDateString('id-ID'),
-                account_number: e.akun?.kode ?? '-',
-                account_name: e.akun?.nama ?? '-',
-                name: e.nama_buku_besar ?? '-',
-                customer_name: e.suppliers?.nama ?? '-',
-                debit: `Rp ${Number(e.debet || 0).toLocaleString('id-ID')}`,
-                credit: `Rp ${Number(e.kredit || 0).toLocaleString('id-ID')}`,
-                saldo: `Rp ${Number(e.saldo || 0).toLocaleString('id-ID')}`,
-              }));
-              const saldoTotal = ledger.reduce((sum, e) => sum + Number(e.saldo || 0), 0);
-              const footer = {
-                customer_name: 'Total',
-                saldo: `Rp ${saldoTotal.toLocaleString('id-ID')}`,
-              };
+              const seqByDate = {};
+              const groups = {};
+              ledger.forEach(e => {
+                const dt = new Date(e.created_at);
+                const y = String(dt.getFullYear());
+                const m = String(dt.getMonth() + 1).padStart(2, '0');
+                const d = String(dt.getDate()).padStart(2, '0');
+                const keyDate = `${y}${m}${d}`;
+                seqByDate[keyDate] = (seqByDate[keyDate] || 0) + 1;
+                const label = `BB-${keyDate}-${String(seqByDate[keyDate]).padStart(3, '0')}`;
+                const row = {
+                  id: label,
+                  date: dt.toLocaleDateString('id-ID'),
+                  account_number: e.akun?.kode ?? '-',
+                  name: e.nama_buku_besar ?? '-',
+                  customer_name: e.suppliers?.nama ?? '-',
+                  debit: `Rp ${Number(e.debet || 0).toLocaleString('id-ID')}`,
+                  credit: `Rp ${Number(e.kredit || 0).toLocaleString('id-ID')}`,
+                  saldo: `Rp ${Number(e.saldo || 0).toLocaleString('id-ID')}`,
+                  action: e.suppliers?.id ? (
+                    <Link href={`/owner/supplier/${e.suppliers.id}/kartu-hutang`}>
+                      <Button variant="secondary">Detail</Button>
+                    </Link>
+                  ) : '-',
+                };
+                const accKey = e.akun?.kode ?? 'UNKNOWN';
+                if (!groups[accKey]) groups[accKey] = { name: e.akun?.nama ?? '-', rows: [] };
+                groups[accKey].rows.push(row);
+              });
               return (
                 <>
                   <h2 className="text-xl font-semibold mb-4 text-foreground">Buku Besar</h2>
-                  <DataTable columns={bukuBesarColumns} data={rows} footer={footer} />
+                  {Object.entries(groups).map(([kode, grp]) => {
+                    const lastSaldo = grp.rows.length ? grp.rows[grp.rows.length - 1].saldo : 'Rp 0';
+                    const footer = { id: 'Total', saldo: lastSaldo };
+                    return (
+                      <div key={kode} className="mb-8">
+                        <h3 className="text-lg font-semibold mb-2 text-center">{grp.name} - {kode}</h3>
+                        <DataTable columns={bukuBesarColumns} data={grp.rows} footer={footer} footerMergeUntil="customer_name" footerAlign="center" />
+                      </div>
+                    );
+                  })}
                 </>
               );
             })()

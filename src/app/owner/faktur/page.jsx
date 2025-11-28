@@ -56,7 +56,7 @@ export default function InvoicePage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {receipts.map((r) => (
               <Card key={r.id} className="p-4 border rounded-xl shadow">
-                <p>No Penerimaan: {r.id}</p>
+                <p>No Penerimaan: {r.invoice_no || r.id}</p>
                 <p>Tanggal: {new Date(r.tanggal_penerimaan).toLocaleDateString('id-ID')}</p>
                 <Button className="mt-2" onClick={() => previewInvoice(r.id)}>
                   Lihat Detail
@@ -72,7 +72,7 @@ export default function InvoicePage() {
           <CardHeader>
             <div className="flex items-center justify-between">
               <div className="text-xl font-semibold text-blue-700">Faktur</div>
-              <div className="text-sm text-gray-600">No: {invoice.details?.nomor_faktur}</div>
+              <div className="text-sm text-gray-600">No: {invoice.details?.nomor_faktur || invoice.nomor_faktur || '-'}</div>
             </div>
           </CardHeader>
           <CardContent className="p-4 space-y-6">
@@ -101,6 +101,14 @@ export default function InvoicePage() {
                 <div className="text-sm text-gray-500">Di-approve oleh</div>
                 <div className="font-medium">{invoice.details?.approved_by}</div>
               </div>
+              <div className="space-y-2">
+                <div className="text-sm text-gray-500">Tanggal Jatuh Tempo</div>
+                <div className="font-medium">{invoice.details?.tanggal_jatuh_tempo ? new Date(invoice.details?.tanggal_jatuh_tempo).toLocaleDateString('id-ID') : '-'}</div>
+              </div>
+              <div className="space-y-2">
+                <div className="text-sm text-gray-500">Jumlah Cicilan</div>
+                <div className="font-medium">{invoice.details?.jumlah_cicilan ?? '-'}</div>
+              </div>
             </div>
 
             <div className="overflow-x-auto">
@@ -125,7 +133,7 @@ export default function InvoicePage() {
             </div>
 
             <div className="flex justify-end">
-              <Button onClick={() => printInvoice(invoice.details?.no_penerimaan)}> Cetak Faktur </Button>
+              <Button onClick={() => printInvoice(invoice.details?.penerimaan_id)}> Cetak Faktur </Button>
             </div>
           </CardContent>
         </Card>

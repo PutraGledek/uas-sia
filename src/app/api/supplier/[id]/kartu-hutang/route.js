@@ -23,14 +23,18 @@ export async function GET(req, { params }) {
             ...faktur.map((f) => ({
                 tanggal: f.created_at,
                 jenis: 'Faktur',
-                debit: f.total_tagihan || 0,
+                debit: Number(f.total_tagihan || 0),
                 credit: 0,
+                ref: f.nomor_faktur,
+                status: f.status_faktur,
             })),
             ...pembayaran.map((b) => ({
                 tanggal: b.created_at,
                 jenis: 'Pembayaran Hutang',
                 debit: 0,
-                credit: b.nominal_pembayaran_hutang || 0,
+                credit: Number(b.nominal_pembayaran_hutang || 0),
+                ref: b.invoice_pembayaran_hutang,
+                status: 'PAID',
             })),
         ].sort((a, b) => new Date(a.tanggal) - new Date(b.tanggal));
 

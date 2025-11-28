@@ -10,12 +10,15 @@ export default function SupplierDetailPage() {
     const { id } = useParams();
     const router = useRouter();
     const [data, setData] = useState(null);
+    const [saldoHutang, setSaldoHutang] = useState(null);
     const [loading, setLoading] = useState(true);
 
     async function fetchData() {
         try {
             const res = await axios.get(`/api/supplier/${id}`);
             setData(res.data);
+            const kh = await axios.get(`/api/supplier/${id}/kartu-hutang`);
+            setSaldoHutang(Number(kh.data?.saldo_akhir || 0));
         } catch (err) {
             console.error(err);
             setData(null);
@@ -47,7 +50,12 @@ export default function SupplierDetailPage() {
             <div className="bg-white shadow rounded p-5 mb-6 space-y-2">
                 <p>📌 <b>Nama:</b> {data.nama}</p>
                 <p>📞 <b>Telepon:</b> {data.telp}</p>
-                <p>💰 <b>Saldo Hutang:</b> Rp {data.saldo_hutang.toLocaleString()}</p>
+                <div className="flex items-center gap-2">
+                  <span>💰 <b>Saldo Hutang:</b></span>
+                  <Link href={`/owner/supplier/${id}/kartu-hutang`}>
+                    <Button variant="secondary">Rp {Number(saldoHutang || 0).toLocaleString()}</Button>
+                  </Link>
+                </div>
             </div>
 
             <div className="flex gap-3">

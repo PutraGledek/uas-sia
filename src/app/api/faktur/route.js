@@ -13,7 +13,8 @@ export async function GET(req) {
     include: {
       supplier: true,
       pesanan_pembelian: { include: { permintaan_pembelian: true } },
-      penerimaan_barang: true
+      penerimaan_barang: true,
+      jurnal: true,
     }
   });
 

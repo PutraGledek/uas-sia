@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import prisma from '@/lib/prisma';
+import { COA, postJournalEntry } from '@/lib/accounts';
 
 /**
  * GET /api/penerimaan/:id
@@ -125,6 +126,36 @@ export async function POST(req, { params }) {
         created_by: 'system',
       },
     });
+
+    if (status === 'ACCEPT') {
+      const penerimaan = await prisma.penerimaanBarang.findUnique({
+        where: { id },
+        include: { pesanan_pembelian: { include: { supplier: true, permintaan_pembelian: true } } },
+      });
+      if (penerimaan?.pesanan_pembelian) {
+        const po = penerimaan.pesanan_pembelian;
+        const supplierId = po.id_supplier || po.supplier?.id || null;
+        const total = po.permintaan_pembelian?.total ?? po.total ?? 0;
+        await postJournalEntry(prisma, {
+          kodeAkun: COA.PERSEDIAAN,
+          namaJurnal: `Penerimaan barang ${penerimaan.nama_produk}`,
+          debet: total,
+          kredit: 0,
+          id_pesanan_pembelian: po.id,
+          id_supplier: supplierId,
+        });
+        if (penerimaan.status_pembayaran === 'KREDIT') {
+          await postJournalEntry(prisma, {
+            kodeAkun: COA.UTANG_USAHA,
+            namaJurnal: `Hutang usaha atas penerimaan ${penerimaan.nama_produk}`,
+            debet: 0,
+            kredit: total,
+            id_pesanan_pembelian: po.id,
+            id_supplier: supplierId,
+          });
+        }
+      }
+    }
 
     return NextResponse.json({ ok: true });
   } catch (error) {

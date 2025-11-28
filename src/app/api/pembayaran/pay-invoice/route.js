@@ -1,9 +1,10 @@
 import { NextResponse } from 'next/server';
 import prisma from '@/lib/prisma';
+import { COA, postJournalEntry } from '@/lib/accounts';
 
 export async function POST(req) {
   try {
-    const { id_faktur } = await req.json();
+    const { id_faktur, account_code } = await req.json();
     if (!id_faktur) {
       return NextResponse.json({ error: 'id_faktur required' }, { status: 400 });
     }
@@ -46,43 +47,25 @@ export async function POST(req) {
     });
 
     // Tambah Jurnal & Buku Besar untuk pembayaran
-    const id_akun = faktur.pesanan_pembelian?.id_akun || null;
-    if (id_akun) {
-      const akun = await prisma.akun.findUnique({ where: { id: id_akun } });
-      const debet = 0;
-      const kredit = Number(faktur.total_tagihan || 0);
-      const saldoBaru = (akun?.total || 0) + debet - kredit;
+    await postJournalEntry(prisma, {
+      kodeAkun: COA.UTANG_USAHA,
+      namaJurnal: `Pelunasan hutang faktur ${faktur.nomor_faktur}`,
+      debet: Number(faktur.total_tagihan || 0),
+      kredit: 0,
+      id_pesanan_pembelian: faktur.id_pesanan_pembelian || null,
+      id_supplier: faktur.id_supplier || null,
+      id_faktur: faktur.id,
+    });
 
-      await prisma.jurnal.create({
-        data: {
-          id_akun,
-          id_pesanan_pembelian: faktur.id_pesanan_pembelian || null,
-          id_supplier: faktur.id_supplier || null,
-          id_faktur: faktur.id,
-          nama_jurnal_umum: `Pembayaran Faktur ${faktur.nomor_faktur}`,
-          debet: debet,
-          kredit: kredit,
-        },
-      });
-
-      await prisma.akun.update({
-        where: { id: id_akun },
-        data: { total: saldoBaru },
-      });
-
-      await prisma.bukuBesar.create({
-        data: {
-          id_akun,
-          id_pesanan_pembelian: faktur.id_pesanan_pembelian || null,
-          id_supplier: faktur.id_supplier || null,
-          id_faktur: faktur.id,
-          nama_buku_besar: `Pembayaran Faktur ${faktur.nomor_faktur}`,
-          debet: debet,
-          kredit: kredit,
-          saldo: saldoBaru,
-        },
-      });
-    }
+    await postJournalEntry(prisma, {
+      kodeAkun: account_code === '1101' ? COA.KAS_BESAR : COA.BANK,
+      namaJurnal: `Pembayaran faktur ${faktur.nomor_faktur}`,
+      debet: 0,
+      kredit: Number(faktur.total_tagihan || 0),
+      id_pesanan_pembelian: faktur.id_pesanan_pembelian || null,
+      id_supplier: faktur.id_supplier || null,
+      id_faktur: faktur.id,
+    });
 
     return NextResponse.json({ ok: true });
   } catch (error) {

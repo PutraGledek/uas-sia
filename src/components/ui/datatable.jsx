@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-export default function DataTable({ columns, data, footer }) {
+export default function DataTable({ columns, data, footer, footerMergeUntil, footerAlign }) {
     const [query, setQuery] = useState("");
 
     const filtered = data.filter((row) => {
@@ -49,11 +49,46 @@ export default function DataTable({ columns, data, footer }) {
                 {footer && (
                     <tfoot>
                         <tr className="bg-blue-50">
-                            {columns.map((col) => (
-                                <td key={col.key} className="border p-2 font-semibold">
-                                    {footer[col.key] ?? ''}
-                                </td>
-                            ))}
+                            {(() => {
+                                const footerCellClass = `border p-2 font-semibold${footerAlign === 'center' ? ' text-center' : ''}`;
+                                if (!footerMergeUntil) {
+                                    return columns.map((col) => (
+                                        <td key={col.key} className={footerCellClass}>
+                                            {footer[col.key] ?? ''}
+                                        </td>
+                                    ));
+                                }
+
+                                const startIndex = columns.findIndex((col) => footer[col.key] !== undefined && footer[col.key] !== '');
+                                const endIndex = columns.findIndex((col) => col.key === footerMergeUntil);
+
+                                if (startIndex === -1 || endIndex === -1 || endIndex < startIndex) {
+                                    return columns.map((col) => (
+                                        <td key={col.key} className={footerCellClass}>
+                                            {footer[col.key] ?? ''}
+                                        </td>
+                                    ));
+                                }
+
+                                const cells = [];
+                                const mergedContent = footer[columns[startIndex].key] ?? '';
+                                cells.push(
+                                    <td key={`merged-${columns[startIndex].key}`} colSpan={endIndex - startIndex + 1} className={footerCellClass}>
+                                        {mergedContent}
+                                    </td>
+                                );
+
+                                for (let i = endIndex + 1; i < columns.length; i++) {
+                                    const col = columns[i];
+                                    cells.push(
+                                        <td key={col.key} className={footerCellClass}>
+                                            {footer[col.key] ?? ''}
+                                        </td>
+                                    );
+                                }
+
+                                return cells;
+                            })()}
                         </tr>
                     </tfoot>
                 )}

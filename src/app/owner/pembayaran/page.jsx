@@ -13,6 +13,8 @@ export default function PembayaranPage() {
   const [otherOpen, setOtherOpen] = useState(false);
   const [otherName, setOtherName] = useState('');
   const [otherNominal, setOtherNominal] = useState('');
+  const [otherCode, setOtherCode] = useState('');
+  const [expenseOptions, setExpenseOptions] = useState([]);
 
   async function loadOpenInvoices() {
     const res = await axios.get('/api/faktur?status=open');
@@ -27,20 +29,29 @@ export default function PembayaranPage() {
   useEffect(() => {
     let cancelled = false;
     (async () => {
-      const [invRes, hisRes] = await Promise.all([
+      const [invRes, hisRes, akunRes] = await Promise.all([
         axios.get('/api/faktur?status=open'),
         axios.get('/api/pembayaran'),
+        axios.get('/api/akun'),
       ]);
       if (!cancelled) {
         setOpenInvoices(invRes.data || []);
         setHistory(hisRes.data || []);
+        const opts = (akunRes.data || [])
+          .filter((a) => String(a.kode || '').startsWith('52'))
+          .map((a) => ({ label: a.nama, code: a.kode }));
+        setExpenseOptions(opts);
       }
     })();
     return () => { cancelled = true; };
   }, []);
 
-  async function payInvoice(id_faktur) {
-    await axios.post('/api/pembayaran/pay-invoice', { id_faktur });
+  const [payDialog, setPayDialog] = useState({ open: false, fakturId: null, method: 'BANK' });
+
+  async function payInvoiceConfirmed() {
+    const account_code = payDialog.method === 'BANK' ? '1110' : '1101';
+    await axios.post('/api/pembayaran/pay-invoice', { id_faktur: payDialog.fakturId, account_code });
+    setPayDialog({ open: false, fakturId: null, method: 'BANK' });
     await loadOpenInvoices();
     await loadHistory();
   }
@@ -51,10 +62,13 @@ export default function PembayaranPage() {
       invoice_pembayaran_hutang: invoiceCode,
       nama_pembayaran_hutang: otherName || 'Pengeluaran Lainnya',
       nominal_pembayaran_hutang: Number(otherNominal || 0),
+      account_code: otherCode || null,
     });
     setOtherOpen(false);
     setOtherName('');
     setOtherNominal('');
+    setOtherCode('');
+    await loadOpenInvoices();
     await loadHistory();
   }
 
@@ -68,19 +82,22 @@ export default function PembayaranPage() {
     { key: 'aksi', label: 'Aksi' },
   ];
 
-  const invoiceRows = openInvoices.map((f) => ({
-    nomor_faktur: f.nomor_faktur,
-    supplier: f.supplier?.nama || '-',
-    produk: f.pesanan_pembelian?.permintaan_pembelian?.nama_produk || '-',
-    qty: f.pesanan_pembelian?.permintaan_pembelian?.qty ?? '-',
-    total: `Rp ${Number(f.total_tagihan).toLocaleString('id-ID')}`,
-    tanggal: moment(f.created_at).format('DD/MM/YYYY'),
-    aksi: (
-      <div className="flex justify-center">
-        <Button variant="primary" onClick={() => payInvoice(f.id)}>Payment</Button>
-      </div>
-    ),
-  }));
+  const invoiceRows = openInvoices.map((f) => {
+    const debitJournal = Array.isArray(f.jurnal) ? f.jurnal.find((j) => Number(j.debet) > 0) : null;
+    return {
+      nomor_faktur: f.nomor_faktur,
+      supplier: f.supplier?.nama || '-',
+      produk: f.pesanan_pembelian?.permintaan_pembelian?.nama_produk || debitJournal?.nama_jurnal_umum || '-',
+      qty: f.pesanan_pembelian?.permintaan_pembelian?.qty ?? '-',
+      total: `Rp ${Number(f.total_tagihan).toLocaleString('id-ID')}`,
+      tanggal: moment(f.created_at).format('DD/MM/YYYY'),
+      aksi: (
+        <div className="flex justify-center gap-2">
+          <Button variant="primary" onClick={() => setPayDialog({ open: true, fakturId: f.id, method: 'BANK' })}>Payment</Button>
+        </div>
+      ),
+    };
+  });
 
   const historyColumns = [
     { key: 'invoice', label: 'No Pembayaran' },
@@ -117,12 +134,42 @@ export default function PembayaranPage() {
           <DialogTitle>Pengeluaran Lainnya</DialogTitle>
           <DialogDescription>Catat pengeluaran di luar faktur.</DialogDescription>
           <div className="space-y-3">
-            <input className="w-full p-2 rounded border" placeholder="Nama pengeluaran" value={otherName} onChange={(e) => setOtherName(e.target.value)} />
+            <select
+              className="w-full p-2 rounded border"
+              value={otherName}
+              onChange={(e) => {
+                const val = e.target.value;
+                setOtherName(val);
+                const found = expenseOptions.find((o) => o.label === val);
+                setOtherCode(found?.code || '');
+              }}
+            >
+              <option value="">Pilih jenis pengeluaran</option>
+              {expenseOptions.map((o) => (
+                <option key={o.code} value={o.label}>{o.label}</option>
+              ))}
+            </select>
+            <input className="w-full p-2 rounded border" placeholder="Kode Akun" value={otherCode} readOnly />
             <input className="w-full p-2 rounded border" placeholder="Nominal" type="number" value={otherNominal} onChange={(e) => setOtherNominal(e.target.value)} />
           </div>
           <div className="flex justify-end gap-2 mt-4">
             <Button variant="secondary" onClick={() => setOtherOpen(false)}>Batal</Button>
             <Button variant="primary" onClick={createOtherExpense}>Simpan</Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={payDialog.open} onOpenChange={(o) => setPayDialog((s) => ({ ...s, open: o }))}>
+        <DialogContent>
+          <DialogTitle>Pilih Metode Pembayaran</DialogTitle>
+          <DialogDescription>Pilih akun kas/bank untuk mencatat pembayaran.</DialogDescription>
+          <div className="flex gap-3">
+            <Button variant={payDialog.method === 'BANK' ? 'primary' : 'secondary'} onClick={() => setPayDialog((s) => ({ ...s, method: 'BANK' }))}>Bank (1110)</Button>
+            <Button variant={payDialog.method === 'KAS' ? 'primary' : 'secondary'} onClick={() => setPayDialog((s) => ({ ...s, method: 'KAS' }))}>Kas Besar (1101)</Button>
+          </div>
+          <div className="flex justify-end gap-2 mt-4">
+            <Button variant="secondary" onClick={() => setPayDialog({ open: false, fakturId: null, method: 'BANK' })}>Batal</Button>
+            <Button variant="primary" onClick={payInvoiceConfirmed}>Bayar</Button>
           </div>
         </DialogContent>
       </Dialog>
