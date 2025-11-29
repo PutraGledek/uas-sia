@@ -2,9 +2,12 @@ import prisma from "@/lib/prisma";
 import { NextResponse } from "next/server";
 
 export async function POST(req) {
-  const { id_permintaan, id_supplier, userId } = await req.json();
+  const { id_permintaan, id_supplier, userId, tipe_pembayaran } = await req.json();
 
   try {
+    const permintaan = await prisma.permintaanPembelian.findUnique({
+      where: { id: id_permintaan },
+    });
     // 1️⃣ Buat Pesanan Pembelian (PO) hasil approve
     const po = await prisma.pesananPembelian.create({
       data: {
@@ -13,7 +16,7 @@ export async function POST(req) {
         invoice: `INV-${Date.now()}`,
         nama_pesanan: "Pesanan Pembelian",
         total: 0, // nanti hitung sesuai kebutuhan
-        tipe_pembayaran: "KREDIT",
+        tipe_pembayaran: tipe_pembayaran === "TUNAI" ? "TUNAI" : "KREDIT",
         nominal_pembayaran: 0,
         tanggal_jatuh_tempo: new Date(),
       },
@@ -26,9 +29,9 @@ export async function POST(req) {
           // id_pesanan_pembelian: po.id,
           tanggal_penerimaan: new Date(),
           invoice_no: po.invoice,
-          nama_produk: po.nama_pesanan,
-          kuantitas: 0,
-          status_pembayaran: "KREDIT",
+          nama_produk: permintaan?.nama_produk || po.nama_pesanan,
+          kuantitas: permintaan?.qty ?? 0,
+          status_pembayaran: tipe_pembayaran === "TUNAI" ? "TUNAI" : "KREDIT",
           pesanan_pembelian: {
             connect: { id: po.id }
           }

@@ -10,21 +10,23 @@ export default function RegisterPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
   const router = useRouter();
 
   async function onSubmit(e) {
     e.preventDefault();
     setError("");
+    setLoading(true);
 
     try {
       const res = await axios.post("/api/auth/register", { name, email, password });
-
-      if (res.status === 200) {
+      if (res.status === 201 && res.data?.ok) {
         router.push("/login");
       }
     } catch (err) {
       setError(err.response?.data?.error || "Gagal register");
     }
+    setLoading(false);
   }
 
   return (
@@ -48,7 +50,7 @@ export default function RegisterPage() {
             <Input type="password" value={password} onChange={(e) => setPassword(e.target.value)} />
           </div>
 
-          <Button type="submit" className="w-full">Register</Button>
+          <Button type="submit" className="w-full" disabled={loading}>{loading ? "Memproses..." : "Register"}</Button>
         </form>
       </div>
     </div>

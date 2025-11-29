@@ -16,13 +16,13 @@ export async function GET() {
 
 export async function POST(req) {
   try {
-    const { nama, telp, saldo_hutang } = await req.json();
+    const { nama, telp } = await req.json();
    
-    if (!nama || telp === undefined || saldo_hutang === undefined) {
-      return NextResponse.json({ error: 'nama, telp, saldo_hutang required' }, { status: 400 });
+    if (!nama || telp === undefined) {
+      return NextResponse.json({ error: 'nama, telp required' }, { status: 400 });
     }
    
-    const data = await prisma.supplier.create({ data: { nama, telp, saldo_hutang } });
+    const data = await prisma.supplier.create({ data: { nama, telp, saldo_hutang: 0 } });
   
     return NextResponse.json(data);
   } catch (error) {

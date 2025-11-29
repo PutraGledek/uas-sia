@@ -23,9 +23,9 @@ export async function GET(req) {
 }
 
 // UPDATE pembayaran
-export async function PUT(req) {
+export async function PUT(req, { params }) {
   try {
-    const { id } = req.params;
+    const { id } = params;
 
     const { 
       id_pesanan_pembelian,

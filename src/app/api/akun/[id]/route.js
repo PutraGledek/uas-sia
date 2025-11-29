@@ -6,9 +6,9 @@ import prisma from '@/lib/prisma';
  * @param {string} id - The id of the role
  * @returns {Promise<NextResponse>}
  */
-export async function GET(req) {
+export async function GET(req, { params }) {
     try {
-        const { id } = req.params;
+        const { id } = params;
 
         if (!id) {
             return NextResponse.json({ error: 'ID is required' }, { status: 400 });
@@ -16,7 +16,7 @@ export async function GET(req) {
         
         const data = await prisma.role.findUnique({
             where: {
-                id: Number(id),
+                id,
             },
         });
     
@@ -35,9 +35,9 @@ export async function GET(req) {
  * @param {string} id - The id of the role
  * @returns {Promise<NextResponse>}
  */
-export async function PUT(req) {
+export async function PUT(req, { params }) {
     try {
-        const { id } = req.params;
+        const { id } = params;
 
         if (!id) {
             return NextResponse.json({ error: 'ID is required' }, { status: 400 });
@@ -51,7 +51,7 @@ export async function PUT(req) {
         
         const checkRole = await prisma.role.findUnique({
             where: {
-                id: Number(id),
+                id,
             },
         });
         
@@ -71,7 +71,7 @@ export async function PUT(req) {
         
         const data = await prisma.role.update({
             where: {
-                id: Number(id),
+                id,
             },
             data: {
                 name: name,
@@ -89,9 +89,9 @@ export async function PUT(req) {
  * @param {string} id - The id of the role
  * @returns {Promise<NextResponse>}
  */
-export async function DELETE(req) {
+export async function DELETE(req, { params }) {
     try {
-        const { id } = req.params;
+        const { id } = params;
 
         if (!id) {
             return NextResponse.json({ error: 'ID is required' }, { status: 400 });

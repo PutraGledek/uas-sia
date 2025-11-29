@@ -6,10 +6,17 @@ export async function GET() {
     orderBy: { created_at: "desc" },
     include: {
       supplier: true,
-      pesanan_pembelian: true,
+      pesanan_pembelian: { include: { permintaan_pembelian: true } },
       penerimaan_barang: true
     }
   });
 
-  return NextResponse.json(faktur);
+  const enriched = faktur.map((f) => {
+    const harga = Number(f?.pesanan_pembelian?.permintaan_pembelian?.harga ?? 0);
+    const qty = Number(f?.penerimaan_barang?.kuantitas ?? f?.pesanan_pembelian?.permintaan_pembelian?.qty ?? 0);
+    const total = Number((f?.total_tagihan ?? harga * qty) || 0);
+    return { ...f, total_tagihan: total };
+  });
+
+  return NextResponse.json(enriched);
 }

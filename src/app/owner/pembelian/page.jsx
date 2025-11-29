@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import Button from "@/components/ui/button";
+import { Dialog, DialogTrigger, DialogContent, DialogTitle, DialogDescription, DialogClose } from "@/components/ui/dialog";
 import moment from "moment";
 import DataTable from "@/components/ui/datatable";
 
@@ -10,6 +11,9 @@ export default function PembelianPage() {
   const [data, setData] = useState([]);
   const [history, setHistory] = useState([]); // ⭐ untuk riwayat
   const [loading, setLoading] = useState(true);
+  const [openApprove, setOpenApprove] = useState(false);
+  const [approveItem, setApproveItem] = useState(null);
+  const [paymentType, setPaymentType] = useState("KREDIT");
 
   async function fetchData() {
     setLoading(true);
@@ -31,12 +35,17 @@ export default function PembelianPage() {
     fetchHistory(); // ⭐ ambil riwayat saat load
   }, []);
 
-  async function handleApprove(id, id_supplier) {
+  async function confirmApprove() {
+    if (!approveItem) return;
     await axios.post("/api/pembelian/approve", {
-      id_permintaan: id,
-      id_supplier,
+      id_permintaan: approveItem.id,
+      id_supplier: approveItem.id_supplier,
       userId: "owner",
+      tipe_pembayaran: paymentType,
     });
+    setOpenApprove(false);
+    setApproveItem(null);
+    setPaymentType("KREDIT");
     fetchData();
     fetchHistory();
   }
@@ -70,7 +79,15 @@ export default function PembelianPage() {
     created_at: moment(r.created_at).format("DD/MM/YYYY"),
     aksi: (
       <div className="flex gap-2 justify-center">
-        <Button variant="primary" onClick={() => handleApprove(r.id, r.id_supplier)}>Approve</Button>
+        <Button
+          variant="primary"
+          onClick={() => {
+            setApproveItem({ id: r.id, id_supplier: r.id_supplier });
+            setOpenApprove(true);
+          }}
+        >
+          Approve
+        </Button>
         <Button variant="destructive" onClick={() => handleReject(r.id)}>Reject</Button>
       </div>
     ),
@@ -106,6 +123,33 @@ export default function PembelianPage() {
         Riwayat Approval
       </h2>
       <DataTable columns={historyColumns} data={historyRows} center />
+
+      <Dialog open={openApprove} onOpenChange={setOpenApprove}>
+        <DialogContent>
+          <DialogTitle>Pilih tipe pembayaran</DialogTitle>
+          <DialogDescription>Silakan pilih pembayaran Tunai atau Kredit untuk pesanan ini</DialogDescription>
+          <div className="flex gap-3">
+            <Button
+              variant={paymentType === "TUNAI" ? "primary" : "secondary"}
+              onClick={() => setPaymentType("TUNAI")}
+            >
+              Tunai
+            </Button>
+            <Button
+              variant={paymentType === "KREDIT" ? "primary" : "secondary"}
+              onClick={() => setPaymentType("KREDIT")}
+            >
+              Kredit
+            </Button>
+          </div>
+          <div className="mt-4 flex justify-end gap-2">
+            <DialogClose asChild>
+              <Button variant="secondary">Batal</Button>
+            </DialogClose>
+            <Button variant="primary" onClick={confirmApprove}>Konfirmasi</Button>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

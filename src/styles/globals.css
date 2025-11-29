@@ -1,20 +1,3 @@
 @import "tailwindcss";
-@import "./value/light.css";
-@import "./value/dark.css";
 
-/* Theme variables are defined in separate files imported above */
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-/* Dark theme variables come from ./value/dark.css and apply when .dark is present on html */
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+/* Tailwind only; theme biru-putih ditangani via class pada komponen */
