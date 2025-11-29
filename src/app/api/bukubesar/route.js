@@ -15,7 +15,7 @@ export async function GET(req) {
         const data = await prisma.bukuBesar.findMany({
             where,
             orderBy: { created_at: 'asc' },
-            include: { akun: true, suppliers: true }
+            include: { akun: true }
         });
 
         return NextResponse.json(data);

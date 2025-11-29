@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import Button from "@/components/ui/button";
-import { Dialog, DialogTrigger, DialogContent, DialogTitle, DialogDescription, DialogClose } from "@/components/ui/dialog";
 import moment from "moment";
 import DataTable from "@/components/ui/datatable";
 
@@ -11,8 +10,6 @@ export default function PembelianPage() {
   const [data, setData] = useState([]);
   const [history, setHistory] = useState([]); // ⭐ untuk riwayat
   const [loading, setLoading] = useState(true);
-  const [selected, setSelected] = useState(null);
-  const [open, setOpen] = useState(false);
 
   async function fetchData() {
     setLoading(true);
@@ -34,14 +31,11 @@ export default function PembelianPage() {
     fetchHistory(); // ⭐ ambil riwayat saat load
   }, []);
 
-  async function handleApprove(id, id_supplier, tipe) {
-    const normalized = (tipe || "KREDIT").toUpperCase();
+  async function handleApprove(id, id_supplier) {
     await axios.post("/api/pembelian/approve", {
       id_permintaan: id,
       id_supplier,
-      tipe_pembayaran: normalized,
-      approved_role: "Owner",
-      userId: "Owner - User",
+      userId: "owner",
     });
     fetchData();
     fetchHistory();
@@ -55,8 +49,8 @@ export default function PembelianPage() {
       userId: "owner",
       alasan,
     });
-    await fetchData();
-    await fetchHistory();
+    setData((prev) => prev.filter((item) => item.id !== id));
+    fetchHistory();
   }
 
   const columns = [
@@ -76,12 +70,7 @@ export default function PembelianPage() {
     created_at: moment(r.created_at).format("DD/MM/YYYY"),
     aksi: (
       <div className="flex gap-2 justify-center">
-        <Button
-          variant="primary"
-          onClick={() => { setSelected({ id: r.id, id_supplier: r.id_supplier }); setOpen(true); }}
-        >
-          Approve
-        </Button>
+        <Button variant="primary" onClick={() => handleApprove(r.id, r.id_supplier)}>Approve</Button>
         <Button variant="destructive" onClick={() => handleReject(r.id)}>Reject</Button>
       </div>
     ),
@@ -90,18 +79,12 @@ export default function PembelianPage() {
   // ⭐ kolom tabel riwayat
   const historyRows = history.map((h) => ({
     status: h.action === "APPROVED" ? "✔ Disetujui" : "✖ Ditolak",
-    supplier: h.supplier || "-",
-    nama_produk: h.nama_produk || "-",
-    total: h.total != null ? `Rp ${Number(h.total).toLocaleString()}` : "-",
     keterangan: h.description || "-",
     tanggal: moment(h.created_at).format("DD/MM/YYYY HH:mm"),
   }));
 
   const historyColumns = [
     { key: "status", label: "Status", className: "text-center" },
-    { key: "supplier", label: "Supplier", className: "text-center" },
-    { key: "nama_produk", label: "Nama Produk", className: "text-center" },
-    { key: "total", label: "Total", className: "text-center" },
     { key: "keterangan", label: "Keterangan", className: "text-center" },
     { key: "tanggal", label: "Tanggal", className: "text-center" },
   ];
@@ -123,41 +106,6 @@ export default function PembelianPage() {
         Riwayat Approval
       </h2>
       <DataTable columns={historyColumns} data={historyRows} center />
-
-      <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent>
-          <DialogTitle>Pilih Tipe Pembayaran</DialogTitle>
-          <DialogDescription>Silakan pilih salah satu metode pembayaran untuk pesanan ini.</DialogDescription>
-          <div className="flex gap-3 justify-end">
-            <Button
-              variant="secondary"
-              onClick={() => setOpen(false)}
-            >
-              Batal
-            </Button>
-            <Button
-              variant="primary"
-              onClick={async () => {
-                if (!selected) return;
-                await handleApprove(selected.id, selected.id_supplier, 'TUNAI');
-                setOpen(false);
-              }}
-            >
-              Tunai
-            </Button>
-            <Button
-              variant="primary"
-              onClick={async () => {
-                if (!selected) return;
-                await handleApprove(selected.id, selected.id_supplier, 'KREDIT');
-                setOpen(false);
-              }}
-            >
-              Kredit
-            </Button>
-          </div>
-        </DialogContent>
-      </Dialog>
     </div>
   );
 }

@@ -2,15 +2,13 @@ import { NextResponse } from 'next/server';
 import prisma from '@/lib/prisma';
 
 // GET pembayaran by id
-export async function GET(req, { params }) {
+export async function GET(req) {
   try {
-    const { id } = params;
+    const { id } = req.params;
     const data = await prisma.pembayaran.findUnique({
       where: { id },
       include: {
         pesanan_pembelian: true,
-        faktur: true,
-        supplier: true,
       },
     });
 
@@ -25,9 +23,9 @@ export async function GET(req, { params }) {
 }
 
 // UPDATE pembayaran
-export async function PUT(req, { params }) {
+export async function PUT(req) {
   try {
-    const { id } = params;
+    const { id } = req.params;
 
     const { 
       id_pesanan_pembelian,
@@ -68,9 +66,9 @@ export async function PUT(req, { params }) {
 
 
 // DELETE pembayaran
-export async function DELETE(req, { params }) {
+export async function DELETE(req) {
   try {
-    const { id } = params;
+    const { id } = req.params;
 
     const existing = await prisma.pembayaran.findUnique({ where: { id } });
     if (!existing) {

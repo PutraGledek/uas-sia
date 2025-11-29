@@ -1,5 +1,5 @@
 import { jwtDecode } from 'jwt-decode';
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 
 export async function middleware(request) {
     const token = request.cookies.get('token')?.value;
@@ -10,12 +10,12 @@ export async function middleware(request) {
         return NextResponse.next();
     }
 
-    const authPaths = ['/login', '/register'];
+    const authPaths = ['/auth/login', '/auth/register'];
     if (authPaths.some(p => path.startsWith(p))) {
         if (token) {
             try {
                 jwtDecode(token);
-                return NextResponse.redirect(new URL('/owner/dashboard', request.url));
+                return NextResponse.redirect(new URL('/dashboard', request.url));
             } catch {
                 return NextResponse.next();
             }
@@ -24,27 +24,27 @@ export async function middleware(request) {
     }
 
     if (!token) {
-        return NextResponse.redirect(new URL('/login', request.url));
+        return NextResponse.redirect(new URL('/auth/login', request.url));
     }
 
     let decoded;
     try {
         decoded = jwtDecode(token);
     } catch {
-        return NextResponse.redirect(new URL('/login', request.url));
+        return NextResponse.redirect(new URL('/auth/login', request.url));
     }
 
-    const role = decoded.role;
+    const role = decoded.role; // expects 'OWNER' | 'MANAGER' | 'OPERATIONAL'
 
     const accessMap = [
-        { prefix: '/owner/dashboard', allowed: ['Owner'] },
-        { prefix: '/owner/permintaan-pembelian', allowed: ['Owner'] },
-        { prefix: '/owner/pembelian', allowed: ['Owner'] },
-        { prefix: '/owner/penerimaan-barang', allowed: ['Owner'] },
-        { prefix: '/owner/faktur', allowed: ['Owner'] },
-        { prefix: '/owner/pembayaran', allowed: ['Owner'] },
-        { prefix: '/owner/laporan', allowed: ['Owner'] },
-        { prefix: '/owner/supplier', allowed: ['Owner'] },
+        { prefix: '/dashboard', allowed: ['OWNER', 'OPERATIONAL'] },
+        { prefix: '/permintaan-pembelian', allowed: ['OWNER', 'OPERATIONAL'] },
+        { prefix: '/pembelian', allowed: ['OWNER', 'OPERATIONAL'] },
+        { prefix: '/penerimaan-barang', allowed: ['OWNER', 'OPERATIONAL'] },
+        { prefix: '/faktur', allowed: ['OWNER', 'OPERATIONAL'] },
+        { prefix: '/hutang-usaha', allowed: ['OWNER', 'OPERATIONAL'] },
+        { prefix: '/pembayaran', allowed: ['OWNER', 'OPERATIONAL'] },
+        { prefix: '/laporan', allowed: ['OWNER'] },
     ];
 
     for (const entry of accessMap) {
@@ -58,8 +58,15 @@ export async function middleware(request) {
 
 export const config = {
     matcher: [
-        '/owner/:path*',
-        '/login',
-        '/register',
+        '/dashboard/:path*',
+        '/permintaan-pembelian/:path*',
+        '/pembelian/:path*',
+        '/penerimaan-barang/:path*',
+        '/faktur/:path*',
+        '/hutang-usaha/:path*',
+        '/pembayaran/:path*',
+        '/laporan/:path*',
+        '/auth/login',
+        '/auth/register',
     ],
 };

@@ -10,7 +10,7 @@ export async function GET() {
             orderBy: { created_at: 'desc' },
             include: {
                 akun: true,
-                suppliers: true,
+                supplier: true,
                 pesanan_pembelian: true,
             }
         });

@@ -6,16 +6,18 @@ import prisma from '@/lib/prisma';
  * @param {string} id - The id of the user
  * @returns {Promise<NextResponse>}
  */
-export async function GET(req, { params }) {
+export async function GET(req) {
     try {
-        const { id } = params;
+        const { id } = req.params;
 
         if (!id) {
             return NextResponse.json({ error: 'ID is required' }, { status: 400 });
         }
         
         const data = await prisma.user.findUnique({
-            where: { id },
+            where: {
+                id: Number(id),
+            },
         });
     
         if (!data) {
@@ -33,9 +35,9 @@ export async function GET(req, { params }) {
  * @param {string} id - The id of the user
  * @returns {Promise<NextResponse>}
  */
-export async function PUT(req, { params }) {
+export async function PUT(req) {
     try {
-        const { id } = params;
+        const { id } = req.params;
 
         if (!id) {
             return NextResponse.json({ error: 'ID is required' }, { status: 400 });
@@ -48,7 +50,9 @@ export async function PUT(req, { params }) {
         }
         
         const checkUser = await prisma.user.findUnique({
-            where: { id },
+            where: {
+                id: Number(id),
+            },
         });
         
         if (!checkUser) {
@@ -66,8 +70,15 @@ export async function PUT(req, { params }) {
         }
         
         const data = await prisma.user.update({
-            where: { id },
-            data: { name, email, password, id_role },
+            where: {
+                id: Number(id),
+            },
+            data: {
+                name: name,
+                email: email,
+                password: password,
+                id_role: id_role,
+            },
         });
 
         return NextResponse.json(data);
@@ -81,16 +92,18 @@ export async function PUT(req, { params }) {
  * @param {string} id - The id of the user
  * @returns {Promise<NextResponse>}
  */
-export async function DELETE(req, { params }) {
+export async function DELETE(req) {
     try {
-        const { id } = params;
+        const { id } = req.params;
 
         if (!id) {
             return NextResponse.json({ error: 'ID is required' }, { status: 400 });
         }
 
         const checkUser = await prisma.user.findUnique({
-            where: { id },
+            where: {
+                id: Number(id),
+            },
         });
         
         if (!checkUser) {
@@ -98,7 +111,9 @@ export async function DELETE(req, { params }) {
         }
 
         await prisma.user.delete({
-            where: { id },
+            where: {
+                id: Number(id),
+            },
         });
         
         return NextResponse.json({ message: 'User deleted successfully' });

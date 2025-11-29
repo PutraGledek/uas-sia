@@ -2,9 +2,9 @@ import { NextResponse } from 'next/server';
 import prisma from '@/lib/prisma';
 
 // GET by id
-export async function GET(req, { params }) {
+export async function GET(req) {
   try {
-    const { id } = params;      
+    const { id } = req.params;      
     if (!id) {
       return NextResponse.json({ error: 'ID is required' }, { status: 400 });
     }
@@ -32,9 +32,9 @@ export async function GET(req, { params }) {
 }
 
 // PUT (update)
-export async function PUT(req, { params }) {
+export async function PUT(req) {
   try {
-    const { id } = params;
+    const { id } = req.params;
     if (!id) {
       return NextResponse.json({ error: 'ID is required' }, { status: 400 });
     }
@@ -100,9 +100,9 @@ export async function PUT(req, { params }) {
 }
 
 // DELETE (hard delete karena schema tidak punya deleted_at)
-export async function DELETE(req, { params }) {
+export async function DELETE(req) {
   try {
-    const { id } = params;
+    const { id } = req.params;
     if (!id) {
       return NextResponse.json({ error: 'ID is required' }, { status: 400 });
     }
@@ -112,8 +112,8 @@ export async function DELETE(req, { params }) {
       return NextResponse.json({ error: 'PesananPembelian not found' }, { status: 404 });
     }
 
-    const hasChildren = (await prisma.penerimaanBarang.count({ where: { id_pesanan_pembelian: id } })) > 0
-      || (await prisma.pembayaran.count({ where: { id_pesanan_pembelian: id } })) > 0;
+    const hasChildren = (await prisma.penerimaanBarang.count({ where: { id_pesanan: id } })) > 0
+      || (await prisma.pembayaran.count({ where: { id_pesanan: id } })) > 0;
     if (hasChildren) return NextResponse.json({ error: 'Cannot delete: related records exist' }, { status: 400 });
 
     const data = await prisma.pesananPembelian.delete({ where: { id } });

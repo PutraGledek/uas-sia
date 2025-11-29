@@ -1,13 +1,12 @@
 import { NextResponse } from 'next/server';
 import prisma from '@/lib/prisma';
-import { COA, postJournalEntry } from '@/lib/accounts';
 
 /**
  * GET /api/penerimaan/:id
  */
-export async function GET(req, { params }) {
+export async function GET(req) {
   try {
-    const { id } = params;
+    const { id } = req.params;
 
     const data = await prisma.penerimaanBarang.findUnique({
       where: { id },
@@ -28,9 +27,9 @@ export async function GET(req, { params }) {
  * PUT /api/penerimaan/:id
  * Body: same shape as POST (top-level)
  */
-export async function PUT(req, { params }) {
+export async function PUT(req) {
   try {
-    const { id } = params;  
+    const { id } = req.params;  
     const {
       id_pesanan_pembelian,
       invoice_no,
@@ -76,9 +75,9 @@ export async function PUT(req, { params }) {
 /**
  * DELETE /api/penerimaan/:id
  */
-export async function DELETE(req, { params }) {
+export async function DELETE(req) {
   try {
-    const { id } = params;
+    const { id } = req.params;
 
     const exists = await prisma.penerimaanBarang.findUnique({ where: { id } });
     if (!exists) {
@@ -99,66 +98,3 @@ export async function DELETE(req, { params }) {
 }
 
 
-export async function POST(req, { params }) {
-  try {
-    const url = new URL(req.url);
-    const pathParts = url.pathname.split('/');
-    const idFromPath = pathParts[pathParts.length - 1];
-    const { id: idParam } = params || {};
-    const id = idParam || idFromPath;
-    const { status, alasan } = await req.json();
-
-    if (!id || !status) {
-      return NextResponse.json({ error: 'id and status required' }, { status: 400 });
-    }
-
-    const exists = await prisma.penerimaanBarang.findUnique({ where: { id } });
-    if (!exists) {
-      return NextResponse.json({ error: 'Penerimaan not found' }, { status: 404 });
-    }
-
-    await prisma.activityLog.create({
-      data: {
-        module: 'penerimaan',
-        reference_id: id,
-        action: status === 'ACCEPT' ? 'ACCEPTED' : status === 'REJECT' ? 'REJECTED' : 'PENDING',
-        description: alasan || null,
-        created_by: 'system',
-      },
-    });
-
-    if (status === 'ACCEPT') {
-      const penerimaan = await prisma.penerimaanBarang.findUnique({
-        where: { id },
-        include: { pesanan_pembelian: { include: { supplier: true, permintaan_pembelian: true } } },
-      });
-      if (penerimaan?.pesanan_pembelian) {
-        const po = penerimaan.pesanan_pembelian;
-        const supplierId = po.id_supplier || po.supplier?.id || null;
-        const total = po.permintaan_pembelian?.total ?? po.total ?? 0;
-        await postJournalEntry(prisma, {
-          kodeAkun: COA.PERSEDIAAN,
-          namaJurnal: `Penerimaan barang ${penerimaan.nama_produk}`,
-          debet: total,
-          kredit: 0,
-          id_pesanan_pembelian: po.id,
-          id_supplier: supplierId,
-        });
-        if (penerimaan.status_pembayaran === 'KREDIT') {
-          await postJournalEntry(prisma, {
-            kodeAkun: COA.UTANG_USAHA,
-            namaJurnal: `Hutang usaha atas penerimaan ${penerimaan.nama_produk}`,
-            debet: 0,
-            kredit: total,
-            id_pesanan_pembelian: po.id,
-            id_supplier: supplierId,
-          });
-        }
-      }
-    }
-
-    return NextResponse.json({ ok: true });
-  } catch (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
-  }
-}

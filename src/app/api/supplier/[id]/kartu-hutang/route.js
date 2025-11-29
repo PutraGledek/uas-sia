@@ -1,40 +1,35 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 
-export async function GET(req, { params }) {
+export async function GET(req) {
     try {
-        const supplierId = params.id;
+        const supplierId = req.params.id;
 
-        const faktur = await prisma.faktur.findMany({
-            where: { id_supplier: supplierId },
-        });
-
-        const pembayaran = await prisma.pembayaran.findMany({
-            where: {
-                OR: [
-                    { id_supplier: supplierId },
-                    { pesanan_pembelian: { id_supplier: supplierId } },
-                ],
-            },
+        // Ambil penerimaan barang (menambah hutang)
+        const penerimaan = await prisma.penerimaanBarang.findMany({
+            where: { pesanan_pembelian: { id_supplier: supplierId } },
             include: { pesanan_pembelian: true },
         });
 
+        // Ambil pembayaran hutang (mengurangi hutang)
+        const pembayaran = await prisma.pembayaran.findMany({
+            where: { pesanan_pembelian: { id_supplier: supplierId } },
+            include: { pesanan_pembelian: true },
+        });
+
+        // Susun ledger
         const ledger = [
-            ...faktur.map((f) => ({
-                tanggal: f.created_at,
-                jenis: 'Faktur',
-                debit: Number(f.total_tagihan || 0),
+            ...penerimaan.map((p) => ({
+                tanggal: p.tanggal_penerimaan,
+                jenis: "Penerimaan Barang",
+                debit: p.nominal_pembayaran || 0,
                 credit: 0,
-                ref: f.nomor_faktur,
-                status: f.status_faktur,
             })),
             ...pembayaran.map((b) => ({
                 tanggal: b.created_at,
-                jenis: 'Pembayaran Hutang',
+                jenis: "Pembayaran Hutang",
                 debit: 0,
-                credit: Number(b.nominal_pembayaran_hutang || 0),
-                ref: b.invoice_pembayaran_hutang,
-                status: 'PAID',
+                credit: b.nominal_pembayaran_hutang,
             })),
         ].sort((a, b) => new Date(a.tanggal) - new Date(b.tanggal));
 
